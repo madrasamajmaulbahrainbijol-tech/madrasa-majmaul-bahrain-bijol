@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { FiDownload, FiX } from "react-icons/fi";
 
 type InstallPromptEvent = Event & {
   prompt: () => Promise<void>;
@@ -14,10 +15,14 @@ export default function PWAInstall() {
   const [ios, setIos] = useState(false);
 
   useEffect(() => {
-    const standalone = window.matchMedia("(display-mode: standalone)").matches ||
+    const standalone =
+      window.matchMedia("(display-mode: standalone)").matches ||
       (window.navigator as Navigator & { standalone?: boolean }).standalone === true;
-    setInstalled(standalone);
-    setIos(/iphone|ipad|ipod/i.test(window.navigator.userAgent));
+    const isIos = /iphone|ipad|ipod/i.test(window.navigator.userAgent);
+    queueMicrotask(() => {
+      setInstalled(standalone);
+      setIos(isIos);
+    });
 
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("/sw.js").catch((error) => {
@@ -61,28 +66,46 @@ export default function PWAInstall() {
       <button
         type="button"
         onClick={installApp}
-        className="fixed bottom-4 right-4 z-[70] inline-flex items-center gap-2 rounded-full border border-emerald-300/40 bg-emerald-800 px-5 py-3 text-sm font-bold text-white shadow-2xl transition hover:bg-emerald-700 focus:outline-none focus:ring-4 focus:ring-emerald-300/50"
+        className="fixed bottom-4 right-4 z-[60] inline-flex items-center gap-2 rounded-full border border-emerald-400/40 bg-emerald-900/95 px-4 py-2.5 text-xs font-extrabold text-white shadow-xl backdrop-blur-md transition hover:bg-emerald-800 focus:outline-none focus:ring-4 focus:ring-emerald-300/50 sm:px-5 sm:py-3 sm:text-sm"
         aria-label="Install Madrasa app"
       >
-        <span aria-hidden="true">↓</span>
+        <FiDownload aria-hidden="true" />
         Install App
       </button>
 
       {showHelp && (
-        <div className="fixed inset-0 z-[80] flex items-end justify-center bg-black/60 p-4 sm:items-center" role="dialog" aria-modal="true" aria-labelledby="pwa-help-title">
-          <div className="w-full max-w-md rounded-3xl bg-white p-6 text-gray-900 shadow-2xl">
+        <div
+          className="fixed inset-0 z-[80] flex items-end justify-center bg-black/60 p-4 sm:items-center"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="pwa-help-title"
+        >
+          <div className="w-full max-w-md rounded-3xl bg-white p-6 text-slate-900 shadow-2xl">
             <div className="flex items-start justify-between gap-4">
               <div>
                 <h2 id="pwa-help-title" className="text-xl font-extrabold">Install Madrasa App</h2>
-                <p className="mt-2 text-sm leading-6 text-gray-600">
+                <p className="mt-2 text-sm leading-6 text-slate-600">
                   {ios
                     ? "On your iPhone or iPad, tap the Share button in Safari, then choose “Add to Home Screen”."
                     : "To install, open your browser menu (⋮) and choose “Install app” or “Add to Home screen”. If the option is not visible yet, refresh this page and try again."}
                 </p>
               </div>
-              <button type="button" onClick={() => setShowHelp(false)} className="rounded-full px-3 py-1 text-xl text-gray-500 hover:bg-gray-100" aria-label="Close">×</button>
+              <button
+                type="button"
+                onClick={() => setShowHelp(false)}
+                className="flex h-9 w-9 items-center justify-center rounded-full text-slate-500 hover:bg-slate-100"
+                aria-label="Close"
+              >
+                <FiX />
+              </button>
             </div>
-            <button type="button" onClick={() => setShowHelp(false)} className="mt-5 w-full rounded-xl bg-emerald-800 px-4 py-3 font-bold text-white hover:bg-emerald-700">Got it</button>
+            <button
+              type="button"
+              onClick={() => setShowHelp(false)}
+              className="mt-5 w-full rounded-xl bg-emerald-800 px-4 py-3 font-bold text-white hover:bg-emerald-700"
+            >
+              Got it
+            </button>
           </div>
         </div>
       )}

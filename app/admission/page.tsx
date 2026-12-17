@@ -2,6 +2,7 @@
 
 import { FormEvent, useState } from "react";
 import Link from "next/link";
+import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import { publicSupabase } from "../lib/supabase/public";
 
@@ -266,12 +267,13 @@ export default function AdmissionPage() {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-gradient-to-br from-green-950 via-green-800 to-green-600 px-6 py-24 text-white sm:py-28">
-        <div className="absolute inset-0 bg-black/20" />
+      <Navbar />
+      <section className="relative overflow-hidden bg-gradient-to-br from-emerald-950 via-emerald-800 to-teal-700 px-4 pb-14 pt-24 text-white sm:px-6 sm:pb-20 sm:pt-32">
+        <div className="islamic-pattern pointer-events-none absolute inset-0 opacity-30" />
         <div className="relative z-10 mx-auto max-w-5xl text-center">
-          <p className="text-sm font-bold uppercase tracking-[5px] text-green-200 sm:text-base">Online Admission</p>
-          <h1 className="mt-5 text-4xl font-extrabold sm:text-5xl md:text-6xl">Apply for Admission</h1>
-          <p className="mx-auto mt-5 max-w-3xl text-base leading-8 text-green-100 sm:text-lg">Please fill in the form below carefully. All information should be accurate.</p>
+          <p className="text-xs font-extrabold uppercase tracking-[0.26em] text-amber-300 sm:text-sm">Online Admission</p>
+          <h1 className="mt-3 text-3xl font-extrabold sm:text-5xl md:text-6xl">Apply for Admission</h1>
+          <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-emerald-100 sm:text-lg sm:leading-8">Please fill in the form below carefully. All information should be accurate.</p>
         </div>
       </section>
 
@@ -317,8 +319,8 @@ export default function AdmissionPage() {
                 <p className="mt-1 text-sm text-gray-500">Family and contact details.</p>
               </div>
               <div className="grid gap-6 p-6 sm:p-8 md:grid-cols-2">
-                <div><label className="font-bold text-gray-800">Father's Name *</label><input name="father_name" value={formData.father_name} onChange={handleChange} required className={inputClass} /></div>
-                <div><label className="font-bold text-gray-800">Mother's Name</label><input name="mother_name" value={formData.mother_name} onChange={handleChange} className={inputClass} /></div>
+                <div><label className="font-bold text-gray-800">Father&apos;s Name *</label><input name="father_name" value={formData.father_name} onChange={handleChange} required className={inputClass} /></div>
+                <div><label className="font-bold text-gray-800">Mother&apos;s Name</label><input name="mother_name" value={formData.mother_name} onChange={handleChange} className={inputClass} /></div>
                 <div><label className="font-bold text-gray-800">Guardian Name *</label><input name="guardian_name" value={formData.guardian_name} onChange={handleChange} required className={inputClass} /></div>
                 <div><label className="font-bold text-gray-800">Relationship *</label><select name="guardian_relation" value={formData.guardian_relation} onChange={handleChange} required className={inputClass}><option value="">Select relationship</option><option value="Father">Father</option><option value="Mother">Mother</option><option value="Brother">Brother</option><option value="Uncle">Uncle</option><option value="Other">Other</option></select></div>
                 <div><label className="font-bold text-gray-800">Mobile Number 1 *</label><input name="phone" type="tel" inputMode="numeric" maxLength={10} value={formData.phone} onChange={handleChange} required className={inputClass} placeholder="10-digit mobile number" /></div>

@@ -1,11 +1,17 @@
 "use client";
 
-import { ReactNode, useState } from "react";
+import { ReactNode, useEffect, useState } from "react";
+import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { applySiteLogoCssVar, fetchSiteMediaMap } from "@/lib/site-media";
 
 type NavItem = { label: string; href: string; icon: string };
 const groups: { title: string; items: NavItem[] }[] = [
   { title: "OVERVIEW", items: [{ label: "Dashboard", href: "/admin/dashboard", icon: "⌂" }] },
+  { title: "WEBSITE & MEDIA", items: [
+    { label: "Photos & Media", href: "/admin/media", icon: "▣" },
+    { label: "Donate Page", href: "/admin/donate", icon: "♡" },
+  ]},
   { title: "STUDENT MANAGEMENT", items: [
     { label: "Take Admission", href: "/admin/admissions/take", icon: "+" },
     { label: "Admissions", href: "/admin/admissions", icon: "▤" },
@@ -31,7 +37,6 @@ const groups: { title: string; items: NavItem[] }[] = [
   ]},
   { title: "ADMINISTRATION", items: [
     { label: "Admin Users", href: "/admin/admin-users", icon: "♙" },
-    { label: "Donate Page", href: "/admin/donate", icon: "♡" },
   ]},
 ];
 
@@ -39,6 +44,23 @@ export default function AdminShell({ children, email }: { children: ReactNode; e
   const pathname = usePathname();
   const router = useRouter();
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [logoUrl, setLogoUrl] = useState("/mmbb-logo.svg");
+
+  useEffect(() => {
+    let active = true;
+    fetchSiteMediaMap().then(({ media }) => {
+      if (!active) return;
+      const effective =
+        media.logo.is_visible && media.logo.image_url
+          ? media.logo.image_url
+          : "/mmbb-logo.svg";
+      setLogoUrl(effective);
+      applySiteLogoCssVar(effective);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   async function logout() {
     const { supabase } = await import("@/lib/supabase/client");
@@ -47,12 +69,12 @@ export default function AdminShell({ children, email }: { children: ReactNode; e
     router.refresh();
   }
 
-  function Sidebar() {
+  function renderSidebar() {
     return (
       <div className="flex h-full flex-col">
         <div className="flex items-center gap-3 border-b border-white/10 px-5 py-6">
           <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-white p-1 shadow-lg">
-            <img src="/mmbb-logo.svg" alt="MMBB" className="h-full w-full object-contain" />
+            <img src={logoUrl} alt="MMBB" className="h-full w-full object-contain" />
           </div>
           <div className="min-w-0">
             <p className="text-[10px] font-black uppercase tracking-[0.18em] text-emerald-300">MMBB • ADMIN</p>
@@ -151,7 +173,7 @@ export default function AdminShell({ children, email }: { children: ReactNode; e
             <span className="text-[10px] font-black uppercase tracking-[.18em] text-emerald-200">Navigation menu</span>
             <button onClick={() => setSidebarOpen(false)} aria-label="Close navigation" className="rounded-xl bg-white/10 px-3 py-2 text-sm font-bold text-white hover:bg-white/20">✕</button>
           </div>
-          <div className="min-h-0 flex-1"><Sidebar /></div>
+          <div className="min-h-0 flex-1">{renderSidebar()}</div>
         </aside>
       </div>}
 
@@ -166,7 +188,24 @@ export default function AdminShell({ children, email }: { children: ReactNode; e
             </button>
             <div className="min-w-0"><p className="text-[10px] font-black uppercase tracking-[0.18em] text-emerald-700">MADRASA MANAGEMENT</p><p className="truncate text-sm font-extrabold text-slate-800">Administration Workspace</p></div>
           </div>
-          <div className="ml-2 flex shrink-0 items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50/90 px-3 py-2 text-[10px] font-bold text-emerald-900 sm:text-xs"><span className="h-2 w-2 rounded-full bg-emerald-500 shadow-[0_0_0_4px_rgba(16,185,129,.12)]"/> System Online</div>
+          <div className="ml-2 flex shrink-0 items-center gap-2">
+            <Link
+              href="/admin/media"
+              className="hidden items-center gap-1.5 rounded-full border border-emerald-200 bg-white/90 px-3 py-1.5 text-xs font-extrabold text-emerald-800 shadow-sm transition hover:bg-emerald-50 sm:inline-flex"
+            >
+              Photos &amp; Media
+            </Link>
+            <Link
+              href="/"
+              target="_blank"
+              className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white/90 px-2.5 py-1.5 text-[11px] font-bold text-slate-700 shadow-sm transition hover:bg-slate-50 sm:px-3 sm:text-xs"
+            >
+              Site ↗
+            </Link>
+            <div className="hidden items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50/90 px-3 py-1.5 text-[10px] font-bold text-emerald-900 md:flex sm:text-xs">
+              <span className="h-2 w-2 rounded-full bg-emerald-500 shadow-[0_0_0_4px_rgba(16,185,129,.12)]"/> Online
+            </div>
+          </div>
         </header>
         <div className="admin-grid-bg min-h-[calc(100vh-70px)]">{children}</div>
       </div>

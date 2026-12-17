@@ -1,8 +1,9 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fcfcf9;
+  --foreground: #0f172a;
+  --mmbb-logo-url: url("/mmbb-logo.svg");
 }
 
 @theme inline {
@@ -10,23 +11,31 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-arabic: var(--font-arabic);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
 }
-
-html { scroll-behavior: smooth; }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+}
+
+.font-arabic {
+  font-family: var(--font-arabic), "Amiri", Georgia, serif;
+}
+
+.islamic-pattern {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.14) 1px, transparent 0),
+    radial-gradient(circle at 15px 15px, rgba(251, 191, 36, 0.1) 1px, transparent 0);
+  background-size: 28px 28px;
 }
 
 ::selection { background: rgba(21, 128, 61, 0.18); color: #14532d; }
@@ -72,7 +81,7 @@ img { backface-visibility: hidden; }
   height: 76px;
   margin-bottom: 12px;
   border-radius: 18px;
-  background: #ffffff url("/madrasa-logo.jpg") center / contain no-repeat;
+  background: #ffffff var(--mmbb-logo-url, url("/mmbb-logo.svg")) center / contain no-repeat;
   box-shadow: 0 8px 24px rgba(0,0,0,.16);
 }
 
@@ -89,7 +98,7 @@ img { backface-visibility: hidden; }
   width: 62px;
   height: 62px;
   border-radius: 14px;
-  background: #ffffff url("/madrasa-logo.jpg") center / contain no-repeat;
+  background: #ffffff var(--mmbb-logo-url, url("/mmbb-logo.svg")) center / contain no-repeat;
   box-shadow: 0 7px 20px rgba(15,23,42,.12);
   z-index: 5;
   pointer-events: none;
@@ -160,7 +169,7 @@ img { backface-visibility: hidden; }
     width: 24mm !important;
     height: 24mm !important;
     border-radius: 2mm !important;
-    background: #ffffff url("/madrasa-logo.jpg") center / contain no-repeat !important;
+    background: #ffffff var(--mmbb-logo-url, url("/mmbb-logo.svg")) center / contain no-repeat !important;
     box-shadow: none !important;
   }
 

@@ -46,14 +46,14 @@ export default function CoursesPage() {
   return (
     <>
       <Navbar />
-      <section className="relative flex min-h-[70vh] items-center justify-center bg-gradient-to-r from-green-900 via-green-700 to-green-600 px-6 pt-28 pb-20">
-        <div className="max-w-5xl text-center text-white">
-          <p className="mb-4 text-lg font-semibold uppercase tracking-[5px] text-green-200">Our Courses</p>
-          <h1 className="text-5xl font-extrabold leading-tight md:text-6xl">Islamic &amp; Modern<br />Education Programs</h1>
-          <p className="mx-auto mt-8 max-w-3xl text-lg leading-8 text-green-100">We provide a balanced education where students receive authentic Islamic knowledge together with modern academic education for a bright future.</p>
-          <div className="mt-10 flex flex-col justify-center gap-5 sm:flex-row">
-            <Link href="/admission" className="rounded-xl bg-white px-8 py-4 text-lg font-bold text-green-700 transition hover:scale-105">Apply For Admission</Link>
-            <a href="/#contact" className="rounded-xl border-2 border-white px-8 py-4 text-lg font-bold text-white transition hover:bg-white hover:text-green-700">Contact Us</a>
+      <section className="relative flex min-h-[58vh] items-center justify-center bg-gradient-to-br from-emerald-950 via-emerald-800 to-teal-700 px-4 pb-14 pt-24 sm:px-6 sm:pb-20 sm:pt-32">
+        <div className="max-w-4xl text-center text-white">
+          <p className="mb-3 text-xs font-extrabold uppercase tracking-[0.26em] text-amber-300 sm:text-sm">Our Courses</p>
+          <h1 className="text-3xl font-extrabold leading-tight sm:text-5xl md:text-6xl">Islamic &amp; Modern<br />Education Programs</h1>
+          <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-emerald-100 sm:text-lg sm:leading-8">We provide a balanced education where students receive authentic Islamic knowledge together with modern academic education for a bright future.</p>
+          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row sm:gap-4">
+            <Link href="/admission" className="rounded-2xl bg-emerald-500 px-8 py-3.5 text-base font-extrabold text-emerald-950 shadow-lg transition hover:bg-emerald-400">Apply For Admission</Link>
+            <Link href="/#contact" className="rounded-2xl border border-white/40 bg-white/10 px-8 py-3.5 text-base font-bold text-white backdrop-blur-sm transition hover:bg-white hover:text-emerald-950">Contact Us</Link>
           </div>
         </div>
       </section>
@@ -105,7 +105,7 @@ export default function CoursesPage() {
             <p className="mx-auto mt-6 max-w-3xl text-lg leading-8 text-green-100">Join Madrasa Majmaul Bahrain Bijol and receive the perfect combination of Islamic education, academic excellence and character development in a peaceful learning environment.</p>
             <div className="mt-10 flex flex-col items-center justify-center gap-5 sm:flex-row">
               <Link href="/admission" className="rounded-xl bg-white px-10 py-4 text-lg font-bold text-green-700 transition duration-300 hover:scale-105">Apply For Admission</Link>
-              <a href="/#contact" className="rounded-xl border-2 border-white px-10 py-4 text-lg font-bold text-white transition duration-300 hover:bg-white hover:text-green-700">Contact Office</a>
+              <Link href="/#contact" className="rounded-xl border-2 border-white px-10 py-4 text-lg font-bold text-white transition duration-300 hover:bg-white hover:text-green-700">Contact Office</Link>
             </div>
           </div>
         </div>

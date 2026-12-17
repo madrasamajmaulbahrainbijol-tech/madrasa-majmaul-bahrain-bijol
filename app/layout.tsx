@@ -1,14 +1,30 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Amiri, Geist_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import PWAInstall from "./components/PWAInstall";
+import { SiteMediaProvider } from "./components/SiteMediaProvider";
 import "./globals.css";
 
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
+const plusJakarta = Plus_Jakarta_Sans({
+  variable: "--font-geist-sans",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+});
+
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
+
+const amiri = Amiri({
+  variable: "--font-arabic",
+  subsets: ["arabic", "latin"],
+  weight: ["400", "700"],
+});
 
 export const metadata: Metadata = {
-  title: "Madrasa Majmaul Bahrain Bijol",
-  description: "Official website of Madrasa Majmaul Bahrain Bijol.",
+  title: "Madrasa Majmaul Bahrain Bijol | Islamic & Modern Education",
+  description:
+    "Official website of Madrasa Majmaul Bahrain Bijol (Katihar, Bihar) — providing authentic Islamic education together with modern academic learning.",
   manifest: "/manifest.webmanifest",
   icons: {
     icon: [{ url: "/pwa-icon.svg", type: "image/svg+xml" }],
@@ -30,10 +46,16 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-IN" dir="ltr" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col">
-        {children}
-        <PWAInstall />
+    <html
+      lang="en-IN"
+      dir="ltr"
+      className={`${plusJakarta.variable} ${geistMono.variable} ${amiri.variable} h-full antialiased`}
+    >
+      <body className="min-h-full flex flex-col bg-[#fcfcf9] text-slate-900 overflow-x-hidden">
+        <SiteMediaProvider>
+          {children}
+          <PWAInstall />
+        </SiteMediaProvider>
       </body>
     </html>
   );

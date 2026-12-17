@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { FiUser } from "react-icons/fi";
 import { supabase } from "@/lib/supabase";
 
 type Teacher = {
@@ -18,152 +19,103 @@ export default function Teachers() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    let active = true;
+    async function loadTeachers() {
+      try {
+        const { data, error } = await supabase
+          .from("teachers")
+          .select("id, name, subject, image_url, short_details, display_order, active")
+          .eq("active", true)
+          .order("display_order", { ascending: true })
+          .order("created_at", { ascending: true });
+
+        if (!active) return;
+        if (error) {
+          setTeachers([]);
+          return;
+        }
+        setTeachers(data || []);
+      } catch {
+        if (active) setTeachers([]);
+      } finally {
+        if (active) setLoading(false);
+      }
+    }
     loadTeachers();
+    return () => {
+      active = false;
+    };
   }, []);
 
-  async function loadTeachers() {
-    try {
-      const { data, error } = await supabase
-        .from("teachers")
-        .select(
-          "id, name, subject, image_url, short_details, display_order, active"
-        )
-        .eq("active", true)
-        .order("display_order", { ascending: true })
-        .order("created_at", { ascending: true });
-
-      if (error) {
-        console.error("Teachers loading error:", error);
-        setTeachers([]);
-        return;
-      }
-
-      setTeachers(data || []);
-    } catch (error) {
-      console.error("Teachers error:", error);
-      setTeachers([]);
-    } finally {
-      setLoading(false);
-    }
-  }
-
   return (
-    <section
-      id="teachers"
-      className="bg-gradient-to-b from-white via-gray-50 to-white py-24"
-    >
-      <div className="mx-auto max-w-7xl px-6 lg:px-10">
-
-        {/* =========================
-            SECTION HEADING
-        ========================== */}
-        <div className="mb-16 text-center">
-          <p className="font-semibold uppercase tracking-[4px] text-green-600">
+    <section id="teachers" className="bg-gradient-to-b from-[#fcfcf9] via-[#f4f7f4] to-[#fcfcf9] py-14 sm:py-20 lg:py-24">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="text-center">
+          <p className="text-xs font-extrabold uppercase tracking-[0.26em] text-emerald-700 sm:text-sm">
             Our Faculty
           </p>
-
-          <h2 className="mt-3 text-4xl font-extrabold tracking-tight text-gray-900 md:text-5xl">
+          <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
             Meet Our Teachers
           </h2>
-
-          <div className="mx-auto mt-5 h-1 w-24 rounded-full bg-green-600"></div>
-
-          <p className="mx-auto mt-6 max-w-3xl text-lg leading-8 text-gray-600">
-            Our experienced teachers are committed to nurturing Islamic
-            values along with quality education for every student.
+          <div className="mx-auto mt-4 h-1 w-20 rounded-full bg-gradient-to-r from-emerald-700 to-amber-500" />
+          <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-slate-600 sm:text-base lg:text-lg">
+            Our experienced Asatizah and educators are dedicated to nurturing Islamic values alongside strong academic growth.
           </p>
         </div>
 
-        {/* =========================
-            LOADING
-        ========================== */}
-        {loading && (
-          <div className="flex justify-center py-16">
-            <div className="h-10 w-10 animate-spin rounded-full border-4 border-gray-200 border-t-green-600"></div>
+        {loading ? (
+          <div className="mt-12 flex justify-center py-10">
+            <div className="h-10 w-10 animate-spin rounded-full border-4 border-emerald-100 border-t-emerald-700" />
           </div>
-        )}
-
-        {/* =========================
-            NO TEACHERS
-        ========================== */}
-        {!loading && teachers.length === 0 && (
-          <div className="mx-auto max-w-xl rounded-3xl border border-gray-200 bg-white p-10 text-center shadow-sm">
-            <div className="text-5xl">👨‍🏫</div>
-
-            <h3 className="mt-4 text-xl font-bold text-gray-900">
+        ) : teachers.length === 0 ? (
+          <div className="mx-auto mt-10 max-w-xl rounded-3xl border border-slate-200 bg-white p-8 text-center shadow-sm">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-50 text-2xl text-emerald-700">
+              <FiUser />
+            </div>
+            <h3 className="mt-4 text-xl font-extrabold text-slate-900">
               Our teachers will be displayed here
             </h3>
-
-            <p className="mt-2 text-gray-500">
-              Teacher information is currently being updated.
+            <p className="mt-2 text-sm text-slate-500">
+              Faculty profiles are currently being updated.
             </p>
           </div>
-        )}
-
-        {/* =========================
-            TEACHER CARDS
-        ========================== */}
-        {!loading && teachers.length > 0 && (
-          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        ) : (
+          <div className="mt-10 grid gap-5 sm:mt-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
             {teachers.map((teacher) => (
-              <div
+              <article
                 key={teacher.id}
-                className="group overflow-hidden rounded-[40px] border border-gray-200 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:border-green-200 hover:shadow-xl"
+                className="group overflow-hidden rounded-3xl border border-slate-200/90 bg-white p-4 shadow-sm transition duration-300 hover:-translate-y-1.5 hover:border-emerald-300 hover:shadow-xl"
               >
-                {/* =========================
-                    TEACHER IMAGE
-                ========================== */}
-                <div className="relative h-72 w-full overflow-hidden rounded-[30px] bg-gray-100">
+                <div className="relative aspect-[4/4.3] w-full overflow-hidden rounded-2xl bg-emerald-50">
                   {teacher.image_url ? (
                     <img
                       src={teacher.image_url}
                       alt={teacher.name}
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                       loading="lazy"
-                      onError={(event) => {
-                        const image = event.currentTarget;
-
-                        image.style.display = "none";
-
-                        const parent = image.parentElement;
-
-                        if (parent) {
-                          parent.innerHTML = `
-                            <div class="flex h-full w-full items-center justify-center text-6xl">
-                              👨‍🏫
-                            </div>
-                          `;
-                        }
-                      }}
+                      className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
                     />
                   ) : (
-                    <div className="flex h-full w-full items-center justify-center text-6xl">
-                      👨‍🏫
+                    <div className="flex h-full w-full items-center justify-center text-5xl text-emerald-700/40">
+                      <FiUser />
                     </div>
                   )}
                 </div>
 
-                {/* =========================
-                    TEACHER INFORMATION
-                ========================== */}
-                <div className="px-2 pb-3 pt-6">
-                  <h3 className="text-center text-xl font-bold leading-8 text-gray-900">
+                <div className="px-1 pb-2 pt-5 text-center">
+                  <h3 className="text-lg font-extrabold leading-snug text-slate-900">
                     {teacher.name}
                   </h3>
-
-                  <div className="mx-auto my-4 h-1 w-14 rounded-full bg-green-600"></div>
-
-                  <p className="text-center text-sm font-semibold leading-7 text-green-700">
+                  <div className="mx-auto my-3 h-0.5 w-12 rounded-full bg-amber-400" />
+                  <p className="inline-block rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-800">
                     {teacher.subject}
                   </p>
-
                   {teacher.short_details && (
-                    <p className="mt-3 text-center text-sm leading-6 text-gray-500">
+                    <p className="mt-3 text-xs leading-5 text-slate-600 sm:text-sm sm:leading-6">
                       {teacher.short_details}
                     </p>
                   )}
                 </div>
-              </div>
+              </article>
             ))}
           </div>
         )}

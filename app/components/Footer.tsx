@@ -1,291 +1,161 @@
+"use client";
+
 import Link from "next/link";
 import {
+  FaArrowUp,
+  FaEnvelope,
   FaFacebookF,
   FaInstagram,
-  FaWhatsapp,
-  FaPhoneAlt,
-  FaEnvelope,
   FaMapMarkerAlt,
-  FaArrowUp,
+  FaPhoneAlt,
+  FaWhatsapp,
 } from "react-icons/fa";
+import { useSiteMedia } from "./SiteMediaProvider";
 
 export default function Footer() {
+  const { logoUrl } = useSiteMedia();
+
   return (
-    <footer className="bg-gray-950 text-white">
-
-      {/* Top Footer */}
-
-      <div className="mx-auto max-w-7xl px-6 py-20">
-
-        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
-
-          {/* About */}
-
+    <footer className="bg-emerald-950 text-white">
+      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+          {/* ABOUT */}
           <div>
+            <div className="flex items-center gap-3">
+              <img
+                src={logoUrl}
+                alt="Madrasa Majmaul Bahrain Bijol Logo"
+                className="h-12 w-12 rounded-full bg-white p-0.5 object-contain shadow-md"
+              />
+              <div>
+                <h2 className="text-lg font-extrabold text-white">
+                  Madrasa Majmaul Bahrain
+                </h2>
+                <p className="text-xs font-bold text-amber-300">Bijol • Katihar, Bihar</p>
+              </div>
+            </div>
 
-            <h2 className="text-3xl font-extrabold text-green-500">
-              Madrasa Majmaul Bahrain
-            </h2>
+            <div className="mt-4 h-1 w-16 rounded-full bg-emerald-500" />
 
-            <p className="mt-2 text-lg text-green-300">
-              Bijol
+            <p className="mt-4 text-sm leading-7 text-emerald-100/80">
+              Madrasa Majmaul Bahrain Bijol is committed to providing authentic Islamic education together with modern academic learning in a peaceful, disciplined, and inspiring environment.
             </p>
 
-            <div className="mt-5 h-1 w-20 rounded-full bg-green-600"></div>
-
-            <p className="mt-6 leading-8 text-gray-300">
-
-              Madrasa Majmaul Bahrain Bijol is committed to
-              providing authentic Islamic education together
-              with modern academic learning in a peaceful,
-              disciplined and inspiring environment.
-
-            </p>
-
-            <div className="mt-8 flex gap-4">
-
+            <div className="mt-6 flex gap-3">
               <a
                 href="https://www.facebook.com/profile.php?id=61590298682419"
                 target="_blank"
-                className="flex h-12 w-12 items-center justify-center rounded-full bg-blue-600 text-xl transition hover:scale-110"
+                rel="noopener noreferrer"
+                aria-label="Facebook"
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-base transition hover:bg-blue-600"
               >
                 <FaFacebookF />
               </a>
-
               <a
                 href="https://www.instagram.com/madrasa_majmaul_bahrain_bijol"
                 target="_blank"
-                className="flex h-12 w-12 items-center justify-center rounded-full bg-pink-600 text-xl transition hover:scale-110"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-base transition hover:bg-pink-600"
               >
                 <FaInstagram />
               </a>
-
               <a
-                href="https://wa.me/917050715078"
+                href="https://wa.me/917050715178"
                 target="_blank"
-                className="flex h-12 w-12 items-center justify-center rounded-full bg-green-600 text-xl transition hover:scale-110"
+                rel="noopener noreferrer"
+                aria-label="WhatsApp"
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-base transition hover:bg-green-600"
               >
                 <FaWhatsapp />
               </a>
-
             </div>
-
           </div>
 
-          {/* Quick Links */}
-
+          {/* QUICK LINKS */}
           <div>
-
-            <h3 className="text-2xl font-bold">
-              Quick Links
-            </h3>
-
-            <div className="mt-4 h-1 w-16 rounded-full bg-green-600"></div>
-
-            <ul className="mt-8 space-y-4 text-gray-300">
-
-              <li>
-                <Link href="/" className="hover:text-green-400">
-                  Home
-                </Link>
-              </li>
-
-              <li>
-                <a href="#about" className="hover:text-green-400">
-                  About
-                </a>
-              </li>
-
-              <li>
-                <a href="#courses" className="hover:text-green-400">
-                  Courses
-                </a>
-              </li>
-
-              <li>
-                <a href="#teachers" className="hover:text-green-400">
-                  Teachers
-                </a>
-              </li>
-
-              <li>
-                <a href="#gallery" className="hover:text-green-400">
-                  Gallery
-                </a>
-              </li>
-
-              <li>
-                <a href="#contact" className="hover:text-green-400">
-                  Contact
-                </a>
-              </li>
-
+            <h3 className="text-lg font-extrabold">Quick Links</h3>
+            <div className="mt-3 h-1 w-12 rounded-full bg-emerald-500" />
+            <ul className="mt-5 space-y-2.5 text-sm text-emerald-100/80">
+              <li><Link href="/" className="hover:text-amber-300">Home</Link></li>
+              <li><Link href="/#about" className="hover:text-amber-300">About Madrasa</Link></li>
+              <li><Link href="/courses" className="hover:text-amber-300">Courses</Link></li>
+              <li><Link href="/#teachers" className="hover:text-amber-300">Teachers</Link></li>
+              <li><Link href="/#gallery" className="hover:text-amber-300">Gallery</Link></li>
+              <li><Link href="/admission" className="hover:text-amber-300">Admission Open</Link></li>
+              <li><Link href="/login" className="hover:text-amber-300">Student Portal</Link></li>
+              <li><Link href="/donate" className="hover:text-amber-300">Donate</Link></li>
             </ul>
-
-          </div>          {/* Courses */}
-
-          <div>
-
-            <h3 className="text-2xl font-bold">
-              Our Courses
-            </h3>
-
-            <div className="mt-4 h-1 w-16 rounded-full bg-green-600"></div>
-
-            <ul className="mt-8 space-y-4 text-gray-300">
-
-              <li className="hover:text-green-400 transition">
-                Nazrah & Qirat
-              </li>
-
-              <li className="hover:text-green-400 transition">
-                Hifz-ul-Quran
-              </li>
-
-              <li className="hover:text-green-400 transition">
-                Darse Nizami
-              </li>
-
-              <li className="hover:text-green-400 transition">
-                English Education
-              </li>
-
-              <li className="hover:text-green-400 transition">
-                Mathematics
-              </li>
-
-              <li className="hover:text-green-400 transition">
-                Basic Science
-              </li>
-
-              <li className="hover:text-green-400 transition">
-                Moral Education
-              </li>
-
-            </ul>
-
           </div>
 
-          {/* Contact */}
-
+          {/* OUR COURSES */}
           <div>
+            <h3 className="text-lg font-extrabold">Programmes</h3>
+            <div className="mt-3 h-1 w-12 rounded-full bg-emerald-500" />
+            <ul className="mt-5 space-y-2.5 text-sm text-emerald-100/80">
+              <li>Nazrah &amp; Qirat</li>
+              <li>Hifz-ul-Quran</li>
+              <li>Darse Nizami</li>
+              <li>English &amp; Mathematics</li>
+              <li>Basic Science &amp; Computer</li>
+              <li>Islamic Tarbiyat &amp; Akhlaq</li>
+            </ul>
+          </div>
 
-            <h3 className="text-2xl font-bold">
-              Contact Info
-            </h3>
-
-            <div className="mt-4 h-1 w-16 rounded-full bg-green-600"></div>
-
-            <div className="mt-8 space-y-6">
-
-              <div className="flex items-start gap-4">
-
-                <FaMapMarkerAlt className="mt-1 text-xl text-green-500" />
-
-                <p className="leading-7 text-gray-300">
-
-                  Madrasa Majmaul Bahrain Bijol
-                  <br />
-                  Village: Bijol
-                  <br />
-                  Post: Madhepur
-                  <br />
-                  P.S.: Telta
-                  <br />
-                  District: Katihar
-                  <br />
-                  Bihar - 854317
-                  <br />
-                  India
-
+          {/* CONTACT */}
+          <div>
+            <h3 className="text-lg font-extrabold">Contact Info</h3>
+            <div className="mt-3 h-1 w-12 rounded-full bg-emerald-500" />
+            <div className="mt-5 space-y-4 text-sm text-emerald-100/85">
+              <div className="flex items-start gap-3">
+                <FaMapMarkerAlt className="mt-1 shrink-0 text-amber-300" />
+                <p className="leading-6">
+                  Madrasa Majmaul Bahrain Bijol<br />
+                  Village: Bijol, Post: Madhepur<br />
+                  P.S.: Telta, District: Katihar<br />
+                  Bihar – 854317, India
                 </p>
-
               </div>
-
-              <div className="flex items-center gap-4">
-
-                <FaPhoneAlt className="text-green-500" />
-
-                <a
-                  href="tel:+919076699707"
-                  className="text-gray-300 hover:text-green-400"
-                >
-                  +91 9076699707
-                </a>
-
+              <div className="flex items-center gap-3">
+                <FaPhoneAlt className="shrink-0 text-amber-300" />
+                <a href="tel:+919076699707" className="hover:text-amber-300">+91 9076699707</a>
               </div>
-
-              <div className="flex items-center gap-4">
-
-                <FaPhoneAlt className="text-green-500" />
-
-                <a
-                  href="tel:+917050715178"
-                  className="text-gray-300 hover:text-green-400"
-                >
-                  +91 7050715178
-                </a>
-
+              <div className="flex items-center gap-3">
+                <FaPhoneAlt className="shrink-0 text-amber-300" />
+                <a href="tel:+917050715178" className="hover:text-amber-300">+91 7050715178</a>
               </div>
-
-              <div className="flex items-center gap-4">
-
-                <FaEnvelope className="text-green-500" />
-
-                <a
-                  href="mailto:madrasamajmaulbahrainbijol@gmail.com"
-                  className="break-all text-gray-300 hover:text-green-400"
-                >
+              <div className="flex items-center gap-3">
+                <FaEnvelope className="shrink-0 text-amber-300" />
+                <a href="mailto:madrasamajmaulbahrainbijol@gmail.com" className="break-all hover:text-amber-300">
                   madrasamajmaulbahrainbijol@gmail.com
                 </a>
-
               </div>
-
             </div>
-
           </div>
-
         </div>
+      </div>
 
-      </div>      {/* Bottom Footer */}
-
-      <div className="border-t border-gray-800">
-
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-6 py-8 md:flex-row">
-
-          <div className="text-center md:text-left">
-
-            <p className="text-sm text-gray-400">
-              © 2026 Madrasa Majmaul Bahrain Bijol.
-              <span className="font-semibold text-white">
-                {" "}All Rights Reserved.
-              </span>
+      {/* BOTTOM BAR */}
+      <div className="border-t border-white/10 bg-black/20">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-6 sm:flex-row sm:px-6 lg:px-8">
+          <div className="text-center sm:text-left">
+            <p className="text-xs text-emerald-100/75 sm:text-sm">
+              © {new Date().getFullYear()} Madrasa Majmaul Bahrain Bijol.{" "}
+              <span className="font-bold text-white">All Rights Reserved.</span>
             </p>
-
-            <p className="mt-2 text-sm leading-7 text-gray-500">
-              Designed, Developed &amp; Maintained by
-              <br />
-              <span className="font-semibold text-green-400">
-                Madrasa Majmaul Bahrain Social Media &amp; Technical Team
-              </span>
+            <p className="mt-1 text-xs text-emerald-200/60">
+              Designed, Developed &amp; Maintained by Madrasa Majmaul Bahrain Social Media &amp; Technical Team
             </p>
-
           </div>
-
-          {/* Back To Top */}
-
           <a
             href="#"
-            className="flex h-14 w-14 items-center justify-center rounded-full bg-green-600 text-xl text-white shadow-lg transition duration-300 hover:-translate-y-1 hover:bg-green-500"
             aria-label="Back to Top"
+            className="flex h-11 w-11 items-center justify-center rounded-full bg-emerald-500 text-base text-emerald-950 shadow-lg transition hover:-translate-y-1 hover:bg-emerald-400"
           >
             <FaArrowUp />
           </a>
-
         </div>
-
       </div>
-
     </footer>
   );
 }

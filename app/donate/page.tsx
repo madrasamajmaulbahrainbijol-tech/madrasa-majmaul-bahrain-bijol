@@ -17,7 +17,7 @@ export default async function DonatePage() {
     <>
       <Navbar />
       <main className="overflow-hidden bg-white">
-        <section className="relative flex min-h-[76vh] items-center justify-center bg-gradient-to-br from-green-950 via-green-800 to-emerald-700 px-6 pb-24 pt-32 text-white">
+        <section className="relative flex min-h-[64vh] items-center justify-center bg-gradient-to-br from-emerald-950 via-emerald-800 to-emerald-700 px-4 pb-16 pt-24 text-white sm:px-6 sm:pb-24 sm:pt-32">
           <div className="pointer-events-none absolute inset-0 opacity-20 [background-image:radial-gradient(circle_at_20%_20%,white_1px,transparent_1px)] [background-size:28px_28px]" />
           <div className="pointer-events-none absolute -left-24 top-24 h-72 w-72 rounded-full bg-emerald-300/10 blur-3xl" />
           <div className="pointer-events-none absolute -right-20 bottom-0 h-96 w-96 rounded-full bg-lime-200/10 blur-3xl" />
@@ -27,7 +27,7 @@ export default async function DonatePage() {
             <p className="mx-auto mt-7 max-w-3xl text-base leading-8 text-green-50/90 md:text-lg">Your contribution helps us provide quality Islamic and modern education, support deserving students, and develop our madrasa for future generations.</p>
             <div className="mt-10 flex flex-col justify-center gap-4 sm:flex-row">
               <a href="#donate" className="rounded-2xl bg-white px-8 py-4 text-base font-extrabold text-green-800 shadow-xl hover:-translate-y-1 hover:shadow-2xl">Donate Now</a>
-              <Link href="/contact" className="rounded-2xl border border-white/50 bg-white/5 px-8 py-4 text-base font-extrabold text-white backdrop-blur-sm hover:-translate-y-1 hover:bg-white hover:text-green-800">Contact Office</Link>
+              <Link href="/#contact" className="rounded-2xl border border-white/50 bg-white/5 px-8 py-4 text-base font-extrabold text-white backdrop-blur-sm hover:-translate-y-1 hover:bg-white hover:text-green-800">Contact Office</Link>
             </div>
           </div>
         </section>
@@ -115,7 +115,7 @@ export default async function DonatePage() {
                 <p className="mx-auto mt-5 max-w-3xl text-base leading-8 text-green-50/90 md:text-lg">Your generosity helps educate students, strengthen Islamic values, and build a better future for our community. Every contribution is valuable and appreciated.</p>
                 <div className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
                   <Link href="/admission" className="rounded-2xl bg-white px-9 py-4 font-extrabold text-green-800 shadow-xl hover:-translate-y-1 hover:shadow-2xl">Apply for Admission</Link>
-                  <a href="/#contact" className="rounded-2xl border border-white/50 bg-white/5 px-9 py-4 font-extrabold text-white backdrop-blur-sm hover:-translate-y-1 hover:bg-white hover:text-green-800">Contact Office</a>
+                  <Link href="/#contact" className="rounded-2xl border border-white/50 bg-white/5 px-9 py-4 font-extrabold text-white backdrop-blur-sm hover:-translate-y-1 hover:bg-white hover:text-green-800">Contact Office</Link>
                 </div>
               </div>
             </section>

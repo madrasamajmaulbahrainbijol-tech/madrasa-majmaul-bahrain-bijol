@@ -2,7 +2,7 @@
 
 import { ChangeEvent, useEffect, useMemo, useState } from "react";
 import { usePathname } from "next/navigation";
-import { FiFileText, FiImage, FiSave, FiUpload, FiX } from "react-icons/fi";
+import { FiFileText, FiImage, FiSave, FiTrash2, FiUpload, FiX } from "react-icons/fi";
 import { supabase } from "@/lib/supabase/client";
 
 type AdmissionMedia = {
@@ -126,6 +126,33 @@ export default function StudentMediaEditor() {
     return path;
   }
 
+  async function removePhoto() {
+    if (!currentRecord.student_photo_url) return;
+    if (!window.confirm("Remove this student's photo?")) return;
+    setSaving(true);
+    setError("");
+    setMessage("");
+    try {
+      const oldPath = currentRecord.student_photo_url;
+      const { error: updateError } = await supabase
+        .from("admissions")
+        .update({ student_photo_url: null })
+        .eq("id", currentRecord.id);
+      if (updateError) throw updateError;
+      if (oldPath && !/^https?:\/\//i.test(oldPath)) {
+        await supabase.storage.from(BUCKET).remove([oldPath]);
+      }
+      setPhotoFile(null);
+      setPhotoPreview("");
+      setMessage("Student photo removed.");
+      setTimeout(() => window.location.reload(), 650);
+    } catch (e: any) {
+      setError(e?.message || "Unable to remove student photo.");
+    } finally {
+      setSaving(false);
+    }
+  }
+
   async function saveMedia() {
     if (!photoFile && !documentFile && !certificateFile) {
       setError("Please choose a new photo or document first.");
@@ -181,6 +208,16 @@ export default function StudentMediaEditor() {
                 <div className="rounded-2xl border bg-slate-50 p-4">
                   <p className="flex items-center gap-2 font-black"><FiImage /> Student Photo</p>
                   {photoPreview ? <img src={photoPreview} alt="Student preview" className="mt-4 h-56 w-full rounded-2xl bg-white object-contain" /> : <div className="mt-4 flex h-56 items-center justify-center rounded-2xl bg-white text-sm font-bold text-slate-400">No photo</div>}
+                  {currentRecord.student_photo_url && (
+                    <button
+                      type="button"
+                      onClick={removePhoto}
+                      disabled={saving}
+                      className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs font-black text-red-700 hover:bg-red-100 disabled:opacity-50"
+                    >
+                      <FiTrash2 /> Remove Current Photo
+                    </button>
+                  )}
                 </div>
                 <label className="flex cursor-pointer flex-col justify-center rounded-2xl border-2 border-dashed border-green-200 bg-green-50/60 p-6 hover:border-green-500">
                   <FiUpload className="text-3xl text-green-700" />

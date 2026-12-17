@@ -510,6 +510,17 @@ export default function NoticesAdminPage() {
           );
         }
 
+        if (
+          !finalImageUrl &&
+          editingNotice.image_url
+        ) {
+          try {
+            await deleteNoticeImage(editingNotice.image_url);
+          } catch (delErr) {
+            console.warn("Removed notice image cleanup failed:", delErr);
+          }
+        }
+
         setMessage(
           "Notice successfully update ho gaya."
         );
@@ -1261,9 +1272,23 @@ export default function NoticesAdminPage() {
                     {form.image_url &&
                       !selectedImage && (
                         <div className="mt-5">
-                          <p className="mb-2 text-xs font-bold uppercase tracking-wide text-slate-500">
-                            Current Image
-                          </p>
+                          <div className="mb-2 flex items-center justify-between gap-2">
+                            <p className="text-xs font-bold uppercase tracking-wide text-slate-500">
+                              Current Image
+                            </p>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setForm((previous) => ({
+                                  ...previous,
+                                  image_url: "",
+                                }))
+                              }
+                              className="rounded-lg bg-red-50 px-3 py-1 text-xs font-bold text-red-700 hover:bg-red-100"
+                            >
+                              🗑 Remove Image
+                            </button>
+                          </div>
 
                           <img
                             src={

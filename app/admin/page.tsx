@@ -1,8 +1,10 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { supabase } from "../lib/supabase/client";
+import { fetchSiteMediaMap } from "@/lib/site-media";
 
 export default function AdminLoginPage() {
   const router = useRouter();
@@ -11,6 +13,15 @@ export default function AdminLoginPage() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [logoUrl, setLogoUrl] = useState("/mmbb-logo.svg");
+
+  useEffect(() => {
+    fetchSiteMediaMap().then(({ media }) => {
+      if (media.logo.is_visible && media.logo.image_url) {
+        setLogoUrl(media.logo.image_url);
+      }
+    });
+  }, []);
 
   async function handleLogin(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -34,20 +45,24 @@ export default function AdminLoginPage() {
   }
 
   return (
-    <main className="min-h-screen bg-gradient-to-br from-green-50 via-white to-emerald-50 px-4 py-12">
-      <div className="mx-auto flex min-h-[80vh] max-w-md items-center justify-center">
-        <div className="w-full rounded-3xl bg-white p-8 shadow-2xl ring-1 ring-gray-100">
+    <main className="min-h-screen bg-gradient-to-br from-emerald-950 via-emerald-900 to-teal-800 px-4 py-10">
+      <div className="mx-auto flex min-h-[82vh] max-w-md items-center justify-center">
+        <div className="w-full rounded-3xl bg-white p-6 shadow-2xl ring-1 ring-white/20 sm:p-8">
           <div className="text-center">
-            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-green-700 text-2xl font-bold text-white shadow-lg">
-              M
+            <div className="mx-auto flex h-20 w-20 items-center justify-center overflow-hidden rounded-2xl border border-emerald-100 bg-white p-1.5 shadow-lg">
+              <img src={logoUrl} alt="Madrasa Logo" className="h-full w-full object-contain" />
             </div>
 
-            <h1 className="mt-5 text-3xl font-bold text-gray-900">
+            <p className="mt-4 text-[11px] font-black uppercase tracking-[0.22em] text-emerald-700">
+              Madrasa Majmaul Bahrain Bijol
+            </p>
+
+            <h1 className="mt-1 text-2xl font-black text-slate-900 sm:text-3xl">
               Admin Login
             </h1>
 
-            <p className="mt-2 text-gray-600">
-              Login to access the Madrasa administration panel.
+            <p className="mt-2 text-sm text-slate-600">
+              Sign in to manage students, fees, courses, photos &amp; website content.
             </p>
           </div>
 
@@ -107,9 +122,12 @@ export default function AdminLoginPage() {
             </button>
           </form>
 
-          <p className="mt-6 text-center text-xs text-gray-500">
-            Madrasa Majmaul Bahrain Bijol
-          </p>
+          <div className="mt-6 flex items-center justify-between border-t border-slate-100 pt-4 text-xs">
+            <span className="text-slate-500">Madrasa Administration</span>
+            <Link href="/" className="font-bold text-emerald-700 hover:underline">
+              ← Back to Website
+            </Link>
+          </div>
         </div>
       </div>
     </main>

@@ -36,6 +36,7 @@ export default function TeachersAdminPage() {
 
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [imagePreview, setImagePreview] = useState<string | null>(null);
+  const [removeImage, setRemoveImage] = useState(false);
 
   const [search, setSearch] = useState("");
   const [message, setMessage] = useState("");
@@ -76,6 +77,7 @@ export default function TeachersAdminPage() {
 
     setImageFile(null);
     setImagePreview(null);
+    setRemoveImage(false);
     setMessage("");
     setError("");
     setShowModal(true);
@@ -94,6 +96,7 @@ export default function TeachersAdminPage() {
 
     setImageFile(null);
     setImagePreview(teacher.image_url || null);
+    setRemoveImage(false);
     setMessage("");
     setError("");
     setShowModal(true);
@@ -106,6 +109,7 @@ export default function TeachersAdminPage() {
     setEditingTeacher(null);
     setImageFile(null);
     setImagePreview(null);
+    setRemoveImage(false);
     setForm(emptyForm);
     setError("");
 
@@ -129,9 +133,19 @@ export default function TeachersAdminPage() {
 
     setError("");
     setImageFile(file);
+    setRemoveImage(false);
 
     const previewUrl = URL.createObjectURL(file);
     setImagePreview(previewUrl);
+  }
+
+  function handleRemoveModalImage() {
+    setImageFile(null);
+    setImagePreview(null);
+    setRemoveImage(true);
+    if (fileInputRef.current) {
+      fileInputRef.current.value = "";
+    }
   }
 
   async function uploadTeacherImage(
@@ -234,7 +248,7 @@ export default function TeachersAdminPage() {
       ========================= */
 
       if (editingTeacher) {
-        let imageUrl = editingTeacher.image_url;
+        let imageUrl: string | null = removeImage ? null : editingTeacher.image_url;
 
         if (imageFile) {
           imageUrl = await uploadTeacherImage(
@@ -262,7 +276,7 @@ export default function TeachersAdminPage() {
         }
 
         if (
-          imageFile &&
+          (imageFile || removeImage) &&
           editingTeacher.image_url &&
           imageUrl !== editingTeacher.image_url
         ) {
@@ -533,11 +547,71 @@ export default function TeachersAdminPage() {
 
         </div>
 
+        {/* MOBILE CARDS */}
+        <div className="space-y-3 md:hidden">
+          {loading ? (
+            <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center text-sm font-semibold text-slate-600">
+              Loading teachers...
+            </div>
+          ) : filteredTeachers.length === 0 ? (
+            <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center">
+              <div className="text-4xl">👨‍🏫</div>
+              <p className="mt-3 font-bold text-slate-800">No teachers found</p>
+            </div>
+          ) : (
+            filteredTeachers.map((teacher) => (
+              <div key={teacher.id} className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+                <div className="flex items-start gap-3">
+                  <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-slate-200 bg-slate-100">
+                    {teacher.image_url ? (
+                      <Image src={teacher.image_url} alt={teacher.name} fill sizes="64px" className="object-cover" />
+                    ) : (
+                      <div className="flex h-full w-full items-center justify-center text-2xl">👨‍🏫</div>
+                    )}
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-start justify-between gap-2">
+                      <h3 className="font-extrabold text-slate-950">{teacher.name}</h3>
+                      <span className="shrink-0 rounded-full bg-slate-100 px-2 py-0.5 text-xs font-extrabold text-slate-700">#{teacher.display_order}</span>
+                    </div>
+                    <p className="mt-1 inline-block rounded-lg bg-green-50 px-2.5 py-0.5 text-xs font-bold text-green-800">{teacher.subject}</p>
+                    {teacher.short_details && (
+                      <p className="mt-1.5 line-clamp-2 text-xs text-slate-600">{teacher.short_details}</p>
+                    )}
+                  </div>
+                </div>
+                <div className="mt-3 flex flex-wrap gap-2 border-t border-slate-100 pt-3">
+                  <button
+                    onClick={() => toggleActive(teacher)}
+                    className={`rounded-lg px-3 py-1.5 text-xs font-extrabold ${
+                      teacher.active ? "bg-green-100 text-green-800" : "bg-slate-200 text-slate-700"
+                    }`}
+                  >
+                    {teacher.active ? "✓ Active" : "Inactive"}
+                  </button>
+                  <button
+                    onClick={() => openEditModal(teacher)}
+                    className="rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-extrabold text-white"
+                  >
+                    ✏ Edit
+                  </button>
+                  <button
+                    onClick={() => deleteTeacher(teacher)}
+                    className="rounded-lg bg-red-600 px-3 py-1.5 text-xs font-extrabold text-white"
+                  >
+                    🗑 Delete
+                  </button>
+                </div>
+              </div>
+            ))
+          )}
+        </div>
+
         {/* =========================
-            TEACHERS TABLE
+            TEACHERS TABLE (DESKTOP)
         ========================= */}
 
-        <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+        <div className="hidden overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm md:block">
 
           <div className="overflow-x-auto">
 
@@ -861,15 +935,26 @@ export default function TeachersAdminPage() {
                           id="teacher-image"
                         />
 
-                        <label
-                          htmlFor="teacher-image"
-                          className="inline-flex cursor-pointer items-center rounded-xl bg-slate-950 px-5 py-3 text-sm font-extrabold text-white shadow-sm transition hover:bg-slate-800"
-                        >
-                          📷{" "}
-                          {editingTeacher
-                            ? "Change Photo"
-                            : "Choose Photo"}
-                        </label>
+                        <div className="flex flex-wrap gap-2">
+                          <label
+                            htmlFor="teacher-image"
+                            className="inline-flex cursor-pointer items-center rounded-xl bg-slate-950 px-5 py-3 text-sm font-extrabold text-white shadow-sm transition hover:bg-slate-800"
+                          >
+                            📷{" "}
+                            {editingTeacher
+                              ? "Change Photo"
+                              : "Choose Photo"}
+                          </label>
+                          {imagePreview && (
+                            <button
+                              type="button"
+                              onClick={handleRemoveModalImage}
+                              className="inline-flex items-center rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-extrabold text-red-700 transition hover:bg-red-100"
+                            >
+                              🗑 Remove Photo
+                            </button>
+                          )}
+                        </div>
 
                         <p className="mt-3 text-sm font-semibold text-slate-600">
                           JPG, PNG, WebP or GIF
