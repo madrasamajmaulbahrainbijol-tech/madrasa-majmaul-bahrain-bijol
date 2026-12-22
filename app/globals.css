@@ -228,3 +228,71 @@ img { backface-visibility: hidden; }
   .admission-card.print-target section p { overflow-wrap: anywhere !important; }
   .print-page { max-width: none !important; padding: 0 !important; margin: 0 !important; }
 }
+
+/* Design System Utilities (Noorani Sanctuary) */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes d2Rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes d2Marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.d2-rise {
+  animation: d2Rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.d2-rise-d1 {
+  animation: d2Rise 0.7s 0.08s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.d2-rise-d2 {
+  animation: d2Rise 0.7s 0.16s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.d2-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: d2Marquee 32s linear infinite;
+}
+
+.d2-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+.d2-geo-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .d2-rise,
+  .d2-rise-d1,
+  .d2-rise-d2,
+  .d2-marquee-track {
+    animation: none !important;
+  }
+}
+

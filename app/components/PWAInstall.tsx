@@ -66,7 +66,7 @@ export default function PWAInstall() {
       <button
         type="button"
         onClick={installApp}
-        className="fixed bottom-4 right-4 z-[60] inline-flex items-center gap-2 rounded-full border border-emerald-400/40 bg-emerald-900/95 px-4 py-2.5 text-xs font-extrabold text-white shadow-xl backdrop-blur-md transition hover:bg-emerald-800 focus:outline-none focus:ring-4 focus:ring-emerald-300/50 sm:px-5 sm:py-3 sm:text-sm"
+        className="fixed bottom-20 right-3 z-[60] inline-flex items-center gap-1.5 rounded-full border border-emerald-400/40 bg-emerald-900/95 px-3.5 py-2 text-xs font-extrabold text-white shadow-xl backdrop-blur-md transition hover:bg-emerald-800 focus:outline-none focus:ring-4 focus:ring-emerald-300/50 md:bottom-4 md:right-4 md:px-5 md:py-3 md:text-sm"
         aria-label="Install Madrasa app"
       >
         <FiDownload aria-hidden="true" />

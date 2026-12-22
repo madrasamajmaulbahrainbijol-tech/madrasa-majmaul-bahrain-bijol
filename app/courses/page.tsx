@@ -46,19 +46,29 @@ export default function CoursesPage() {
   return (
     <>
       <Navbar />
-      <section className="relative flex min-h-[58vh] items-center justify-center bg-gradient-to-br from-emerald-950 via-emerald-800 to-teal-700 px-4 pb-14 pt-24 sm:px-6 sm:pb-20 sm:pt-32">
-        <div className="max-w-4xl text-center text-white">
+      <section className="relative flex min-h-[46vh] items-center justify-center overflow-hidden bg-gradient-to-b from-[#041D15] via-[#062B1F] to-[#083526] px-4 py-14 text-white sm:px-6 sm:py-20">
+        <div className="d2-geo-grid pointer-events-none absolute inset-0" />
+        <div
+          className="pointer-events-none absolute -top-24 left-1/2 h-[340px] w-[620px] -translate-x-1/2 rounded-full opacity-35 blur-3xl"
+          style={{ background: "radial-gradient(circle, rgba(16,185,129,0.45) 0%, rgba(245,158,11,0.18) 50%, transparent 75%)" }}
+        />
+        <div className="relative z-10 max-w-4xl text-center text-white">
           <p className="mb-3 text-xs font-extrabold uppercase tracking-[0.26em] text-amber-300 sm:text-sm">Our Courses</p>
-          <h1 className="text-3xl font-extrabold leading-tight sm:text-5xl md:text-6xl">Islamic &amp; Modern<br />Education Programs</h1>
-          <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-emerald-100 sm:text-lg sm:leading-8">We provide a balanced education where students receive authentic Islamic knowledge together with modern academic education for a bright future.</p>
+          <h1 className="text-3xl font-extrabold leading-tight sm:text-5xl md:text-6xl">
+            Islamic &amp; Modern<br />
+            <span className="bg-gradient-to-r from-amber-200 via-amber-300 to-emerald-200 bg-clip-text text-transparent">
+              Education Programs
+            </span>
+          </h1>
+          <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-emerald-100/85 sm:text-lg sm:leading-8">We provide a balanced education where students receive authentic Islamic knowledge together with modern academic education for a bright future.</p>
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row sm:gap-4">
-            <Link href="/admission" className="rounded-2xl bg-emerald-500 px-8 py-3.5 text-base font-extrabold text-emerald-950 shadow-lg transition hover:bg-emerald-400">Apply For Admission</Link>
-            <Link href="/#contact" className="rounded-2xl border border-white/40 bg-white/10 px-8 py-3.5 text-base font-bold text-white backdrop-blur-sm transition hover:bg-white hover:text-emerald-950">Contact Us</Link>
+            <Link href="/admission" className="rounded-2xl bg-gradient-to-r from-amber-400 to-amber-300 px-8 py-3.5 text-base font-extrabold text-emerald-950 shadow-xl shadow-amber-500/20 transition hover:brightness-105">Apply For Admission</Link>
+            <Link href="/#contact" className="rounded-2xl border border-white/25 bg-white/10 px-8 py-3.5 text-base font-bold text-white backdrop-blur-sm transition hover:bg-white hover:text-emerald-950">Contact Us</Link>
           </div>
         </div>
       </section>
 
-      <section className="bg-white py-24">
+      <section className="bg-[#F6F8F6] py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-6">
           <div className="text-center">
             <p className="font-semibold uppercase tracking-[4px] text-green-600">Academic Programs</p>

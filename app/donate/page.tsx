@@ -16,18 +16,23 @@ export default async function DonatePage() {
   return (
     <>
       <Navbar />
-      <main className="overflow-hidden bg-white">
-        <section className="relative flex min-h-[64vh] items-center justify-center bg-gradient-to-br from-emerald-950 via-emerald-800 to-emerald-700 px-4 pb-16 pt-24 text-white sm:px-6 sm:pb-24 sm:pt-32">
-          <div className="pointer-events-none absolute inset-0 opacity-20 [background-image:radial-gradient(circle_at_20%_20%,white_1px,transparent_1px)] [background-size:28px_28px]" />
-          <div className="pointer-events-none absolute -left-24 top-24 h-72 w-72 rounded-full bg-emerald-300/10 blur-3xl" />
-          <div className="pointer-events-none absolute -right-20 bottom-0 h-96 w-96 rounded-full bg-lime-200/10 blur-3xl" />
+      <main className="overflow-hidden bg-[#F6F8F6]">
+        <section className="relative flex min-h-[50vh] items-center justify-center overflow-hidden bg-gradient-to-b from-[#041D15] via-[#062B1F] to-[#083526] px-4 py-16 text-white sm:px-6 sm:py-24">
+          <div className="d2-geo-grid pointer-events-none absolute inset-0" />
+          <div
+            className="pointer-events-none absolute -top-24 left-1/2 h-[360px] w-[660px] -translate-x-1/2 rounded-full opacity-35 blur-3xl"
+            style={{ background: "radial-gradient(circle, rgba(16,185,129,0.45) 0%, rgba(245,158,11,0.18) 50%, transparent 75%)" }}
+          />
           <div className="premium-reveal relative z-10 max-w-5xl text-center">
-            <span className="inline-flex rounded-full border border-white/20 bg-white/10 px-5 py-2 text-xs font-bold uppercase tracking-[0.28em] text-green-100 shadow-lg backdrop-blur-md">Support Our Mission</span>
-            <h1 className="mt-7 text-4xl font-black leading-[1.08] tracking-tight md:text-6xl lg:text-7xl">Donate for Education<br /><span className="text-green-200">&amp; Sadaqah-e-Jariyah</span></h1>
-            <p className="mx-auto mt-7 max-w-3xl text-base leading-8 text-green-50/90 md:text-lg">Your contribution helps us provide quality Islamic and modern education, support deserving students, and develop our madrasa for future generations.</p>
+            <span className="inline-flex rounded-full border border-emerald-400/30 bg-emerald-900/60 px-5 py-2 text-xs font-bold uppercase tracking-[0.28em] text-amber-300 shadow-lg backdrop-blur-md">Support Our Mission</span>
+            <h1 className="mt-7 text-4xl font-black leading-[1.08] tracking-tight md:text-6xl lg:text-7xl">
+              Donate for Education<br />
+              <span className="bg-gradient-to-r from-amber-200 via-amber-300 to-emerald-200 bg-clip-text text-transparent">&amp; Sadaqah-e-Jariyah</span>
+            </h1>
+            <p className="mx-auto mt-7 max-w-3xl text-base leading-8 text-emerald-100/85 md:text-lg">Your contribution helps us provide quality Islamic and modern education, support deserving students, and develop our madrasa for future generations.</p>
             <div className="mt-10 flex flex-col justify-center gap-4 sm:flex-row">
-              <a href="#donate" className="rounded-2xl bg-white px-8 py-4 text-base font-extrabold text-green-800 shadow-xl hover:-translate-y-1 hover:shadow-2xl">Donate Now</a>
-              <Link href="/#contact" className="rounded-2xl border border-white/50 bg-white/5 px-8 py-4 text-base font-extrabold text-white backdrop-blur-sm hover:-translate-y-1 hover:bg-white hover:text-green-800">Contact Office</Link>
+              <a href="#donate" className="rounded-2xl bg-gradient-to-r from-amber-400 to-amber-300 px-8 py-4 text-base font-extrabold text-emerald-950 shadow-xl shadow-amber-500/20 hover:brightness-105">Donate Now</a>
+              <Link href="/#contact" className="rounded-2xl border border-white/25 bg-white/10 px-8 py-4 text-base font-extrabold text-white backdrop-blur-sm hover:bg-white hover:text-emerald-950">Contact Office</Link>
             </div>
           </div>
         </section>

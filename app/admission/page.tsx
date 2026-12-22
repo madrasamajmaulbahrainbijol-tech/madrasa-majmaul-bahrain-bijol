@@ -268,16 +268,25 @@ export default function AdmissionPage() {
   return (
     <>
       <Navbar />
-      <section className="relative overflow-hidden bg-gradient-to-br from-emerald-950 via-emerald-800 to-teal-700 px-4 pb-14 pt-24 text-white sm:px-6 sm:pb-20 sm:pt-32">
-        <div className="islamic-pattern pointer-events-none absolute inset-0 opacity-30" />
+      <section className="relative overflow-hidden bg-gradient-to-b from-[#041D15] via-[#062B1F] to-[#083526] px-4 py-14 text-white sm:px-6 sm:py-20">
+        <div className="d2-geo-grid pointer-events-none absolute inset-0" />
+        <div
+          className="pointer-events-none absolute -top-24 left-1/2 h-[320px] w-[600px] -translate-x-1/2 rounded-full opacity-35 blur-3xl"
+          style={{ background: "radial-gradient(circle, rgba(16,185,129,0.45) 0%, rgba(245,158,11,0.18) 50%, transparent 75%)" }}
+        />
         <div className="relative z-10 mx-auto max-w-5xl text-center">
           <p className="text-xs font-extrabold uppercase tracking-[0.26em] text-amber-300 sm:text-sm">Online Admission</p>
-          <h1 className="mt-3 text-3xl font-extrabold sm:text-5xl md:text-6xl">Apply for Admission</h1>
-          <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-emerald-100 sm:text-lg sm:leading-8">Please fill in the form below carefully. All information should be accurate.</p>
+          <h1 className="mt-3 text-3xl font-extrabold sm:text-5xl md:text-6xl">
+            Apply for{" "}
+            <span className="bg-gradient-to-r from-amber-200 via-amber-300 to-emerald-200 bg-clip-text text-transparent">
+              Admission
+            </span>
+          </h1>
+          <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-emerald-100/85 sm:text-lg sm:leading-8">Please fill in the form below carefully. All information should be accurate.</p>
         </div>
       </section>
 
-      <section id="apply" className="bg-gray-50 px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+      <section id="apply" className="bg-[#F6F8F6] px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
         <div className="mx-auto max-w-5xl">
           {successMessage && (
             <div className="mb-8 rounded-3xl border border-green-200 bg-green-50 p-6 text-center shadow-sm">
