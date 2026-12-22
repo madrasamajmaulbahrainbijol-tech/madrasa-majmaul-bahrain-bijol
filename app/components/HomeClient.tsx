@@ -70,47 +70,31 @@ type Topper = {
 };
 
 const FACILITIES = [
-  { icon: FaMosque, title: "Grand Masjid", desc: "Serene prayer hall for five daily congregational Salah & spiritual tarbiyat." },
-  { icon: FiBookOpen, title: "Islamic & Modern Library", desc: "Curated classical Arabic texts alongside school & competitive reference books." },
-  { icon: FiMonitor, title: "Computer Education", desc: "Practical digital skills empowering students for contemporary careers." },
-  { icon: FiShield, title: "Safe Residential Hostel", desc: "Clean, disciplined, 24/7 supervised campus care with hygienic meals." },
+  { icon: FaMosque, title: "Grand Masjid", desc: "Five daily Salah & tarbiyat" },
+  { icon: FiBookOpen, title: "Madrasa Library", desc: "Arabic & modern books" },
+  { icon: FiMonitor, title: "Computer Lab", desc: "Practical digital literacy" },
+  { icon: FiShield, title: "Safe Hostel", desc: "24/7 supervised campus care" },
 ];
 
 const ADMISSION_STEPS = [
-  {
-    no: "01",
-    title: "Fill Online Form",
-    detail: "Enter student, father/guardian, residential address, and preferred programme details in 3 minutes.",
-  },
-  {
-    no: "02",
-    title: "Upload Photo & ID",
-    detail: "Attach a clear passport-size student photograph along with Aadhaar Card or Birth Certificate.",
-  },
-  {
-    no: "03",
-    title: "Office Interaction",
-    detail: "Receive your application number and attend a friendly assessment with our Madrasa Asatizah.",
-  },
-  {
-    no: "04",
-    title: "Student Portal Access",
-    detail: "Once approved, receive your official Student ID, digital ID card, marksheets & fee ledger access.",
-  },
+  { no: "01", title: "Online Form", detail: "Student & guardian details in 3 minutes." },
+  { no: "02", title: "Documents", detail: "Upload photo & Aadhaar or Birth Certificate." },
+  { no: "03", title: "Assessment", detail: "Short interaction with our Asatizah." },
+  { no: "04", title: "Student ID", detail: "Receive portal access, ID card & fee ledger." },
 ];
 
 const REVIEWS = [
   {
-    role: "Parent of Hifz Student",
-    quote: "The discipline, daily Salah routine, and gentle guidance of the teachers transformed our child's character and confidence.",
+    role: "Parent · Hifz Track",
+    quote: "The discipline, daily Salah routine, and gentle mentorship transformed our child's character.",
   },
   {
     role: "Guardian · Katihar",
-    quote: "Rarely do you find a madrasa that balances authentic Deeni knowledge with English, Maths, and cleanliness so sincerely.",
+    quote: "Balances authentic Deeni education with English, Maths, and campus cleanliness sincerely.",
   },
   {
     role: "Senior Student",
-    quote: "Our Asatizah explain every lesson with patience and care. The campus feels peaceful like a second home.",
+    quote: "Asatizah teach with patience and warmth. The campus feels peaceful like a second home.",
   },
 ];
 
@@ -252,86 +236,55 @@ export default function HomeClient() {
 
   return (
     <>
-      {/* CINEMATIC SANCTUARY HERO */}
+      {/* NEAT & CLEAN HERO: MADRASA NAME + FEATURED CAMPUS VISUAL */}
       <section className="relative overflow-hidden bg-gradient-to-b from-[#041D15] via-[#062B1F] to-[#083526] text-white">
         <div className="d2-geo-grid pointer-events-none absolute inset-0" />
         <div
-          className="pointer-events-none absolute -top-24 left-1/2 h-[420px] w-[760px] -translate-x-1/2 rounded-full opacity-40 blur-3xl"
+          className="pointer-events-none absolute -top-24 left-1/2 h-[380px] w-[700px] -translate-x-1/2 rounded-full opacity-35 blur-3xl"
           style={{
             background:
-              "radial-gradient(circle, rgba(16,185,129,0.45) 0%, rgba(245,158,11,0.18) 50%, transparent 75%)",
+              "radial-gradient(circle, rgba(16,185,129,0.45) 0%, rgba(245,158,11,0.16) 50%, transparent 75%)",
           }}
         />
 
-        <div className="relative mx-auto grid max-w-7xl items-center gap-8 px-4 pb-12 pt-7 sm:px-6 sm:pb-16 sm:pt-12 lg:grid-cols-12 lg:gap-10 lg:px-8 lg:pb-20 lg:pt-14">
-          {/* LEFT: AUTHENTIC CALLIGRAPHY + BOLD HEADLINE + CTAS */}
-          <div className="min-w-0 lg:col-span-6">
-            <div className="d2-rise inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-900/60 px-3.5 py-1.5 text-[11px] font-bold tracking-wide text-emerald-200 backdrop-blur-md sm:text-xs">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
-              </span>
-              Admissions Open · Session 2026–27
-            </div>
-
-            <p className="font-arabic d2-rise mt-4 text-2xl font-bold text-amber-300 sm:text-3xl lg:text-4xl" dir="rtl">
+        <div className="relative mx-auto grid max-w-7xl items-center gap-6 px-4 py-8 sm:px-6 sm:py-12 lg:grid-cols-12 lg:gap-10 lg:px-8 lg:py-14">
+          {/* LEFT: PURE IDENTITY — MADRASA NAME + MINIMAL ACTION */}
+          <div className="min-w-0 text-center lg:col-span-5 lg:text-left">
+            <p className="font-arabic d2-rise text-2xl font-bold text-amber-300 sm:text-3xl" dir="rtl">
               مدرسہ مجمع البحرین بیجول
             </p>
 
-            <h1 className="d2-rise-d1 mt-3 text-3xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[54px]">
-              Where{" "}
+            <h1 className="d2-rise-d1 mt-2 text-3xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-4xl lg:text-5xl">
+              Madrasa{" "}
               <span className="bg-gradient-to-r from-amber-200 via-amber-300 to-emerald-200 bg-clip-text text-transparent">
-                Islamic Wisdom
-              </span>{" "}
-              Meets Modern Excellence.
+                Majmaul Bahrain
+              </span>
             </h1>
 
-            <p className="d2-rise-d2 mt-4 max-w-xl text-sm leading-6 text-emerald-100/85 sm:text-base sm:leading-7">
-              {heroMedia.subtitle ||
-                "Madrasa Majmaul Bahrain Bijol nurtures confident, disciplined students through Hifz-ul-Quran, Darse Nizami, and modern academic education."}
+            <p className="d2-rise-d2 mt-2.5 inline-flex items-center gap-1.5 text-xs font-semibold tracking-wide text-emerald-100/80 sm:text-sm">
+              <FiMapPin className="text-amber-300" /> Bijol · Katihar, Bihar
             </p>
 
-            {/* ACTION BUTTONS */}
-            <div className="d2-rise-d2 mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+            <div className="d2-rise-d2 mt-6 flex flex-wrap items-center justify-center gap-2.5 lg:justify-start">
               <Link
                 href="/admission"
-                className="inline-flex h-12 items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-amber-400 to-amber-300 px-7 text-sm font-extrabold text-emerald-950 shadow-xl shadow-amber-500/20 transition hover:brightness-105 sm:text-base"
+                className="inline-flex h-11 items-center gap-2 rounded-xl bg-gradient-to-r from-amber-400 to-amber-300 px-5 text-xs font-extrabold text-emerald-950 shadow-lg shadow-amber-500/20 transition hover:brightness-105 sm:text-sm"
               >
-                Apply for Admission <FiArrowRight />
+                Admissions 2026–27 <FiArrowRight />
               </Link>
-              <Link
-                href="/courses"
-                className="inline-flex h-12 items-center justify-center gap-2 rounded-2xl border border-white/25 bg-white/10 px-6 text-sm font-bold text-white backdrop-blur-md transition hover:bg-white hover:text-emerald-950"
+              <a
+                href="#courses"
+                className="inline-flex h-11 items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-5 text-xs font-bold text-white backdrop-blur-md transition hover:bg-white hover:text-emerald-950 sm:text-sm"
               >
-                <FiBookOpen /> Explore Programmes
-              </Link>
-              <Link
-                href="/login"
-                className="inline-flex h-12 items-center justify-center gap-2 rounded-2xl border border-emerald-400/30 bg-emerald-900/40 px-5 text-sm font-bold text-emerald-100 transition hover:bg-emerald-800/60"
-              >
-                <FiUser /> Student Login
-              </Link>
-            </div>
-
-            {/* QUICK TRUST METRICS */}
-            <div className="mt-8 grid grid-cols-3 gap-2.5 border-t border-white/10 pt-6 sm:gap-4">
-              {[
-                { val: "60+", lbl: "Active Students" },
-                { val: "4+", lbl: "Expert Asatizah" },
-                { val: "100%", lbl: "Deeni & Modern" },
-              ].map((m) => (
-                <div key={m.lbl} className="rounded-2xl border border-white/10 bg-white/5 px-3 py-3 text-center sm:px-4">
-                  <p className="text-xl font-extrabold text-amber-300 sm:text-2xl">{m.val}</p>
-                  <p className="mt-0.5 text-[11px] font-medium text-emerald-100/80 sm:text-xs">{m.lbl}</p>
-                </div>
-              ))}
+                Courses
+              </a>
             </div>
           </div>
 
-          {/* RIGHT: UNOBSTRUCTED FRAMED CAMPUS PHOTO SHOWCASE */}
-          <div className="min-w-0 lg:col-span-6">
-            <div className="relative overflow-hidden rounded-[28px] border border-white/15 bg-emerald-950/60 p-2.5 shadow-2xl backdrop-blur-xl sm:rounded-[34px] sm:p-3.5">
-              <div className="relative aspect-[16/11] w-full overflow-hidden rounded-[22px] bg-emerald-900 sm:rounded-[26px]">
+          {/* RIGHT: CLEAN UNCLUTTERED HERO IMAGE */}
+          <div className="min-w-0 lg:col-span-7">
+            <div className="overflow-hidden rounded-3xl border border-white/15 bg-emerald-950/60 p-2 shadow-2xl backdrop-blur-xl sm:p-2.5">
+              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[20px] bg-emerald-900">
                 {heroMedia.is_visible && heroMedia.image_url ? (
                   <img
                     src={heroMedia.image_url}
@@ -343,34 +296,6 @@ export default function HomeClient() {
                     <FaMosque className="text-6xl opacity-40" />
                   </div>
                 )}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
-                <div className="absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2 sm:bottom-4 sm:left-4 sm:right-4">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-black/55 px-3 py-1 text-[11px] font-bold text-white backdrop-blur-md">
-                    <FiMapPin className="text-amber-300" /> Bijol, Katihar, Bihar
-                  </span>
-                  <a
-                    href="#gallery"
-                    className="inline-flex items-center gap-1 rounded-full bg-white/90 px-3 py-1 text-[11px] font-extrabold text-emerald-950 shadow hover:bg-white"
-                  >
-                    Campus Tour <FiArrowUpRight />
-                  </a>
-                </div>
-              </div>
-
-              {/* BOTTOM INFO BAR INSIDE FRAME */}
-              <div className="mt-2.5 grid grid-cols-2 gap-2 sm:mt-3 sm:gap-3">
-                <div className="rounded-2xl border border-white/10 bg-white/5 px-3.5 py-2.5">
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-300">Academic Tracks</p>
-                  <p className="mt-0.5 truncate text-xs font-bold text-white sm:text-sm">
-                    Nazrah · Hifz · Darse Nizami
-                  </p>
-                </div>
-                <div className="rounded-2xl border border-white/10 bg-white/5 px-3.5 py-2.5">
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-amber-300">Quranic Motto</p>
-                  <p className="font-arabic mt-0.5 truncate text-sm font-bold text-amber-200" dir="rtl">
-                    رَبِّ زِدْنِي عِلْمًا
-                  </p>
-                </div>
               </div>
             </div>
           </div>
@@ -379,16 +304,16 @@ export default function HomeClient() {
 
       {/* LIVE NOTICE MARQUEE STRIP */}
       {notices.length > 0 && (
-        <div className="overflow-hidden border-y border-emerald-900/10 bg-emerald-950 py-2.5 text-white">
+        <div className="overflow-hidden border-y border-emerald-900/10 bg-emerald-950 py-2 text-white">
           <div className="d2-marquee-track items-center gap-8 px-4">
             {[...notices, ...notices].map((n, idx) => (
               <button
                 key={`${n.id}-${idx}`}
                 type="button"
                 onClick={() => setSelectedNotice(n)}
-                className="inline-flex shrink-0 items-center gap-2 text-xs font-semibold text-emerald-100 hover:text-amber-300 sm:text-sm"
+                className="inline-flex shrink-0 items-center gap-2 text-xs font-semibold text-emerald-100 hover:text-amber-300"
               >
-                <span className="inline-flex items-center gap-1 rounded-full bg-amber-400/20 px-2.5 py-0.5 text-[10px] font-extrabold text-amber-300">
+                <span className="inline-flex items-center gap-1 rounded-full bg-amber-400/20 px-2 py-0.5 text-[10px] font-extrabold text-amber-300">
                   <FiBell /> {n.important ? "IMPORTANT" : "NOTICE"}
                 </span>
                 <span>{n.title}</span>
@@ -399,73 +324,64 @@ export default function HomeClient() {
         </div>
       )}
 
-      {/* BENTO FACILITIES & ABOUT */}
-      <section id="about" className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
-        <div className="grid gap-6 lg:grid-cols-12 lg:items-stretch">
-          {/* ABOUT IMAGE CARD */}
+      {/* COMPACT ABOUT & FACILITIES HORIZONTAL BENTO */}
+      <section id="about" className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
+        <div className="grid gap-4 lg:grid-cols-12 lg:items-stretch">
           {aboutMedia.is_visible && aboutMedia.image_url && (
-            <div className="relative overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm lg:col-span-5">
+            <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm lg:col-span-4">
               <img
                 src={aboutMedia.image_url}
                 alt={aboutMedia.alt_text || "About Madrasa"}
-                className="h-64 w-full object-cover sm:h-80 lg:h-full"
+                className="h-52 w-full object-cover sm:h-60 lg:h-full"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-emerald-950/85 via-emerald-950/20 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 p-5 text-white sm:p-6">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-400 px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-emerald-950">
-                  <FiCheckCircle /> Trusted Since Foundation
+              <div className="absolute inset-0 bg-gradient-to-t from-emerald-950/80 via-transparent to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 p-4 text-white">
+                <span className="inline-flex items-center gap-1 rounded-full bg-amber-400 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-emerald-950">
+                  <FiCheckCircle /> Disciplined Campus
                 </span>
-                <p className="mt-2 text-lg font-extrabold sm:text-xl">
-                  Peaceful Islamic &amp; Academic Environment
-                </p>
               </div>
             </div>
           )}
 
-          {/* ABOUT TEXT + 4 FACILITY CARDS */}
-          <div className={`flex flex-col justify-between gap-5 ${aboutMedia.is_visible && aboutMedia.image_url ? "lg:col-span-7" : "lg:col-span-12"}`}>
-            <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-              <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-emerald-700">
-                About Our Madrasa
-              </p>
-              <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl lg:text-4xl">
-                {aboutMedia.title || "Excellence in Islamic & Modern Education"}
-              </h2>
-              <p className="mt-3 text-sm leading-7 text-slate-600 sm:text-base">
-                {aboutMedia.subtitle ||
-                  "Madrasa Majmaul Bahrain Bijol is dedicated to nurturing students with strong Iman, noble akhlaq, and quality academic knowledge so they succeed with dignity in both Deen and Dunya."}
-              </p>
-              <div className="mt-5 flex flex-wrap gap-2.5">
+          <div className={`flex flex-col justify-between gap-4 ${aboutMedia.is_visible && aboutMedia.image_url ? "lg:col-span-8" : "lg:col-span-12"}`}>
+            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-emerald-700">
+                    About Madrasa
+                  </p>
+                  <h2 className="mt-1 text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">
+                    {aboutMedia.title || "Authentic Deeni & Modern Education"}
+                  </h2>
+                </div>
                 <Link
                   href="/admission"
-                  className="inline-flex items-center gap-2 rounded-xl bg-emerald-800 px-5 py-2.5 text-xs font-extrabold text-white hover:bg-emerald-700 sm:text-sm"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-800 px-4 py-2 text-xs font-extrabold text-white hover:bg-emerald-700"
                 >
-                  Apply Now <FiArrowRight />
+                  Apply <FiArrowRight />
                 </Link>
-                <a
-                  href="#courses"
-                  className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-5 py-2.5 text-xs font-bold text-slate-800 hover:bg-slate-100 sm:text-sm"
-                >
-                  View Curriculum
-                </a>
               </div>
+              <p className="mt-2 text-xs leading-6 text-slate-600 sm:text-sm">
+                {aboutMedia.subtitle ||
+                  "Dedicated to nurturing students with strong Iman, noble character, and balanced Islamic and contemporary learning."}
+              </p>
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               {FACILITIES.map((f) => {
                 const Icon = f.icon;
                 return (
                   <div
                     key={f.title}
-                    className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-emerald-300 hover:shadow-md sm:p-5"
+                    className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm transition hover:border-emerald-300"
                   >
-                    <div className="flex items-center gap-3">
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-lg text-emerald-700">
-                        <Icon />
-                      </span>
-                      <h3 className="text-base font-extrabold text-slate-900">{f.title}</h3>
+                    <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-50 text-base text-emerald-700">
+                      <Icon />
+                    </span>
+                    <div className="mt-2.5">
+                      <h3 className="text-xs font-extrabold text-slate-900 sm:text-sm">{f.title}</h3>
+                      <p className="mt-0.5 text-[11px] leading-4 text-slate-500">{f.desc}</p>
                     </div>
-                    <p className="mt-2 text-xs leading-5 text-slate-600 sm:text-[13px]">{f.desc}</p>
                   </div>
                 );
               })}
@@ -474,67 +390,120 @@ export default function HomeClient() {
         </div>
       </section>
 
-      {/* NOTICE BOARD SECTION */}
-      <section id="notices" className="bg-white py-12 sm:py-16">
+      {/* COURSES: COMPACT HORIZONTAL ROWS */}
+      <section id="courses" className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+        <div className="flex items-end justify-between gap-3">
+          <div>
+            <p className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-[0.2em] text-emerald-700">
+              <FiLayers /> Programmes
+            </p>
+            <h2 className="mt-1 text-xl font-extrabold text-slate-900 sm:text-2xl">
+              Courses We Offer
+            </h2>
+          </div>
+          <Link href="/courses" className="inline-flex items-center gap-1 text-xs font-extrabold text-emerald-800 hover:underline sm:text-sm">
+            All Courses <FiArrowRight />
+          </Link>
+        </div>
+
+        <div className="no-scrollbar mt-5 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 md:grid md:grid-cols-2 md:overflow-visible lg:grid-cols-3">
+          {courses.map((c, idx) => (
+            <article
+              key={c.id}
+              className="group flex w-[80vw] max-w-[320px] shrink-0 snap-start items-center gap-3.5 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm transition hover:border-emerald-400 hover:shadow-md md:w-auto md:max-w-none"
+            >
+              {c.image_url ? (
+                <img
+                  src={c.image_url}
+                  alt={c.name}
+                  loading="lazy"
+                  className="h-20 w-20 shrink-0 rounded-xl bg-slate-100 object-cover"
+                />
+              ) : (
+                <div className="flex h-20 w-20 shrink-0 flex-col items-center justify-center rounded-xl bg-gradient-to-br from-emerald-950 via-emerald-800 to-teal-700 text-white">
+                  <FiBookOpen className="text-lg" />
+                  <span className="mt-1 font-mono text-[10px] font-bold text-amber-300">0{idx + 1}</span>
+                </div>
+              )}
+
+              <div className="min-w-0 flex-1">
+                <div className="flex items-start justify-between gap-2">
+                  <h3 className="truncate text-sm font-extrabold text-slate-900 sm:text-base">{c.name}</h3>
+                  <Link
+                    href="/admission"
+                    aria-label={`Enroll in ${c.name}`}
+                    className="shrink-0 rounded-lg bg-emerald-50 p-1.5 text-emerald-800 hover:bg-emerald-800 hover:text-white"
+                  >
+                    <FiArrowUpRight className="text-xs" />
+                  </Link>
+                </div>
+                <p className="mt-1 line-clamp-2 text-[11px] leading-4 text-slate-600 sm:text-xs">
+                  {c.description || "Structured Islamic & academic instruction."}
+                </p>
+                <span className="mt-2 inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-800">
+                  <FiClock className="text-[10px]" /> {c.duration || "Regular"}
+                </span>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* NOTICE BOARD: COMPACT HORIZONTAL CARDS */}
+      <section id="notices" className="bg-white py-9 sm:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+          <div className="flex items-end justify-between gap-3">
             <div>
-              <p className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-[0.22em] text-emerald-700">
+              <p className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-[0.2em] text-emerald-700">
                 <FiBell /> Official Circulars
               </p>
-              <h2 className="mt-2 text-2xl font-extrabold text-slate-900 sm:text-4xl">
+              <h2 className="mt-1 text-xl font-extrabold text-slate-900 sm:text-2xl">
                 Notice Board
               </h2>
             </div>
-            <p className="text-xs font-medium text-slate-500 sm:text-sm">
-              Tap any notice to open the complete circular &amp; attachment
-            </p>
+            <p className="text-[11px] font-medium text-slate-500 sm:text-xs">Tap to read circular</p>
           </div>
 
           {notices.length === 0 ? (
-            <div className="mt-7 rounded-3xl border border-dashed border-slate-300 bg-slate-50 p-10 text-center text-sm text-slate-500">
-              No published notices right now. Check back soon for exam &amp; admission announcements.
+            <div className="mt-5 rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-6 text-center text-xs text-slate-500">
+              No published notices right now.
             </div>
           ) : (
-            <div className="no-scrollbar mt-7 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 md:grid md:grid-cols-3 md:overflow-visible">
+            <div className="no-scrollbar mt-5 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 md:grid md:grid-cols-2 md:overflow-visible lg:grid-cols-3">
               {notices.map((n) => (
                 <button
                   key={n.id}
                   type="button"
                   onClick={() => setSelectedNotice(n)}
-                  className="group flex w-[82vw] shrink-0 snap-start flex-col overflow-hidden rounded-3xl border border-slate-200 bg-[#F9FBF9] text-left transition hover:-translate-y-1 hover:border-emerald-300 hover:shadow-xl md:w-auto"
+                  className="group flex w-[78vw] max-w-[320px] shrink-0 snap-start items-center gap-3 rounded-2xl border border-slate-200 bg-[#F9FBF9] p-3 text-left transition hover:border-emerald-300 hover:shadow-md md:w-auto md:max-w-none"
                 >
-                  {n.image_url && (
-                    <div className="h-44 w-full overflow-hidden bg-slate-100">
-                      <img
-                        src={n.image_url}
-                        alt={n.title}
-                        loading="lazy"
-                        className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                      />
+                  {n.image_url ? (
+                    <img
+                      src={n.image_url}
+                      alt={n.title}
+                      loading="lazy"
+                      className="h-16 w-16 shrink-0 rounded-xl bg-slate-100 object-cover"
+                    />
+                  ) : (
+                    <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-lg text-emerald-800">
+                      <FiBell />
                     </div>
                   )}
-                  <div className="flex flex-1 flex-col p-5">
-                    <div className="flex items-center justify-between gap-2 text-xs">
+
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center gap-2 text-[10px]">
                       <span className="inline-flex items-center gap-1 font-semibold text-slate-500">
                         <FiCalendar /> {fmtDate(n.notice_date)}
                       </span>
                       {n.important && (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-rose-100 px-2.5 py-0.5 text-[10px] font-extrabold text-rose-700">
-                          <FiStar /> Important
+                        <span className="rounded-full bg-rose-100 px-2 py-0.5 font-extrabold text-rose-700">
+                          Important
                         </span>
                       )}
                     </div>
-                    <h3 className="mt-3 text-base font-extrabold text-slate-900 sm:text-lg">
-                      {n.title}
-                    </h3>
-                    {n.description && (
-                      <p className="mt-2 line-clamp-2 flex-1 text-xs leading-5 text-slate-600 sm:text-sm">
-                        {n.description}
-                      </p>
-                    )}
-                    <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-extrabold text-emerald-700">
-                      Read Full Notice <FiArrowRight className="transition group-hover:translate-x-1" />
+                    <h3 className="mt-1 truncate text-sm font-extrabold text-slate-900">{n.title}</h3>
+                    <span className="mt-1 inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700">
+                      View Details <FiArrowRight className="transition group-hover:translate-x-0.5" />
                     </span>
                   </div>
                 </button>
@@ -544,130 +513,28 @@ export default function HomeClient() {
         </div>
       </section>
 
-      {/* COURSES SECTION */}
-      <section id="courses" className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-        <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
-          <div>
-            <p className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-[0.22em] text-emerald-700">
-              <FiLayers /> Academic Programmes
-            </p>
-            <h2 className="mt-2 text-2xl font-extrabold text-slate-900 sm:text-4xl">
-              Courses We Offer
-            </h2>
-          </div>
-          <Link href="/courses" className="inline-flex items-center gap-1.5 text-sm font-extrabold text-emerald-800 hover:underline">
-            Explore All Courses <FiArrowRight />
-          </Link>
-        </div>
-
-        <div className="no-scrollbar mt-7 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 md:grid md:grid-cols-3 md:overflow-visible">
-          {courses.map((c, idx) => (
-            <article
-              key={c.id}
-              className="group flex w-[82vw] shrink-0 snap-start flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1.5 hover:border-emerald-400 hover:shadow-xl md:w-auto"
-            >
-              {c.image_url ? (
-                <div className="relative h-44 w-full overflow-hidden bg-slate-100">
-                  <img
-                    src={c.image_url}
-                    alt={c.name}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                  />
-                </div>
-              ) : (
-                <div className="flex h-24 items-center justify-between bg-gradient-to-br from-emerald-950 via-emerald-800 to-teal-700 px-5 text-white">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white/15 text-xl backdrop-blur-sm">
-                    <FiBookOpen />
-                  </span>
-                  <span className="font-mono text-xs font-bold text-amber-300">0{idx + 1}</span>
-                </div>
-              )}
-              <div className="flex flex-1 flex-col p-5">
-                <h3 className="text-lg font-extrabold text-slate-900 sm:text-xl">{c.name}</h3>
-                <p className="mt-2 flex-1 text-xs leading-6 text-slate-600 sm:text-sm">
-                  {c.description || "Structured Islamic and academic instruction with continuous mentorship."}
-                </p>
-                <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-4">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-800">
-                    <FiClock /> {c.duration || "Regular"}
-                  </span>
-                  <Link
-                    href="/admission"
-                    className="inline-flex items-center gap-1 text-xs font-extrabold text-emerald-800 hover:text-emerald-600"
-                  >
-                    Enroll <FiArrowUpRight />
-                  </Link>
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      {/* TOPPERS PODIUM (WHEN PUBLISHED) */}
-      {toppers.length > 0 && (
-        <section id="toppers" className="bg-gradient-to-br from-emerald-950 via-[#072B1F] to-slate-950 py-14 text-white sm:py-16">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="text-center">
-              <p className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-[0.24em] text-amber-300">
-                <FiAward /> Academic Honours
-              </p>
-              <h2 className="mt-2 text-3xl font-extrabold sm:text-4xl">Our Shining Toppers</h2>
-            </div>
-
-            <div className="no-scrollbar mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:overflow-visible">
-              {toppers.map((tp) => (
-                <article
-                  key={tp.id}
-                  className="w-[75vw] shrink-0 snap-start overflow-hidden rounded-3xl border border-amber-300/25 bg-white/5 p-3 backdrop-blur-md sm:w-auto"
-                >
-                  <div className="relative aspect-[4/4] w-full overflow-hidden rounded-2xl bg-emerald-900">
-                    {tp.photo_url ? (
-                      <img src={tp.photo_url} alt={tp.student_name} className="h-full w-full object-cover object-top" />
-                    ) : (
-                      <div className="flex h-full items-center justify-center text-5xl text-amber-300">
-                        <FiAward />
-                      </div>
-                    )}
-                    <span className="absolute left-3 top-3 rounded-full bg-gradient-to-r from-amber-400 to-amber-300 px-3 py-1 text-xs font-black text-emerald-950 shadow">
-                      Rank {tp.rank}
-                    </span>
-                  </div>
-                  <div className="p-3 pt-4 text-center">
-                    <h3 className="text-lg font-extrabold text-white">{tp.student_name}</h3>
-                    {tp.course && <p className="mt-1 text-xs font-bold text-amber-300">{tp.course}</p>}
-                    {tp.description && <p className="mt-2 line-clamp-2 text-xs text-emerald-100/75">{tp.description}</p>}
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* ASATIZAH / FACULTY */}
+      {/* ASATIZAH / FACULTY: COMPACT PORTRAIT ROW & STRIP */}
       {teachers.length > 0 && (
-        <section id="teachers" className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-          <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+        <section id="teachers" className="mx-auto max-w-7xl px-4 py-9 sm:px-6 sm:py-12 lg:px-8">
+          <div className="flex items-end justify-between gap-2">
             <div>
-              <p className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-[0.22em] text-emerald-700">
-                <FiUsers /> Faculty &amp; Mentors
+              <p className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-[0.2em] text-emerald-700">
+                <FiUsers /> Faculty
               </p>
-              <h2 className="mt-2 text-2xl font-extrabold text-slate-900 sm:text-4xl">
+              <h2 className="mt-1 text-xl font-extrabold text-slate-900 sm:text-2xl">
                 Meet Our Asatizah
               </h2>
             </div>
-            <p className="text-xs text-slate-500 sm:text-sm">Dedicated scholars guiding every student</p>
+            <p className="text-[11px] text-slate-500 sm:text-xs">Mentors &amp; Scholars</p>
           </div>
 
-          <div className="no-scrollbar mt-7 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:overflow-visible">
+          <div className="no-scrollbar mt-5 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:overflow-visible">
             {teachers.map((t) => (
               <article
                 key={t.id}
-                className="group w-[72vw] shrink-0 snap-start overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1.5 hover:border-emerald-300 hover:shadow-xl sm:w-auto"
+                className="group flex w-[74vw] max-w-[290px] shrink-0 snap-start items-center gap-3 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm transition hover:border-emerald-300 hover:shadow-md sm:w-auto sm:max-w-none"
               >
-                <div className="relative aspect-[4/4.4] w-full overflow-hidden bg-slate-100">
+                <div className="h-20 w-20 shrink-0 overflow-hidden rounded-xl bg-slate-100">
                   {t.image_url ? (
                     <img
                       src={t.image_url}
@@ -676,43 +543,85 @@ export default function HomeClient() {
                       className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105"
                     />
                   ) : (
-                    <div className="flex h-full items-center justify-center text-5xl text-slate-300">
+                    <div className="flex h-full items-center justify-center text-2xl text-slate-300">
                       <FiUser />
                     </div>
                   )}
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-emerald-950/90 via-emerald-950/40 to-transparent p-4 text-white">
-                    <span className="inline-block rounded-full bg-amber-400 px-2.5 py-0.5 text-[10px] font-extrabold text-emerald-950">
-                      {t.subject}
-                    </span>
-                    <h3 className="mt-1.5 text-base font-extrabold leading-snug">{t.name}</h3>
-                  </div>
                 </div>
-                {t.short_details && (
-                  <div className="p-4">
-                    <p className="line-clamp-2 text-xs leading-5 text-slate-600">{t.short_details}</p>
-                  </div>
-                )}
+                <div className="min-w-0 flex-1">
+                  <span className="inline-block rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-extrabold text-amber-900">
+                    {t.subject}
+                  </span>
+                  <h3 className="mt-1 line-clamp-2 text-xs font-extrabold leading-snug text-slate-900 sm:text-sm">
+                    {t.name}
+                  </h3>
+                  {t.short_details && (
+                    <p className="mt-1 line-clamp-1 text-[11px] text-slate-500">{t.short_details}</p>
+                  )}
+                </div>
               </article>
             ))}
           </div>
         </section>
       )}
 
-      {/* INTERACTIVE CAMPUS GALLERY SHOWCASE */}
-      <section id="gallery" className="bg-white py-12 sm:py-16">
+      {/* COMPACT TOPPERS STRIP (WHEN PUBLISHED) */}
+      {toppers.length > 0 && (
+        <section id="toppers" className="bg-gradient-to-br from-emerald-950 via-[#072B1F] to-slate-950 py-10 text-white">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="flex items-end justify-between gap-2">
+              <div>
+                <p className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-[0.22em] text-amber-300">
+                  <FiAward /> Academic Honours
+                </p>
+                <h2 className="mt-1 text-xl font-extrabold sm:text-2xl">Our Shining Toppers</h2>
+              </div>
+            </div>
+
+            <div className="no-scrollbar mt-5 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:overflow-visible">
+              {toppers.map((tp) => (
+                <article
+                  key={tp.id}
+                  className="flex w-[72vw] max-w-[280px] shrink-0 snap-start items-center gap-3 rounded-2xl border border-amber-300/25 bg-white/5 p-3 backdrop-blur-md sm:w-auto sm:max-w-none"
+                >
+                  <div className="h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-emerald-900">
+                    {tp.photo_url ? (
+                      <img src={tp.photo_url} alt={tp.student_name} className="h-full w-full object-cover object-top" />
+                    ) : (
+                      <div className="flex h-full items-center justify-center text-2xl text-amber-300">
+                        <FiAward />
+                      </div>
+                    )}
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <span className="inline-block rounded-full bg-amber-400 px-2 py-0.5 text-[10px] font-black text-emerald-950">
+                      Rank {tp.rank}
+                    </span>
+                    <h3 className="mt-1 truncate text-sm font-extrabold text-white">{tp.student_name}</h3>
+                    {tp.course && <p className="truncate text-[11px] font-semibold text-emerald-200">{tp.course}</p>}
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* CAMPUS GALLERY SHOWCASE */}
+      <section id="gallery" className="bg-white py-10 sm:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
             <div>
-              <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-emerald-700">
+              <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-emerald-700">
                 Visual Tour
               </p>
-              <h2 className="mt-2 text-2xl font-extrabold text-slate-900 sm:text-4xl">
+              <h2 className="mt-1 text-xl font-extrabold text-slate-900 sm:text-2xl">
                 Campus Gallery
               </h2>
             </div>
 
             {categories.length > 2 && (
-              <div className="no-scrollbar flex gap-2 overflow-x-auto pb-1">
+              <div className="no-scrollbar flex gap-1.5 overflow-x-auto pb-1">
                 {categories.map((cat) => (
                   <button
                     key={cat}
@@ -722,7 +631,7 @@ export default function HomeClient() {
                       setActiveGalleryIdx(0);
                       setLightboxIdx(null);
                     }}
-                    className={`shrink-0 rounded-full px-4 py-1.5 text-xs font-extrabold transition ${
+                    className={`shrink-0 rounded-full px-3.5 py-1 text-[11px] font-extrabold transition ${
                       selectedCategory === cat
                         ? "bg-emerald-800 text-white shadow"
                         : "border border-slate-200 bg-slate-50 text-slate-700 hover:bg-emerald-50"
@@ -736,47 +645,42 @@ export default function HomeClient() {
           </div>
 
           {featuredGallery && (
-            <div className="mt-7 grid gap-5 lg:grid-cols-12">
-              {/* SPOTLIGHT STAGE */}
+            <div className="mt-5 grid gap-4 lg:grid-cols-12">
               <div className="lg:col-span-8">
                 <button
                   type="button"
                   onClick={() => setLightboxIdx(safeGalleryIdx)}
-                  className="group relative block aspect-[16/10] w-full overflow-hidden rounded-3xl border border-slate-200 bg-slate-100 text-left shadow-lg"
+                  className="group relative block aspect-[16/9] max-h-[400px] w-full overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 text-left shadow-md"
                 >
                   <img
                     src={featuredGallery.image_url}
                     alt={featuredGallery.title}
                     className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.02]"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent" />
-                  <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 text-white sm:p-7">
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
+                  <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4 text-white sm:p-5">
                     <div>
                       {featuredGallery.category && (
-                        <span className="rounded-full bg-emerald-500 px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-emerald-950">
+                        <span className="rounded-full bg-emerald-500 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-emerald-950">
                           {featuredGallery.category}
                         </span>
                       )}
-                      <h3 className="mt-2 text-xl font-extrabold sm:text-2xl">{featuredGallery.title}</h3>
-                      {featuredGallery.description && (
-                        <p className="mt-1 text-xs text-slate-200 sm:text-sm">{featuredGallery.description}</p>
-                      )}
+                      <h3 className="mt-1.5 text-base font-extrabold sm:text-xl">{featuredGallery.title}</h3>
                     </div>
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/90 text-slate-900 shadow-lg">
-                      <FiMaximize2 />
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/90 text-slate-900 shadow">
+                      <FiMaximize2 className="text-sm" />
                     </span>
                   </div>
                 </button>
               </div>
 
-              {/* FILMSTRIP THUMBNAILS (SWIPEABLE ON MOBILE, LIST ON DESKTOP) */}
-              <div className="no-scrollbar flex gap-3 overflow-x-auto pb-1 lg:col-span-4 lg:max-h-[450px] lg:flex-col lg:overflow-y-auto">
+              <div className="no-scrollbar flex gap-2.5 overflow-x-auto pb-1 lg:col-span-4 lg:max-h-[400px] lg:flex-col lg:overflow-y-auto">
                 {filteredGallery.map((g, idx) => (
                   <button
                     key={g.id}
                     type="button"
                     onClick={() => setActiveGalleryIdx(idx)}
-                    className={`flex w-56 shrink-0 items-center gap-3 rounded-2xl border p-2.5 text-left transition lg:w-full ${
+                    className={`flex w-52 shrink-0 items-center gap-2.5 rounded-xl border p-2 text-left transition lg:w-full ${
                       safeGalleryIdx === idx
                         ? "border-emerald-600 bg-emerald-50/70 shadow-sm"
                         : "border-slate-200 bg-white hover:bg-slate-50"
@@ -785,14 +689,13 @@ export default function HomeClient() {
                     <img
                       src={g.image_url}
                       alt={g.title}
-                      className="h-16 w-20 shrink-0 rounded-xl object-cover"
+                      className="h-14 w-16 shrink-0 rounded-lg object-cover"
                     />
                     <div className="min-w-0 flex-1">
                       <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-700">
                         {g.category || "Campus"}
                       </p>
-                      <p className="truncate text-sm font-extrabold text-slate-900">{g.title}</p>
-                      <p className="line-clamp-1 text-[11px] text-slate-500">{g.description || "View photo"}</p>
+                      <p className="truncate text-xs font-extrabold text-slate-900 sm:text-sm">{g.title}</p>
                     </div>
                   </button>
                 ))}
@@ -802,83 +705,86 @@ export default function HomeClient() {
         </div>
       </section>
 
-      {/* INTERACTIVE ADMISSION STEPS + TESTIMONIALS */}
-      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-        <div className="rounded-3xl bg-gradient-to-br from-emerald-950 via-emerald-900 to-teal-900 p-6 text-white shadow-2xl sm:p-10">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+      {/* COMPACT ADMISSION STEPS + TESTIMONIALS */}
+      <section className="mx-auto max-w-7xl px-4 py-9 sm:px-6 sm:py-12 lg:px-8">
+        <div className="rounded-3xl bg-gradient-to-br from-emerald-950 via-emerald-900 to-teal-900 p-5 text-white shadow-xl sm:p-7">
+          <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
             <div>
-              <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-amber-300">
+              <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-amber-300">
                 Admissions 2026–27
               </p>
-              <h2 className="mt-2 text-2xl font-extrabold sm:text-4xl">
-                Interactive Admission Guide
+              <h2 className="mt-1 text-xl font-extrabold sm:text-2xl">
+                4 Simple Steps to Apply
               </h2>
             </div>
             <Link
               href="/admission"
-              className="inline-flex items-center justify-center gap-2 rounded-2xl bg-amber-400 px-6 py-3.5 text-sm font-extrabold text-emerald-950 shadow-lg hover:bg-amber-300"
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-amber-400 px-5 py-2.5 text-xs font-extrabold text-emerald-950 shadow hover:bg-amber-300 sm:text-sm"
             >
               Start Application <FiArrowRight />
             </Link>
           </div>
 
-          <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="no-scrollbar mt-5 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-1 sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:overflow-visible">
             {ADMISSION_STEPS.map((st, idx) => (
               <button
                 key={st.no}
                 type="button"
                 onClick={() => setActiveStep(idx)}
-                className={`rounded-2xl border p-5 text-left transition ${
+                className={`flex w-[68vw] max-w-[250px] shrink-0 snap-start items-start gap-3 rounded-2xl border p-3.5 text-left transition sm:w-auto sm:max-w-none ${
                   activeStep === idx
-                    ? "border-amber-300 bg-white/15 shadow-lg"
+                    ? "border-amber-300 bg-white/15"
                     : "border-white/15 bg-white/5 hover:bg-white/10"
                 }`}
               >
-                <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-amber-400 text-xs font-black text-emerald-950">
+                <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-amber-400 text-[11px] font-black text-emerald-950">
                   {st.no}
                 </span>
-                <h3 className="mt-3 text-base font-extrabold text-white">{st.title}</h3>
-                <p className="mt-1.5 text-xs leading-5 text-emerald-100/80">{st.detail}</p>
+                <div>
+                  <h3 className="text-xs font-extrabold text-white sm:text-sm">{st.title}</h3>
+                  <p className="mt-0.5 text-[11px] leading-4 text-emerald-100/80">{st.detail}</p>
+                </div>
               </button>
             ))}
           </div>
         </div>
 
-        {/* TESTIMONIALS */}
-        <div className="mt-10 grid gap-5 md:grid-cols-3">
+        <div className="no-scrollbar mt-6 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-1 md:grid md:grid-cols-3 md:overflow-visible">
           {REVIEWS.map((r) => (
-            <div key={r.role} className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-              <div className="flex gap-1 text-amber-500">
-                {[0, 1, 2, 3, 4].map((n) => (
-                  <FiStar key={n} className="fill-amber-400 text-sm" />
-                ))}
+            <div key={r.role} className="w-[78vw] max-w-[310px] shrink-0 snap-start rounded-2xl border border-slate-200 bg-white p-4 shadow-sm md:w-auto md:max-w-none">
+              <div className="flex items-center justify-between gap-2">
+                <p className="text-[11px] font-extrabold uppercase tracking-wider text-emerald-800">
+                  {r.role}
+                </p>
+                <div className="flex gap-0.5 text-amber-500">
+                  {[0, 1, 2, 3, 4].map((n) => (
+                    <FiStar key={n} className="fill-amber-400 text-xs" />
+                  ))}
+                </div>
               </div>
-              <p className="mt-4 text-sm leading-6 text-slate-600">“{r.quote}”</p>
-              <p className="mt-4 text-xs font-extrabold uppercase tracking-wider text-emerald-800">
-                {r.role}
-              </p>
+              <p className="mt-2.5 text-xs leading-5 text-slate-600 sm:text-sm">“{r.quote}”</p>
             </div>
           ))}
         </div>
       </section>
 
       {/* CONTACT & MAP */}
-      <section id="contact" className="mx-auto max-w-7xl overflow-hidden px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-        <div className="grid min-w-0 gap-6 lg:grid-cols-12">
-          <div className="min-w-0 overflow-hidden rounded-3xl bg-emerald-950 p-6 text-white shadow-xl sm:p-8 lg:col-span-5">
-            <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-amber-300">
-              Contact Madrasa Office
+      <section id="contact" className="mx-auto max-w-7xl overflow-hidden px-4 py-9 sm:px-6 sm:py-12 lg:px-8">
+        <div className="grid min-w-0 gap-5 lg:grid-cols-12">
+          <div className="min-w-0 overflow-hidden rounded-2xl bg-emerald-950 p-5 text-white shadow-lg sm:p-6 lg:col-span-5">
+            <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-amber-300">
+              Contact Office
             </p>
-            <h2 className="mt-2 text-2xl font-extrabold sm:text-3xl">We Are Ready To Assist You</h2>
-            <p className="mt-2 text-xs leading-6 text-emerald-100/80 sm:text-sm">
+            <h2 className="mt-1 text-xl font-extrabold sm:text-2xl">Get In Touch</h2>
+            <p className="mt-1.5 text-xs leading-5 text-emerald-100/80">
               Village Bijol, Post Madhepur, P.S. Telta, District Katihar, Bihar – 854317
             </p>
-            <div className="mt-6 space-y-3 text-sm">
-              <a href="tel:+919076699707" className="flex min-w-0 items-center gap-3 rounded-2xl bg-white/10 p-3.5 hover:bg-white/15">
+            <div className="mt-4 space-y-2.5 text-xs sm:text-sm">
+              <a href="tel:+919076699707" className="flex min-w-0 items-center gap-2.5 rounded-xl bg-white/10 p-3 hover:bg-white/15">
                 <FiPhone className="shrink-0 text-amber-300" />
                 <span className="truncate font-bold">+91 9076699707</span>
               </a>
-              <a href="tel:+917050715178" className="flex min-w-0 items-center gap-3 rounded-2xl bg-white/10 p-3.5 hover:bg-white/15">
+              <a href="tel:+917050715178" className="flex min-w-0 items-center gap-2.5 rounded-xl bg-white/10 p-3 hover:bg-white/15">
                 <FiPhone className="shrink-0 text-amber-300" />
                 <span className="truncate font-bold">+91 7050715178</span>
               </a>
@@ -886,53 +792,49 @@ export default function HomeClient() {
                 href="https://wa.me/917050715178"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex min-w-0 items-center gap-3 rounded-2xl bg-green-600/25 p-3.5 ring-1 ring-green-400/30 hover:bg-green-600/35"
+                className="flex min-w-0 items-center gap-2.5 rounded-xl bg-green-600/25 p-3 ring-1 ring-green-400/30 hover:bg-green-600/35"
               >
-                <FaWhatsapp className="shrink-0 text-lg text-green-400" />
+                <FaWhatsapp className="shrink-0 text-base text-green-400" />
                 <span className="truncate font-bold">Chat on WhatsApp</span>
               </a>
-              <a href="mailto:madrasamajmaulbahrainbijol@gmail.com" className="flex min-w-0 items-center gap-3 rounded-2xl bg-white/10 p-3.5 hover:bg-white/15">
+              <a href="mailto:madrasamajmaulbahrainbijol@gmail.com" className="flex min-w-0 items-center gap-2.5 rounded-xl bg-white/10 p-3 hover:bg-white/15">
                 <FiMail className="shrink-0 text-amber-300" />
-                <span className="min-w-0 break-all text-xs font-semibold sm:text-sm">
+                <span className="min-w-0 break-all text-xs font-semibold">
                   madrasamajmaulbahrainbijol@gmail.com
                 </span>
               </a>
-              <div className="flex min-w-0 items-center gap-3 rounded-2xl bg-white/10 p-3.5">
-                <FiClock className="shrink-0 text-amber-300" />
-                <span className="text-xs font-semibold sm:text-sm">Sat – Thu · 07:00 AM – 04:00 PM</span>
-              </div>
             </div>
           </div>
 
           <form
             onSubmit={submitEnquiry}
-            className="min-w-0 overflow-hidden rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8 lg:col-span-7"
+            className="min-w-0 overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 lg:col-span-7"
           >
-            <p className="text-xs font-extrabold uppercase tracking-[0.22em] text-emerald-700">
+            <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-emerald-700">
               Online Enquiry
             </p>
-            <h3 className="mt-1.5 text-2xl font-extrabold text-slate-900 sm:text-3xl">
+            <h3 className="mt-1 text-xl font-extrabold text-slate-900 sm:text-2xl">
               Send Us A Message
             </h3>
 
             {sentMsg && (
-              <div className="mt-4 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm font-bold text-emerald-800">
+              <div className="mt-3 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-xs font-bold text-emerald-800 sm:text-sm">
                 {sentMsg}
               </div>
             )}
             {errMsg && (
-              <div className="mt-4 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm font-bold text-red-700">
+              <div className="mt-3 rounded-xl border border-red-200 bg-red-50 p-3 text-xs font-bold text-red-700 sm:text-sm">
                 {errMsg}
               </div>
             )}
 
-            <div className="mt-5 grid min-w-0 gap-4 sm:grid-cols-2">
+            <div className="mt-4 grid min-w-0 gap-3 sm:grid-cols-2">
               <input
                 value={enquiry.name}
                 onChange={(e) => setEnquiry({ ...enquiry, name: e.target.value })}
                 placeholder="Your Full Name *"
                 required
-                className="w-full min-w-0 rounded-2xl border border-slate-300 px-4 py-3.5 text-base outline-none focus:border-emerald-700 focus:ring-2 focus:ring-emerald-100"
+                className="w-full min-w-0 rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:border-emerald-700 focus:ring-2 focus:ring-emerald-100"
               />
               <input
                 value={enquiry.mobile}
@@ -940,7 +842,7 @@ export default function HomeClient() {
                 placeholder="Mobile Number *"
                 inputMode="numeric"
                 required
-                className="w-full min-w-0 rounded-2xl border border-slate-300 px-4 py-3.5 text-base outline-none focus:border-emerald-700 focus:ring-2 focus:ring-emerald-100"
+                className="w-full min-w-0 rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:border-emerald-700 focus:ring-2 focus:ring-emerald-100"
               />
             </div>
             <input
@@ -948,20 +850,20 @@ export default function HomeClient() {
               onChange={(e) => setEnquiry({ ...enquiry, subject: e.target.value })}
               placeholder="Subject *"
               required
-              className="mt-4 w-full min-w-0 rounded-2xl border border-slate-300 px-4 py-3.5 text-base outline-none focus:border-emerald-700 focus:ring-2 focus:ring-emerald-100"
+              className="mt-3 w-full min-w-0 rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:border-emerald-700 focus:ring-2 focus:ring-emerald-100"
             />
             <textarea
-              rows={4}
+              rows={3}
               value={enquiry.message}
               onChange={(e) => setEnquiry({ ...enquiry, message: e.target.value })}
               placeholder="Write your enquiry here *"
               required
-              className="mt-4 w-full min-w-0 resize-none rounded-2xl border border-slate-300 px-4 py-3.5 text-base outline-none focus:border-emerald-700 focus:ring-2 focus:ring-emerald-100"
+              className="mt-3 w-full min-w-0 resize-none rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:border-emerald-700 focus:ring-2 focus:ring-emerald-100"
             />
             <button
               type="submit"
               disabled={sending}
-              className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-emerald-800 px-7 py-4 text-sm font-extrabold text-white shadow-lg transition hover:bg-emerald-700 disabled:opacity-60 sm:w-auto sm:text-base"
+              className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-800 px-6 py-3 text-xs font-extrabold text-white shadow transition hover:bg-emerald-700 disabled:opacity-60 sm:w-auto sm:text-sm"
             >
               {sending ? "Submitting..." : "Submit Enquiry"} <FiArrowRight />
             </button>
@@ -969,8 +871,8 @@ export default function HomeClient() {
         </div>
 
         {/* MAP */}
-        <div className="mt-7 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
-          <div className="h-[280px] w-full sm:h-[360px]">
+        <div className="mt-5 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+          <div className="h-[240px] w-full sm:h-[300px]">
             <iframe
               src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3592.8979884556347!2d87.82904017370751!3d25.77393280810274!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39e549bbc112b099%3A0x746c4a891e90160a!2sMadrasa%20Majmaul%20bahrain%20bijol!5e0!3m2!1sen!2sin!4v1787115327057!5m2!1sen!2sin"
               width="100%"
