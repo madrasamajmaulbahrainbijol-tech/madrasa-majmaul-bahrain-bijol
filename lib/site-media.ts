@@ -300,3 +300,92 @@ export function applySiteLogoCssVar(logoUrl: string | null | undefined) {
   const effective = logoUrl && logoUrl.trim() ? logoUrl.trim() : "/mmbb-logo.svg";
   document.documentElement.style.setProperty("--mmbb-logo-url", `url("${effective}")`);
 }
+
+export type ImageUploadSpecKey =
+  | "logo"
+  | "hero"
+  | "about"
+  | "course"
+  | "notice"
+  | "teacher"
+  | "topper"
+  | "gallery"
+  | "donate"
+  | "student_photo"
+  | "student_document";
+
+export type ImageUploadSpec = {
+  size: string;
+  ratio: string;
+  formats: string;
+  tip: string;
+};
+
+export const IMAGE_UPLOAD_SPECS: Record<ImageUploadSpecKey, ImageUploadSpec> = {
+  logo: {
+    size: "512 × 512 px",
+    ratio: "1:1 Square",
+    formats: "PNG / SVG · < 5 MB",
+    tip: "Keep slight padding around edges so round & square badges never clip text.",
+  },
+  hero: {
+    size: "1600 × 1000 px",
+    ratio: "16:10 Landscape",
+    formats: "JPG / WebP · 150–600 KB",
+    tip: "Horizontal building photo centered well; avoid tall portrait photos.",
+  },
+  about: {
+    size: "1200 × 900 px",
+    ratio: "4:3 Landscape",
+    formats: "JPG / WebP · 150–500 KB",
+    tip: "Keep main scene in the center/upper half (badge sits along bottom edge).",
+  },
+  course: {
+    size: "900 × 600 px",
+    ratio: "3:2 Landscape",
+    formats: "JPG / WebP · < 5 MB",
+    tip: "Center the subject so both the home banner and /courses icon crop cleanly.",
+  },
+  notice: {
+    size: "1200 × 800 px",
+    ratio: "3:2 / 16:10 Landscape",
+    formats: "JPG / PNG / WebP · < 5 MB",
+    tip: "Keep heading centered for the card thumbnail; full circular opens cleanly on tap.",
+  },
+  teacher: {
+    size: "800 × 800 px (or 900 × 750 px)",
+    ratio: "1:1 / 4:3 Portrait",
+    formats: "JPG / WebP · < 5 MB",
+    tip: "Frame head & shoulders in top half; leave a little space below for the subject tag.",
+  },
+  topper: {
+    size: "800 × 800 px",
+    ratio: "1:1 Square",
+    formats: "JPG / WebP · < 5 MB",
+    tip: "Leave small margin above head so the Rank badge stays clear of the face.",
+  },
+  gallery: {
+    size: "1440 × 900 px",
+    ratio: "16:10 Landscape",
+    formats: "JPG / WebP · 150–600 KB",
+    tip: "Always upload horizontal landscape photos so spotlight & thumbnails match.",
+  },
+  donate: {
+    size: "800 × 800 px",
+    ratio: "1:1 Square",
+    formats: "PNG / JPG · < 5 MB",
+    tip: "High-contrast QR with a clean white border so every scanner reads it reliably.",
+  },
+  student_photo: {
+    size: "600 × 800 px (or 600 × 600 px)",
+    ratio: "3:4 / 1:1 Portrait",
+    formats: "JPG / PNG / WebP · < 5 MB",
+    tip: "Clear passport headshot on plain background (shown on profile & ID card).",
+  },
+  student_document: {
+    size: "~1200 px wide",
+    ratio: "Full Page Scan",
+    formats: "JPG / PNG / WebP / PDF · < 5 MB",
+    tip: "Keep text, photo, and ID numbers crisp and readable.",
+  },
+};

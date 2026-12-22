@@ -4,6 +4,7 @@ import { ChangeEvent, useEffect, useMemo, useState } from "react";
 import { usePathname } from "next/navigation";
 import { FiFileText, FiImage, FiSave, FiTrash2, FiUpload, FiX } from "react-icons/fi";
 import { supabase } from "@/lib/supabase/client";
+import ImageSizeHint from "@/components/admin/ImageSizeHint";
 
 type AdmissionMedia = {
   id: string;
@@ -222,7 +223,8 @@ export default function StudentMediaEditor() {
                 <label className="flex cursor-pointer flex-col justify-center rounded-2xl border-2 border-dashed border-green-200 bg-green-50/60 p-6 hover:border-green-500">
                   <FiUpload className="text-3xl text-green-700" />
                   <span className="mt-3 text-lg font-black">Replace Student Photo</span>
-                  <span className="mt-1 text-sm text-slate-500">Choose JPG, PNG or WEBP. The new photo will also appear on the profile, ID card and printouts.</span>
+                  <span className="mt-1 text-sm text-slate-500">Shown on profile, ID card &amp; printouts.</span>
+                  <ImageSizeHint specKey="student_photo" compact className="mt-2.5" />
                   <input type="file" accept="image/jpeg,image/png,image/webp" onChange={choosePhoto} className="mt-4 block w-full text-sm" />
                 </label>
               </div>
@@ -230,6 +232,7 @@ export default function StudentMediaEditor() {
               <div className="rounded-2xl border p-5">
                 <p className="flex items-center gap-2 text-lg font-black"><FiFileText /> Identity / Admission Document</p>
                 <p className="mt-1 text-sm text-slate-500">{documentName}</p>
+                <ImageSizeHint specKey="student_document" compact className="mt-2" />
                 <div className="mt-4 grid gap-3 md:grid-cols-2">
                   <input value={documentType} onChange={(e) => setDocumentType(e.target.value)} placeholder="Document type" className="rounded-xl border px-4 py-3" />
                   <input type="file" accept="image/*,.pdf" onChange={(e) => setDocumentFile(e.target.files?.[0] || null)} className="rounded-xl border px-3 py-2.5 text-sm" />

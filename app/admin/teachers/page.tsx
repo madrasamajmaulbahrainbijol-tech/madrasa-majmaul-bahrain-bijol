@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { supabase } from "@/lib/supabase";
+import ImageSizeHint from "@/components/admin/ImageSizeHint";
 
 type Teacher = {
   id: string;
@@ -963,6 +964,8 @@ export default function TeachersAdminPage() {
                         <p className="mt-1 text-xs font-medium text-slate-500">
                           Maximum file size: 5 MB
                         </p>
+
+                        <ImageSizeHint specKey="teacher" className="mt-3" />
 
                       </div>
 

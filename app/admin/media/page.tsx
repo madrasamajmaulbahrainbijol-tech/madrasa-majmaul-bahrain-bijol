@@ -35,6 +35,7 @@ import {
   SiteMediaSlotKey,
   uploadManagedImage,
 } from "@/lib/site-media";
+import ImageSizeHint from "@/components/admin/ImageSizeHint";
 
 type TabKey = "brand" | "gallery" | "content" | "students";
 type ContentSubFilter = "all" | "courses" | "teachers" | "toppers" | "notices" | "donate";
@@ -826,8 +827,10 @@ export default function AdminMediaPage() {
                   )}
                 </div>
 
+                <ImageSizeHint specKey={slotKey} compact className="mt-3" />
+
                 {/* QUICK ACTIONS */}
-                <div className="mt-4 flex flex-wrap gap-2">
+                <div className="mt-3 flex flex-wrap gap-2">
                   <label className="inline-flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl bg-emerald-700 px-3 py-2.5 text-xs font-black text-white shadow-sm hover:bg-emerald-800">
                     <FiUpload />
                     {isBusy ? "Uploading..." : "Change Photo"}
@@ -931,6 +934,7 @@ export default function AdminMediaPage() {
               <p className="mt-1 text-xs text-slate-600 sm:text-sm">
                 Nayi photo add karein, existing photo replace karein, caption/order edit karein ya delete karein.
               </p>
+              <ImageSizeHint specKey="gallery" compact className="mt-2 max-w-md" />
             </div>
             <div className="flex flex-wrap gap-2">
               {gallery.some((g) => g.isFallback) && (
@@ -1081,29 +1085,32 @@ export default function AdminMediaPage() {
                       <span className="text-xs font-bold text-slate-400">No QR</span>
                     )}
                   </div>
-                  <div className="flex flex-1 flex-wrap gap-2">
-                    <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-emerald-700 px-4 py-2.5 text-xs font-black text-white hover:bg-emerald-800">
-                      <FiUpload /> {busyKey === `donation-${donation.id}` ? "Uploading..." : "Upload / Change QR"}
-                      <input
-                        type="file"
-                        accept="image/*"
-                        className="sr-only"
-                        onChange={(e) => {
-                          const f = e.target.files?.[0] || null;
-                          e.target.value = "";
-                          replaceRecordPhoto("donation", donation.id, donation.qr_code_url, f);
-                        }}
-                      />
-                    </label>
-                    {donation.qr_code_url && (
-                      <button
-                        type="button"
-                        onClick={() => removeRecordPhoto("donation", donation.id, donation.qr_code_url)}
-                        className="inline-flex items-center gap-2 rounded-xl bg-red-50 px-4 py-2.5 text-xs font-black text-red-700 hover:bg-red-100"
-                      >
-                        <FiTrash2 /> Remove QR
-                      </button>
-                    )}
+                  <div className="flex flex-1 flex-col gap-2.5">
+                    <ImageSizeHint specKey="donate" compact />
+                    <div className="flex flex-wrap gap-2">
+                      <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-emerald-700 px-4 py-2.5 text-xs font-black text-white hover:bg-emerald-800">
+                        <FiUpload /> {busyKey === `donation-${donation.id}` ? "Uploading..." : "Upload / Change QR"}
+                        <input
+                          type="file"
+                          accept="image/*"
+                          className="sr-only"
+                          onChange={(e) => {
+                            const f = e.target.files?.[0] || null;
+                            e.target.value = "";
+                            replaceRecordPhoto("donation", donation.id, donation.qr_code_url, f);
+                          }}
+                        />
+                      </label>
+                      {donation.qr_code_url && (
+                        <button
+                          type="button"
+                          onClick={() => removeRecordPhoto("donation", donation.id, donation.qr_code_url)}
+                          className="inline-flex items-center gap-2 rounded-xl bg-red-50 px-4 py-2.5 text-xs font-black text-red-700 hover:bg-red-100"
+                        >
+                          <FiTrash2 /> Remove QR
+                        </button>
+                      )}
+                    </div>
                   </div>
                 </div>
               ) : (
@@ -1121,6 +1128,7 @@ export default function AdminMediaPage() {
                   Manage Courses ↗
                 </Link>
               </div>
+              <ImageSizeHint specKey="course" compact className="mt-3" />
               <div className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
                 {courses.map((c) => (
                   <div key={c.id} className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4">
@@ -1176,6 +1184,7 @@ export default function AdminMediaPage() {
                   Manage Teachers ↗
                 </Link>
               </div>
+              <ImageSizeHint specKey="teacher" compact className="mt-3" />
               <div className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
                 {teachers.map((t) => (
                   <div key={t.id} className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4">
@@ -1231,6 +1240,7 @@ export default function AdminMediaPage() {
                   Manage Toppers ↗
                 </Link>
               </div>
+              <ImageSizeHint specKey="topper" compact className="mt-3" />
               <div className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
                 {toppers.map((tp) => (
                   <div key={tp.id} className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4">
@@ -1286,6 +1296,7 @@ export default function AdminMediaPage() {
                   Manage Notices ↗
                 </Link>
               </div>
+              <ImageSizeHint specKey="notice" compact className="mt-3" />
               <div className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
                 {notices.map((n) => (
                   <div key={n.id} className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4">
@@ -1347,6 +1358,7 @@ export default function AdminMediaPage() {
                 className="w-full rounded-2xl border border-slate-200 bg-white py-3 pl-11 pr-4 text-sm font-medium outline-none focus:border-emerald-600"
               />
             </div>
+            <ImageSizeHint specKey="student_photo" compact className="mt-3" />
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
@@ -1432,6 +1444,7 @@ export default function AdminMediaPage() {
             <form onSubmit={saveGalleryItem} className="space-y-4 overflow-y-auto p-5 sm:p-6">
               <div>
                 <label className="mb-2 block text-sm font-bold text-slate-700">Photo *</label>
+                <ImageSizeHint specKey="gallery" className="mb-2.5" />
                 <div className="flex flex-col gap-3 rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 p-4 sm:flex-row sm:items-center">
                   {galleryPreview ? (
                     <img

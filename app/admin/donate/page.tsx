@@ -4,6 +4,7 @@ import { ChangeEvent, FormEvent, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { FiArrowLeft, FiCheck, FiImage, FiRefreshCw, FiSave, FiTrash2, FiUpload } from "react-icons/fi";
 import { supabase } from "../../lib/supabase/client";
+import ImageSizeHint from "@/components/admin/ImageSizeHint";
 
 type DonationSettings = {
   id: string;
@@ -167,6 +168,7 @@ export default function AdminDonatePage() {
             <div className="grid gap-7 lg:grid-cols-[260px_1fr] lg:items-center">
               <div className="flex min-h-[260px] items-center justify-center rounded-2xl border-2 border-dashed border-green-200 bg-green-50 p-5">{qrUrl ? <img src={qrUrl} alt="Donation QR Code" className="h-56 w-56 rounded-xl bg-white object-contain shadow" /> : <div className="text-center text-slate-500"><FiImage className="mx-auto text-4xl" /><p className="mt-3 font-bold">No QR code uploaded</p></div>}</div>
               <div>
+                <ImageSizeHint specKey="donate" className="mb-3" />
                 <label className="block rounded-2xl border border-slate-200 bg-slate-50 p-5"><span className="block text-sm font-black text-slate-700">Choose new QR image</span><input type="file" accept="image/*" onChange={(e: ChangeEvent<HTMLInputElement>) => setQrFile(e.target.files?.[0] || null)} className="mt-3 block w-full text-sm" /></label>
                 <div className="mt-4 flex flex-wrap gap-3"><button type="button" onClick={uploadQr} disabled={!qrFile || uploading} className="inline-flex items-center gap-2 rounded-xl bg-green-700 px-5 py-3 font-black text-white disabled:opacity-50"><FiUpload /> {uploading ? "Uploading..." : "Upload / Replace QR"}</button>{qrUrl && <button type="button" onClick={removeQr} disabled={saving} className="inline-flex items-center gap-2 rounded-xl border border-red-200 px-5 py-3 font-black text-red-700 hover:bg-red-50"><FiTrash2 /> Delete QR</button>}</div>
                 <p className="mt-3 text-xs text-slate-500">Use a clear PNG/JPG QR image. Uploading a replacement removes the previous managed QR file.</p>

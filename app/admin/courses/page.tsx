@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { FiImage, FiTrash2, FiUpload } from "react-icons/fi";
 import { supabase } from "@/lib/supabase";
 import { removeManagedImageByUrl, SITE_MEDIA_BUCKET, uploadManagedImage } from "@/lib/site-media";
+import ImageSizeHint from "@/components/admin/ImageSizeHint";
 
 type Course = {
   id: string;
@@ -274,6 +275,7 @@ export default function AdminCoursesPage() {
 
               <div className="rounded-2xl border border-gray-200 bg-gray-50 p-4">
                 <label className="block text-sm font-bold text-gray-700">Course Photo</label>
+                <ImageSizeHint specKey="course" className="mt-2" />
                 <div className="mt-3 flex items-center gap-3">
                   <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-gray-200 bg-white text-slate-400">
                     {previewUrl ? (

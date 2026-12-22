@@ -11,6 +11,7 @@ import {
   uploadNoticeImage,
   deleteNoticeImage,
 } from "../../lib/supabase";
+import ImageSizeHint from "@/components/admin/ImageSizeHint";
 
 /* =========================================================
    TYPES
@@ -1211,6 +1212,8 @@ export default function NoticesAdminPage() {
                   <label className="mb-2 block text-sm font-bold text-slate-700">
                     Notice Image
                   </label>
+
+                  <ImageSizeHint specKey="notice" className="mb-3" />
 
                   <div className="rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 p-4 sm:p-5">
                     <input
