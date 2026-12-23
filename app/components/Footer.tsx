@@ -12,11 +12,16 @@ import {
   FaWhatsapp,
 } from "react-icons/fa";
 import { FiCompass, FiHome, FiPhone, FiUser } from "react-icons/fi";
+import { useSecretAdminAccess } from "@/lib/useSecretAdminAccess";
 import { useSiteMedia } from "./SiteMediaProvider";
 
 export default function Footer() {
   const pathname = usePathname();
   const { logoUrl } = useSiteMedia();
+  const secretCrestProps = useSecretAdminAccess({
+    requiredTaps: 5,
+    longPressMs: 1500,
+  });
 
   return (
     <>
@@ -25,10 +30,14 @@ export default function Footer() {
           <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
             {/* ABOUT */}
             <div>
-              <div className="flex items-center gap-3">
+              <div
+                {...secretCrestProps}
+                className="flex cursor-default select-none touch-manipulation items-center gap-3"
+              >
                 <img
                   src={logoUrl}
                   alt="Madrasa Majmaul Bahrain Bijol Logo"
+                  draggable={false}
                   className="h-12 w-12 rounded-full bg-white p-0.5 object-contain shadow-md"
                 />
                 <div>

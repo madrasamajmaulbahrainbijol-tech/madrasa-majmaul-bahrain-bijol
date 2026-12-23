@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { FiArrowRight, FiArrowUpRight, FiMenu, FiPhone, FiUser, FiX } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
+import { useSecretAdminAccess } from "@/lib/useSecretAdminAccess";
 import { useSiteMedia } from "./SiteMediaProvider";
 
 const NAV_LINKS = [
@@ -30,8 +31,18 @@ export default function Navbar() {
     });
   };
   const [scrolled, setScrolled] = useState(false);
-  const logoTaps = useRef(0);
-  const tapWindow = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const secretLogoProps = useSecretAdminAccess({
+    requiredTaps: 5,
+    longPressMs: 1500,
+    onSingleTap: () => {
+      if (pathname !== "/") {
+        router.push("/");
+      } else {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    },
+  });
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -45,7 +56,7 @@ export default function Navbar() {
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMenuOpen(false);
+      if (e.key === "Escape") setOpenPath(null);
     };
     window.addEventListener("keydown", onKey);
     return () => {
@@ -53,22 +64,6 @@ export default function Navbar() {
       window.removeEventListener("keydown", onKey);
     };
   }, [menuOpen]);
-
-  function handleLogoTap(event: React.MouseEvent<HTMLAnchorElement>) {
-    logoTaps.current += 1;
-    if (tapWindow.current) clearTimeout(tapWindow.current);
-
-    if (logoTaps.current >= 4) {
-      event.preventDefault();
-      logoTaps.current = 0;
-      router.push("/admin");
-      return;
-    }
-
-    tapWindow.current = setTimeout(() => {
-      logoTaps.current = 0;
-    }, 2200);
-  }
 
   return (
     <>
@@ -82,14 +77,15 @@ export default function Navbar() {
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 sm:h-[72px] sm:px-6 lg:px-8">
           <Link
             href="/"
-            onClick={handleLogoTap}
+            {...secretLogoProps}
             aria-label="Madrasa Majmaul Bahrain Bijol home"
-            className="flex min-w-0 items-center gap-2 text-left sm:gap-3"
+            className="flex min-w-0 select-none touch-manipulation items-center gap-2 text-left sm:gap-3"
           >
             <span className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-white p-0.5 shadow-md ring-2 ring-emerald-500/30 sm:h-11 sm:w-11">
               <img
                 src={logoUrl}
                 alt={media.logo.alt_text || "Madrasa Majmaul Bahrain Bijol official logo"}
+                draggable={false}
                 className="h-full w-full object-contain"
               />
             </span>
