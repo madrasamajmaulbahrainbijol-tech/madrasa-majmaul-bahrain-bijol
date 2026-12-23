@@ -44,12 +44,11 @@ export function buildWhatsAppShareUrl(text: string, phoneNumber?: string): strin
 }
 
 export function formatDonationWhatsAppText({
-  purpose,
   amount,
   donorName,
   note,
 }: {
-  purpose: string;
+  purpose?: string;
   amount: string;
   donorName: string;
   note: string;
@@ -62,7 +61,6 @@ export function formatDonationWhatsAppText({
     `Assalamu Alaikum Wa Rahmatullahi Wa Barakatuh,`,
     `I have contributed towards *Madrasa Majmaul Bahrain Bijol*.`,
     ``,
-    `*Cause:* ${purpose}`,
     cleanAmount ? `*Amount:* ₹${cleanAmount}` : null,
     cleanName ? `*Donor Name:* ${cleanName}` : null,
     cleanNote ? `*Reference / Note:* ${cleanNote}` : null,

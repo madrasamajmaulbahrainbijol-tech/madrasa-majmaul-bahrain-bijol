@@ -265,19 +265,19 @@ export default function HomeClient() {
               <FiMapPin className="text-amber-300" /> Bijol · Katihar, Bihar
             </p>
 
-            <div className="d2-rise-d2 mt-6 flex flex-wrap items-center justify-center gap-2.5 lg:justify-start">
+            <div className="d2-rise-d2 mt-6 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
               <Link
                 href="/admission"
                 className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-amber-300 px-5 text-xs font-extrabold text-emerald-950 shadow-lg shadow-amber-500/20 transition hover:brightness-105 sm:h-11 sm:text-sm"
               >
                 Admissions 2026–27 <FiArrowRight />
               </Link>
-              <a
-                href="#courses"
-                className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-white/20 bg-white/10 px-5 text-xs font-bold text-white backdrop-blur-md transition hover:bg-white hover:text-emerald-950 sm:h-11 sm:text-sm"
+              <Link
+                href="/donate"
+                className="d2-donate-glow inline-flex h-10 items-center gap-1.5 rounded-xl border border-emerald-300/70 bg-gradient-to-r from-emerald-500 to-teal-400 px-5 text-xs font-black text-emerald-950 transition hover:scale-[1.03] hover:brightness-105 sm:h-11 sm:text-sm"
               >
-                Courses
-              </a>
+                <FiStar className="fill-emerald-950 text-xs" /> Donate Now
+              </Link>
             </div>
           </div>
 

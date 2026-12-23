@@ -258,6 +258,20 @@ img { backface-visibility: hidden; }
   }
 }
 
+@keyframes d2DonateGlow {
+  0%,
+  100% {
+    box-shadow: 0 0 14px rgba(16, 185, 129, 0.45), 0 0 28px rgba(251, 191, 36, 0.22);
+  }
+  50% {
+    box-shadow: 0 0 22px rgba(52, 211, 153, 0.8), 0 0 38px rgba(251, 191, 36, 0.42);
+  }
+}
+
+.d2-donate-glow {
+  animation: d2DonateGlow 2.4s ease-in-out infinite;
+}
+
 .d2-rise {
   animation: d2Rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
