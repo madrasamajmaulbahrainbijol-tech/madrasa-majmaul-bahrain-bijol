@@ -12,6 +12,7 @@ const NAV_LINKS = [
   { label: "About", href: "/#about" },
   { label: "Notices", href: "/#notices" },
   { label: "Courses", href: "/courses" },
+  { label: "Results", href: "/results" },
   { label: "Asatizah", href: "/#teachers" },
   { label: "Gallery", href: "/#gallery" },
   { label: "Contact", href: "/#contact" },

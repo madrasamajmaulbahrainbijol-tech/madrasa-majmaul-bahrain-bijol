@@ -93,6 +93,7 @@ export default function Footer() {
                 <li><Link href="/" className="hover:text-amber-300">Home</Link></li>
                 <li><Link href="/#about" className="hover:text-amber-300">About Madrasa</Link></li>
                 <li><Link href="/courses" className="hover:text-amber-300">Courses</Link></li>
+                <li><Link href="/results" className="hover:text-amber-300">Results &amp; Honours</Link></li>
                 <li><Link href="/#teachers" className="hover:text-amber-300">Asatizah</Link></li>
                 <li><Link href="/#gallery" className="hover:text-amber-300">Gallery</Link></li>
                 <li><Link href="/admission" className="hover:text-amber-300">Admission Open</Link></li>

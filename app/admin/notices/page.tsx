@@ -12,6 +12,7 @@ import {
   deleteNoticeImage,
 } from "../../lib/supabase";
 import ImageSizeHint from "@/components/admin/ImageSizeHint";
+import NoticeShareActions from "@/app/components/NoticeShareActions";
 
 /* =========================================================
    TYPES
@@ -1583,6 +1584,10 @@ function NoticeCard({
             >
               🗑 Delete
             </button>
+          </div>
+
+          <div className="mt-3 border-t border-slate-100 pt-3">
+            <NoticeShareActions notice={notice} compact />
           </div>
         </div>
       </div>

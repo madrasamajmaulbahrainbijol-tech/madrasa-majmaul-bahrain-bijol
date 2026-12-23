@@ -24,7 +24,22 @@ const amiri = Amiri({
 export const metadata: Metadata = {
   title: "Madrasa Majmaul Bahrain Bijol | Islamic & Modern Education",
   description:
-    "Official website of Madrasa Majmaul Bahrain Bijol (Katihar, Bihar) — providing authentic Islamic education together with modern academic learning.",
+    "Official website of Madrasa Majmaul Bahrain Bijol (Katihar, Bihar) — providing authentic Islamic education (Nazrah, Hifz-ul-Quran, Darse Nizami) together with modern academic learning.",
+  keywords: [
+    "Madrasa Majmaul Bahrain Bijol",
+    "Madrasa Bijol Katihar",
+    "Islamic Education Bihar",
+    "Hifz ul Quran Katihar",
+    "Darse Nizami Bihar",
+    "Madrasa Admission 2026",
+  ],
+  openGraph: {
+    title: "Madrasa Majmaul Bahrain Bijol | Islamic & Modern Education",
+    description:
+      "Authentic Islamic education together with modern academic learning in Bijol, Katihar, Bihar.",
+    type: "website",
+    locale: "en_IN",
+  },
   manifest: "/manifest.webmanifest",
   icons: {
     icon: [{ url: "/pwa-icon.svg", type: "image/svg+xml" }],

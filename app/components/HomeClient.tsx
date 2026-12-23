@@ -33,6 +33,7 @@ import {
   GalleryItem,
 } from "@/lib/site-media";
 import { useSiteMedia } from "@/app/components/SiteMediaProvider";
+import NoticeShareActions from "@/app/components/NoticeShareActions";
 
 type Notice = {
   id: string;
@@ -579,11 +580,19 @@ export default function HomeClient() {
       {toppers.length > 0 && (
         <section id="toppers" className="bg-gradient-to-br from-emerald-950 via-[#072B1F] to-slate-950 py-10 text-white">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div>
-              <p className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-[0.22em] text-amber-300">
-                <FiAward /> Academic Honours
-              </p>
-              <h2 className="mt-1 text-xl font-extrabold sm:text-2xl">Our Shining Toppers</h2>
+            <div className="flex flex-wrap items-end justify-between gap-2">
+              <div>
+                <p className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-[0.22em] text-amber-300">
+                  <FiAward /> Academic Honours
+                </p>
+                <h2 className="mt-1 text-xl font-extrabold sm:text-2xl">Our Shining Toppers</h2>
+              </div>
+              <Link
+                href="/results"
+                className="inline-flex items-center gap-1 text-xs font-extrabold text-amber-300 hover:underline sm:text-sm"
+              >
+                Full Results &amp; Notices <FiArrowRight />
+              </Link>
             </div>
 
             <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 lg:gap-4">
@@ -614,6 +623,59 @@ export default function HomeClient() {
           </div>
         </section>
       )}
+
+      {/* STUDENT PORTAL, RESULTS & DONATION QUICK STRIP */}
+      <section className="mx-auto max-w-7xl px-4 pb-6 pt-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <Link
+            href="/results"
+            className="group flex items-center justify-between gap-3 rounded-2xl border border-emerald-900/10 bg-white p-4 shadow-sm transition hover:border-emerald-400 hover:shadow-md"
+          >
+            <div className="flex min-w-0 items-center gap-3">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-lg text-amber-700">
+                <FiAward />
+              </span>
+              <div className="min-w-0">
+                <h3 className="truncate text-sm font-extrabold text-slate-900">Results &amp; Honours</h3>
+                <p className="truncate text-[11px] text-slate-500">Toppers, circulars &amp; exam dates</p>
+              </div>
+            </div>
+            <FiArrowRight className="shrink-0 text-emerald-700 transition group-hover:translate-x-0.5" />
+          </Link>
+
+          <Link
+            href="/login"
+            className="group flex items-center justify-between gap-3 rounded-2xl border border-emerald-900/10 bg-white p-4 shadow-sm transition hover:border-emerald-400 hover:shadow-md"
+          >
+            <div className="flex min-w-0 items-center gap-3">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-lg text-emerald-800">
+                <FiUser />
+              </span>
+              <div className="min-w-0">
+                <h3 className="truncate text-sm font-extrabold text-slate-900">Student Portal</h3>
+                <p className="truncate text-[11px] text-slate-500">Marksheets, fees &amp; app status</p>
+              </div>
+            </div>
+            <FiArrowRight className="shrink-0 text-emerald-700 transition group-hover:translate-x-0.5" />
+          </Link>
+
+          <Link
+            href="/donate"
+            className="group flex items-center justify-between gap-3 rounded-2xl border border-amber-300/60 bg-gradient-to-r from-[#041D15] to-[#083526] p-4 text-white shadow-sm transition hover:brightness-110"
+          >
+            <div className="flex min-w-0 items-center gap-3">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-400 text-lg text-emerald-950">
+                <FiStar />
+              </span>
+              <div className="min-w-0">
+                <h3 className="truncate text-sm font-extrabold text-white">Sadaqah &amp; Donate</h3>
+                <p className="truncate text-[11px] text-emerald-200/80">UPI, QR &amp; instant WhatsApp confirmation</p>
+              </div>
+            </div>
+            <FiArrowRight className="shrink-0 text-amber-300 transition group-hover:translate-x-0.5" />
+          </Link>
+        </div>
+      </section>
 
       {/* CAMPUS GALLERY SHOWCASE */}
       <section id="gallery" className="bg-white py-10 sm:py-12">
@@ -920,6 +982,9 @@ export default function HomeClient() {
             <p className="mt-4 whitespace-pre-wrap text-sm leading-7 text-slate-700">
               {selectedNotice.description || "Contact madrasa office for complete circular details."}
             </p>
+            <div className="mt-5 border-t border-slate-100 pt-4">
+              <NoticeShareActions notice={selectedNotice} />
+            </div>
           </div>
         </div>
       )}

@@ -1,5 +1,6 @@
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import DonateInteractive from "../components/DonateInteractive";
 import Link from "next/link";
 import { publicSupabase } from "../lib/supabase/public";
 
@@ -79,37 +80,7 @@ export default async function DonatePage() {
                 </div>
               </article>
 
-              <article id="donate" className="premium-glow rounded-[2rem] border border-green-100 bg-white p-8 shadow-xl md:p-10">
-                <div className="flex items-start justify-between gap-5">
-                  <div>
-                    <span className="text-xs font-black uppercase tracking-[0.25em] text-green-700">Secure giving details</span>
-                    <h2 className="mt-3 text-3xl font-black tracking-tight text-gray-950 md:text-4xl">Donation Details</h2>
-                  </div>
-                  <span className="hidden rounded-full bg-green-50 px-4 py-2 text-xs font-bold text-green-800 sm:inline-flex">Official Account</span>
-                </div>
-
-                <div className="mt-8 grid gap-4 sm:grid-cols-2">
-                  <div className="rounded-2xl bg-green-50/80 p-5 sm:col-span-2"><p className="text-xs font-bold uppercase tracking-wider text-gray-500">UPI ID</p><p className="mt-2 break-all text-lg font-black text-green-800">{s.upi_id || "Not available"}</p></div>
-                  <div className="rounded-2xl border border-gray-100 bg-gray-50/70 p-5"><p className="text-xs font-bold uppercase tracking-wider text-gray-500">Account Holder</p><p className="mt-2 font-bold text-gray-800">{s.account_holder || "Not available"}</p></div>
-                  {s.bank_name && <div className="rounded-2xl border border-gray-100 bg-gray-50/70 p-5"><p className="text-xs font-bold uppercase tracking-wider text-gray-500">Bank Name</p><p className="mt-2 font-bold text-gray-800">{s.bank_name}</p></div>}
-                  {s.account_number && <div className="rounded-2xl border border-gray-100 bg-gray-50/70 p-5"><p className="text-xs font-bold uppercase tracking-wider text-gray-500">Account Number</p><p className="mt-2 break-all font-bold text-gray-800">{s.account_number}</p></div>}
-                  {s.ifsc_code && <div className="rounded-2xl border border-gray-100 bg-gray-50/70 p-5"><p className="text-xs font-bold uppercase tracking-wider text-gray-500">IFSC Code</p><p className="mt-2 font-bold text-gray-800">{s.ifsc_code}</p></div>}
-                </div>
-
-                <div className="mt-8 rounded-[1.75rem] border border-green-100 bg-gradient-to-b from-green-50 to-white p-5 shadow-inner">
-                  <div className="text-center">
-                    <p className="text-xs font-black uppercase tracking-[0.22em] text-green-800">Scan to Donate</p>
-                    <p className="mt-2 text-sm text-gray-500">Use your preferred UPI app to make a contribution.</p>
-                  </div>
-                  <div className="mx-auto mt-5 flex aspect-square w-full max-w-[300px] items-center justify-center overflow-hidden rounded-2xl border border-green-100 bg-white p-5 shadow-lg">
-                    {s.qr_code_url ? (
-                      <img src={s.qr_code_url} alt="Donation QR Code" className="block h-full w-full object-contain object-center" />
-                    ) : (
-                      <div className="text-center"><div className="text-5xl">📱</div><h3 className="mt-3 font-bold text-green-800">QR Code</h3><p className="mt-2 text-sm text-gray-500">QR code will be updated by the madrasa administration.</p></div>
-                    )}
-                  </div>
-                </div>
-              </article>
+              <DonateInteractive settings={s} />
             </div>
 
             <section className="premium-glow relative mt-20 overflow-hidden rounded-[2rem] bg-gradient-to-br from-green-900 via-green-800 to-emerald-700 px-7 py-14 text-center text-white shadow-2xl md:px-12 md:py-16">
