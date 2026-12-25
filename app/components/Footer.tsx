@@ -11,7 +11,7 @@ import {
   FaPhoneAlt,
   FaWhatsapp,
 } from "react-icons/fa";
-import { FiCompass, FiHome, FiPhone, FiUser } from "react-icons/fi";
+import { FiAward, FiHome, FiPhone, FiUser } from "react-icons/fi";
 import { useSecretAdminAccess } from "@/lib/useSecretAdminAccess";
 import { useSiteMedia } from "./SiteMediaProvider";
 
@@ -186,12 +186,12 @@ export default function Footer() {
           <FiHome className="text-base" /> Home
         </Link>
         <Link
-          href="/courses"
+          href="/results"
           className={`flex flex-col items-center gap-0.5 px-2.5 py-1 text-[10px] font-semibold ${
-            pathname === "/courses" ? "text-amber-300" : "text-emerald-100"
+            pathname === "/results" ? "text-amber-300" : "text-emerald-100"
           }`}
         >
-          <FiCompass className="text-base" /> Courses
+          <FiAward className="text-base" /> Results
         </Link>
         <Link
           href="/admission"

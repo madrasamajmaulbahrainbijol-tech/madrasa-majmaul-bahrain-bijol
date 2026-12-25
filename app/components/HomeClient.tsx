@@ -7,21 +7,19 @@ import {
   FiArrowUpRight,
   FiAward,
   FiBell,
-  FiBookOpen,
   FiCalendar,
   FiCheckCircle,
   FiChevronLeft,
   FiChevronRight,
   FiClock,
+  FiHeart,
   FiLayers,
   FiMail,
   FiMapPin,
   FiMaximize2,
-  FiMonitor,
   FiPhone,
-  FiShield,
+  FiSearch,
   FiStar,
-  FiUser,
   FiUsers,
   FiX,
 } from "react-icons/fi";
@@ -32,6 +30,12 @@ import {
   fetchGalleryItems,
   GalleryItem,
 } from "@/lib/site-media";
+import {
+  FACILITY_CARDS,
+  resolveCourseImage,
+  resolveNoticeImage,
+  WHY_CHOOSE_US_ITEMS,
+} from "@/lib/media-fallbacks";
 import { useSiteMedia } from "@/app/components/SiteMediaProvider";
 import NoticeShareActions from "@/app/components/NoticeShareActions";
 
@@ -69,13 +73,6 @@ type Topper = {
   exam_name: string | null;
   course: string | null;
 };
-
-const FACILITIES = [
-  { icon: FaMosque, title: "Grand Masjid", desc: "Five daily Salah & tarbiyat" },
-  { icon: FiBookOpen, title: "Madrasa Library", desc: "Arabic & modern books" },
-  { icon: FiMonitor, title: "Computer Lab", desc: "Practical digital skills" },
-  { icon: FiShield, title: "Safe Hostel", desc: "24/7 supervised campus" },
-];
 
 const ADMISSION_STEPS = [
   { no: "01", title: "Online Form", detail: "Student & guardian details in 3 minutes." },
@@ -265,16 +262,22 @@ export default function HomeClient() {
               <FiMapPin className="text-amber-300" /> Bijol · Katihar, Bihar
             </p>
 
-            <div className="d2-rise-d2 mt-6 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
+            <div className="d2-rise-d2 mt-6 flex flex-wrap items-center justify-center gap-2.5 lg:justify-start">
               <Link
                 href="/admission"
-                className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-amber-300 px-5 text-xs font-extrabold text-emerald-950 shadow-lg shadow-amber-500/20 transition hover:brightness-105 sm:h-11 sm:text-sm"
+                className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-amber-300 px-4 text-xs font-extrabold text-emerald-950 shadow-lg shadow-amber-500/20 transition hover:brightness-105 sm:h-11 sm:px-5 sm:text-sm"
               >
                 Admissions 2026–27 <FiArrowRight />
               </Link>
               <Link
+                href="/results"
+                className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-amber-300/45 bg-white/10 px-4 text-xs font-extrabold text-amber-200 backdrop-blur-sm transition hover:bg-amber-300 hover:text-emerald-950 sm:h-11 sm:px-5 sm:text-sm"
+              >
+                <FiSearch className="text-xs" /> Check Results
+              </Link>
+              <Link
                 href="/donate"
-                className="d2-donate-glow inline-flex h-10 items-center gap-1.5 rounded-xl border border-emerald-300/70 bg-gradient-to-r from-emerald-500 to-teal-400 px-5 text-xs font-black text-emerald-950 transition hover:scale-[1.03] hover:brightness-105 sm:h-11 sm:text-sm"
+                className="d2-donate-glow inline-flex h-10 items-center gap-1.5 rounded-xl border border-emerald-300/70 bg-gradient-to-r from-emerald-500 to-teal-400 px-4 text-xs font-black text-emerald-950 transition hover:scale-[1.03] hover:brightness-105 sm:h-11 sm:px-5 sm:text-sm"
               >
                 <FiStar className="fill-emerald-950 text-xs" /> Donate Now
               </Link>
@@ -367,23 +370,25 @@ export default function HomeClient() {
             </div>
 
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-              {FACILITIES.map((f) => {
-                const Icon = f.icon;
-                return (
-                  <div
-                    key={f.title}
-                    className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm transition hover:border-emerald-300"
-                  >
-                    <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-50 text-base text-emerald-700">
-                      <Icon />
-                    </span>
-                    <div className="mt-2">
-                      <h3 className="text-xs font-extrabold text-slate-900 sm:text-sm">{f.title}</h3>
-                      <p className="mt-0.5 text-[11px] leading-4 text-slate-500">{f.desc}</p>
-                    </div>
+              {FACILITY_CARDS.map((f) => (
+                <div
+                  key={f.title}
+                  className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-md"
+                >
+                  <div className="h-20 w-full overflow-hidden bg-slate-100 sm:h-24">
+                    <img
+                      src={f.image}
+                      alt={f.title}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                    />
                   </div>
-                );
-              })}
+                  <div className="p-2.5 sm:p-3">
+                    <h3 className="text-xs font-extrabold text-slate-900 sm:text-sm">{f.title}</h3>
+                    <p className="mt-0.5 text-[11px] leading-4 text-slate-500">{f.desc}</p>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </div>
@@ -411,23 +416,18 @@ export default function HomeClient() {
               key={c.id}
               className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:border-emerald-400 hover:shadow-md"
             >
-              {c.image_url ? (
-                <div className="h-24 w-full overflow-hidden bg-slate-100 sm:h-32">
-                  <img
-                    src={c.image_url}
-                    alt={c.name}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                  />
-                </div>
-              ) : (
-                <div className="flex h-20 items-center justify-between bg-gradient-to-br from-emerald-950 via-emerald-800 to-teal-700 px-3.5 text-white sm:h-24 sm:px-4">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/15 text-base backdrop-blur-sm">
-                    <FiBookOpen />
-                  </span>
-                  <span className="font-mono text-xs font-bold text-amber-300">0{idx + 1}</span>
-                </div>
-              )}
+              <div className="relative h-24 w-full overflow-hidden bg-slate-100 sm:h-36">
+                <img
+                  src={resolveCourseImage(c.name, c.image_url)}
+                  alt={c.name}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
+                <span className="absolute left-2 top-2 rounded-full bg-emerald-950/80 px-2 py-0.5 font-mono text-[10px] font-extrabold text-amber-300 backdrop-blur-xs">
+                  0{idx + 1}
+                </span>
+              </div>
 
               <div className="flex flex-1 flex-col p-3 sm:p-4">
                 <h3 className="line-clamp-1 text-xs font-extrabold text-slate-900 sm:text-base">
@@ -447,6 +447,51 @@ export default function HomeClient() {
                     Enroll <FiArrowUpRight />
                   </Link>
                 </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* WHY CHOOSE US: 2 CARDS/ROW MOBILE, 4 CARDS/ROW DESKTOP WITH RELEVANT PHOTOGRAPHS */}
+      <section id="why-us" className="mx-auto max-w-7xl px-4 pb-8 pt-2 sm:px-6 sm:pb-10 lg:px-8">
+        <div className="flex items-end justify-between gap-3">
+          <div>
+            <p className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-[0.2em] text-emerald-700">
+              <FiHeart /> Why Choose Us
+            </p>
+            <h2 className="mt-1 text-xl font-extrabold text-slate-900 sm:text-2xl">
+              Why Parents Trust Our Madrasa
+            </h2>
+          </div>
+          <Link href="/admission" className="inline-flex items-center gap-1 text-xs font-extrabold text-emerald-800 hover:underline sm:text-sm">
+            Apply Now <FiArrowRight />
+          </Link>
+        </div>
+
+        <div className="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
+          {WHY_CHOOSE_US_ITEMS.map((item) => (
+            <article
+              key={item.title}
+              className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:border-emerald-400 hover:shadow-md"
+            >
+              <div className="relative h-24 w-full overflow-hidden bg-slate-100 sm:h-32">
+                <img
+                  src={item.image}
+                  alt={item.title}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+                <span className="absolute bottom-2 left-2 rounded-full bg-amber-400 px-2 py-0.5 text-[10px] font-black text-emerald-950 shadow">
+                  {item.badge}
+                </span>
+              </div>
+              <div className="flex flex-1 flex-col p-3 sm:p-4">
+                <h3 className="text-xs font-extrabold text-slate-900 sm:text-sm">{item.title}</h3>
+                <p className="mt-1 line-clamp-3 text-[11px] leading-4 text-slate-600 sm:text-xs sm:leading-5">
+                  {item.desc}
+                </p>
               </div>
             </article>
           ))}
@@ -487,16 +532,19 @@ export default function HomeClient() {
                   onClick={() => setSelectedNotice(n)}
                   className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-[#F9FBF9] text-left transition hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-md"
                 >
-                  {n.image_url && (
-                    <div className="h-24 w-full overflow-hidden bg-slate-100 sm:h-32">
-                      <img
-                        src={n.image_url}
-                        alt={n.title}
-                        loading="lazy"
-                        className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                      />
-                    </div>
-                  )}
+                  <div className="relative h-24 w-full overflow-hidden bg-slate-100 sm:h-32">
+                    <img
+                      src={resolveNoticeImage(n.image_url)}
+                      alt={n.title}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                    />
+                    {!n.image_url && (
+                      <span className="absolute bottom-2 left-2 rounded-full bg-emerald-950/80 px-2 py-0.5 text-[10px] font-bold text-amber-300 backdrop-blur-xs">
+                        Official Notice
+                      </span>
+                    )}
+                  </div>
                   <div className="flex flex-1 flex-col p-3 sm:p-4">
                     <div className="flex flex-wrap items-center justify-between gap-1 text-[10px]">
                       <span className="inline-flex items-center gap-1 font-semibold text-slate-500">
@@ -544,18 +592,12 @@ export default function HomeClient() {
                 className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-md"
               >
                 <div className="relative h-32 w-full overflow-hidden bg-slate-100 sm:h-40">
-                  {t.image_url ? (
-                    <img
-                      src={t.image_url}
-                      alt={t.name}
-                      loading="lazy"
-                      className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105"
-                    />
-                  ) : (
-                    <div className="flex h-full items-center justify-center text-3xl text-slate-300">
-                      <FiUser />
-                    </div>
-                  )}
+                  <img
+                    src={t.image_url || "/classroom.jpg"}
+                    alt={t.name}
+                    loading="lazy"
+                    className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105"
+                  />
                   <span className="absolute bottom-2 left-2 rounded-full bg-amber-400 px-2 py-0.5 text-[10px] font-extrabold text-emerald-950 shadow">
                     {t.subject}
                   </span>
@@ -602,13 +644,11 @@ export default function HomeClient() {
                   className="overflow-hidden rounded-2xl border border-amber-300/25 bg-white/5 p-2.5 backdrop-blur-md"
                 >
                   <div className="relative h-28 w-full overflow-hidden rounded-xl bg-emerald-900 sm:h-36">
-                    {tp.photo_url ? (
-                      <img src={tp.photo_url} alt={tp.student_name} className="h-full w-full object-cover object-top" />
-                    ) : (
-                      <div className="flex h-full items-center justify-center text-3xl text-amber-300">
-                        <FiAward />
-                      </div>
-                    )}
+                    <img
+                      src={tp.photo_url || "/students.jpg"}
+                      alt={tp.student_name}
+                      className="h-full w-full object-cover object-top"
+                    />
                     <span className="absolute left-2 top-2 rounded-full bg-amber-400 px-2 py-0.5 text-[10px] font-black text-emerald-950">
                       Rank {tp.rank}
                     </span>
@@ -629,18 +669,20 @@ export default function HomeClient() {
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           <Link
             href="/results"
-            className="group flex items-center justify-between gap-3 rounded-2xl border border-emerald-900/10 bg-white p-4 shadow-sm transition hover:border-emerald-400 hover:shadow-md"
+            className="group flex items-center justify-between gap-3 rounded-2xl border border-emerald-500/30 bg-gradient-to-r from-emerald-50 to-amber-50/70 p-4 shadow-sm transition hover:border-emerald-500 hover:shadow-md"
           >
             <div className="flex min-w-0 items-center gap-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-lg text-amber-700">
-                <FiAward />
-              </span>
+              <img
+                src="/annual-program.jpg"
+                alt="Exam Results"
+                className="h-11 w-11 shrink-0 rounded-xl object-cover shadow-xs"
+              />
               <div className="min-w-0">
-                <h3 className="truncate text-sm font-extrabold text-slate-900">Results &amp; Honours</h3>
-                <p className="truncate text-[11px] text-slate-500">Toppers, circulars &amp; exam dates</p>
+                <h3 className="truncate text-sm font-extrabold text-emerald-950">Check Results &amp; Marksheet</h3>
+                <p className="truncate text-[11px] font-semibold text-emerald-800/80">Instant Result by Student ID &amp; DOB</p>
               </div>
             </div>
-            <FiArrowRight className="shrink-0 text-emerald-700 transition group-hover:translate-x-0.5" />
+            <FiArrowRight className="shrink-0 text-emerald-800 transition group-hover:translate-x-0.5" />
           </Link>
 
           <Link
@@ -648,12 +690,14 @@ export default function HomeClient() {
             className="group flex items-center justify-between gap-3 rounded-2xl border border-emerald-900/10 bg-white p-4 shadow-sm transition hover:border-emerald-400 hover:shadow-md"
           >
             <div className="flex min-w-0 items-center gap-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-lg text-emerald-800">
-                <FiUser />
-              </span>
+              <img
+                src="/students.jpg"
+                alt="Student Portal"
+                className="h-11 w-11 shrink-0 rounded-xl object-cover shadow-xs"
+              />
               <div className="min-w-0">
                 <h3 className="truncate text-sm font-extrabold text-slate-900">Student Portal</h3>
-                <p className="truncate text-[11px] text-slate-500">Marksheets, fees &amp; app status</p>
+                <p className="truncate text-[11px] text-slate-500">Attendance, fees &amp; digital ID card</p>
               </div>
             </div>
             <FiArrowRight className="shrink-0 text-emerald-700 transition group-hover:translate-x-0.5" />
@@ -664,12 +708,14 @@ export default function HomeClient() {
             className="group flex items-center justify-between gap-3 rounded-2xl border border-amber-300/60 bg-gradient-to-r from-[#041D15] to-[#083526] p-4 text-white shadow-sm transition hover:brightness-110"
           >
             <div className="flex min-w-0 items-center gap-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-400 text-lg text-emerald-950">
-                <FiStar />
-              </span>
+              <img
+                src="/prayer-hall.jpg"
+                alt="Sadaqah & Donate"
+                className="h-11 w-11 shrink-0 rounded-xl object-cover ring-1 ring-amber-300/50"
+              />
               <div className="min-w-0">
                 <h3 className="truncate text-sm font-extrabold text-white">Sadaqah &amp; Donate</h3>
-                <p className="truncate text-[11px] text-emerald-200/80">UPI, QR &amp; instant WhatsApp confirmation</p>
+                <p className="truncate text-[11px] text-emerald-200/80">Dynamic UPI QR &amp; instant bank details</p>
               </div>
             </div>
             <FiArrowRight className="shrink-0 text-amber-300 transition group-hover:translate-x-0.5" />

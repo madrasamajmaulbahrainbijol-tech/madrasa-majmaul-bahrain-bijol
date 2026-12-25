@@ -122,29 +122,33 @@ export default async function DonatePage() {
           <div className="mt-4 grid gap-4 sm:grid-cols-3">
             {[
               [
-                "🎓",
+                "/students.jpg",
                 "Student Support",
                 "Deserving students ke liye taleem, kitabein aur zaroori suvidhaon me madad.",
               ],
               [
-                "🕌",
+                "/images/hostel-campus.jpg",
                 "Madrasa Development",
                 "Classrooms, library aur madrasa campus ki behtari ke liye direct yogdaan.",
               ],
               [
-                "🤲",
+                "/prayer-hall.jpg",
                 "Sadaqah-e-Jariyah",
                 "Deeni aur asri taleem ko aage badhaane wala ek jaari sawab ka zariya.",
               ],
-            ].map(([icon, title, text]) => (
+            ].map(([imgSrc, title, text]) => (
               <article
                 key={title}
-                className="flex items-start gap-3.5 rounded-2xl border border-emerald-900/10 bg-white p-4 shadow-sm sm:p-5"
+                className="group overflow-hidden rounded-2xl border border-emerald-900/10 bg-white shadow-sm transition hover:border-emerald-300 hover:shadow-md"
               >
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-2xl">
-                  {icon}
+                <div className="h-28 w-full overflow-hidden bg-slate-100">
+                  <img
+                    src={imgSrc}
+                    alt={title}
+                    className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                  />
                 </div>
-                <div>
+                <div className="p-4 sm:p-5">
                   <h2 className="text-base font-black text-emerald-950">{title}</h2>
                   <p className="mt-1 text-xs leading-5 text-slate-600">{text}</p>
                 </div>

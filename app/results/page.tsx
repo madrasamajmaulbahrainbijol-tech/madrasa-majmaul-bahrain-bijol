@@ -1,10 +1,12 @@
 import Link from "next/link";
-import { FiAward, FiBell, FiCalendar, FiCheckCircle, FiSearch, FiStar, FiUser } from "react-icons/fi";
+import { FiAward, FiBell, FiCalendar, FiCheckCircle, FiSearch, FiStar } from "react-icons/fi";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import NoticeShareActions from "../components/NoticeShareActions";
+import PublicResultChecker from "../components/PublicResultChecker";
 import { publicSupabase } from "../lib/supabase/public";
 import { formatNoticeDateLabel } from "@/lib/share-helpers";
+import { resolveNoticeImage } from "@/lib/media-fallbacks";
 
 export const dynamic = "force-dynamic";
 
@@ -51,96 +53,94 @@ export default async function ResultsPage() {
     <>
       <Navbar />
       <main className="overflow-hidden bg-[#F6F8F6] text-slate-900">
-        {/* HERO */}
-        <section className="relative overflow-hidden bg-gradient-to-b from-[#041D15] via-[#062B1F] to-[#083526] px-4 py-14 text-white sm:px-6 sm:py-20">
+        {/* COMPACT EXECUTIVE HERO — INSTANT RESULT SEARCH APPEARS IMMEDIATELY BELOW */}
+        <section className="relative overflow-hidden bg-gradient-to-b from-[#041D15] via-[#062B1F] to-[#083526] px-4 py-7 text-white sm:px-6 sm:py-9">
           <div className="d2-geo-grid pointer-events-none absolute inset-0" />
-          <div
-            className="pointer-events-none absolute -top-24 left-1/2 h-[340px] w-[620px] -translate-x-1/2 rounded-full opacity-35 blur-3xl"
-            style={{
-              background:
-                "radial-gradient(circle, rgba(16,185,129,0.45) 0%, rgba(245,158,11,0.18) 50%, transparent 75%)",
-            }}
-          />
-          <div className="relative z-10 mx-auto max-w-4xl text-center">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-900/60 px-4 py-1.5 text-xs font-extrabold uppercase tracking-[0.22em] text-amber-300">
-              <FiAward /> Academic Results &amp; Honours
-            </span>
-            <h1 className="mt-4 text-3xl font-extrabold leading-tight sm:text-5xl">
-              Student Results &amp;{" "}
-              <span className="bg-gradient-to-r from-amber-200 via-amber-300 to-emerald-200 bg-clip-text text-transparent">
-                Exam Circulars
+          <div className="relative z-10 mx-auto flex max-w-7xl flex-col justify-between gap-4 md:flex-row md:items-center">
+            <div>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-900/60 px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-[0.22em] text-amber-300">
+                <FiAward /> Academic Results &amp; Honours
               </span>
-            </h1>
-            <p className="mx-auto mt-4 max-w-2xl text-sm leading-6 text-emerald-100/85 sm:text-base">
-              View announced Madrasa honours, check official examination notices, or sign in to download your personal marksheet and attendance record.
-            </p>
-            <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+              <h1 className="mt-2.5 text-2xl font-extrabold leading-tight sm:text-4xl">
+                Student Results &amp;{" "}
+                <span className="bg-gradient-to-r from-amber-200 via-amber-300 to-emerald-200 bg-clip-text text-transparent">
+                  Official Marksheets
+                </span>
+              </h1>
+              <p className="mt-1.5 max-w-2xl text-xs leading-6 text-emerald-100/85 sm:text-sm">
+                Enter your Student ID and Date of Birth below to check exam scores instantly, download your PDF marksheet, or view published Madrasa toppers.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2.5">
               <Link
                 href="/login"
-                className="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-amber-400 to-amber-300 px-6 py-3 text-sm font-extrabold text-emerald-950 shadow-lg hover:brightness-105"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-amber-400 px-4 py-2.5 text-xs font-black text-emerald-950 shadow-sm hover:brightness-105 sm:text-sm"
               >
-                <FiUser /> Student Marksheet Login
+                <FiCheckCircle /> Student Portal
               </Link>
               <Link
-                href="/login"
-                className="inline-flex items-center gap-2 rounded-2xl border border-white/25 bg-white/10 px-6 py-3 text-sm font-bold text-white backdrop-blur-sm hover:bg-white hover:text-emerald-950"
+                href="/admission"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-white/25 bg-white/10 px-4 py-2.5 text-xs font-bold text-white backdrop-blur-sm hover:bg-white hover:text-emerald-950 sm:text-sm"
               >
-                <FiSearch /> Track Admission Status
+                Apply Admission
               </Link>
             </div>
           </div>
         </section>
 
-        {/* STUDENT MARKSHEET & PORTAL GUIDE */}
-        <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-          <div className="grid gap-4 md:grid-cols-2">
-            <div className="rounded-2xl border border-emerald-900/10 bg-white p-5 shadow-sm sm:p-6">
-              <p className="text-xs font-extrabold uppercase tracking-wider text-emerald-700">
-                Personal Examination Record
-              </p>
-              <h2 className="mt-1.5 text-xl font-extrabold text-slate-900">
-                Download Your Official Marksheet
-              </h2>
-              <p className="mt-2 text-xs leading-6 text-slate-600 sm:text-sm">
-                Approved students can log in securely using their Student ID (e.g. <b>MMBB...</b>) to view subject-wise marks, percentages, attendance summary, and fee receipts.
-              </p>
-              <Link
-                href="/login"
-                className="mt-4 inline-flex items-center gap-2 rounded-xl bg-emerald-800 px-5 py-2.5 text-xs font-extrabold text-white hover:bg-emerald-700 sm:text-sm"
-              >
-                <FiCheckCircle /> Open Student Portal
-              </Link>
-            </div>
+        {/* INSTANT RESULT CHECKER RIGHT AT TOP */}
+        <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+          <PublicResultChecker />
 
-            <div className="rounded-2xl border border-emerald-900/10 bg-white p-5 shadow-sm sm:p-6">
-              <p className="text-xs font-extrabold uppercase tracking-wider text-amber-700">
-                Admission Verification
-              </p>
-              <h2 className="mt-1.5 text-xl font-extrabold text-slate-900">
-                Check New Admission Status
-              </h2>
-              <p className="mt-2 text-xs leading-6 text-slate-600 sm:text-sm">
-                Applied for Session 2026–27? Enter your Application Number and registered mobile number on the Portal page to check approval status and receive login credentials.
-              </p>
-              <div className="mt-4 flex flex-wrap gap-2.5">
+          {/* QUICK ACCESS STRIP */}
+          <div className="mt-5 grid gap-4 md:grid-cols-2">
+            <div className="flex items-center gap-4 rounded-2xl border border-emerald-900/10 bg-white p-4 shadow-sm sm:p-5">
+              <img
+                src="/students.jpg"
+                alt="Student Portal Marksheets"
+                className="h-16 w-16 shrink-0 rounded-xl object-cover shadow-xs"
+              />
+              <div className="min-w-0 flex-1">
+                <p className="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700">
+                  Full Student Account
+                </p>
+                <h2 className="mt-0.5 text-base font-extrabold text-slate-900">
+                  Attendance, Fees &amp; Digital ID Card
+                </h2>
                 <Link
                   href="/login"
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#041D15] px-5 py-2.5 text-xs font-extrabold text-amber-300 hover:opacity-95 sm:text-sm"
+                  className="mt-2 inline-flex items-center gap-1.5 text-xs font-black text-emerald-800 hover:underline"
                 >
-                  <FiSearch /> Check Status
+                  Open Student Login <FiCheckCircle />
                 </Link>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-4 rounded-2xl border border-emerald-900/10 bg-white p-4 shadow-sm sm:p-5">
+              <img
+                src="/images/hostel-campus.jpg"
+                alt="Admission Status Check"
+                className="h-16 w-16 shrink-0 rounded-xl object-cover shadow-xs"
+              />
+              <div className="min-w-0 flex-1">
+                <p className="text-[11px] font-extrabold uppercase tracking-wider text-amber-700">
+                  Admission Office
+                </p>
+                <h2 className="mt-0.5 text-base font-extrabold text-slate-900">
+                  Track Session 2026–27 Application Status
+                </h2>
                 <Link
-                  href="/admission"
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-5 py-2.5 text-xs font-bold text-slate-800 hover:bg-slate-100 sm:text-sm"
+                  href="/login"
+                  className="mt-2 inline-flex items-center gap-1.5 text-xs font-black text-emerald-800 hover:underline"
                 >
-                  Apply Now
+                  <FiSearch /> Check Admission Status
                 </Link>
               </div>
             </div>
           </div>
 
           {/* PUBLISHED TOPPERS */}
-          <div className="mt-10">
+          <div className="mt-9">
             <div className="flex flex-wrap items-end justify-between gap-2">
               <div>
                 <p className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-[0.2em] text-emerald-700">
@@ -154,17 +154,23 @@ export default async function ResultsPage() {
             </div>
 
             {toppers.length === 0 ? (
-              <div className="mt-4 rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center">
-                <FiAward className="mx-auto text-3xl text-amber-500" />
-                <p className="mt-2 text-sm font-bold text-slate-800">
-                  Merit list will appear here once published by the Madrasa examination board.
-                </p>
-                <p className="mt-1 text-xs text-slate-500">
-                  Enrolled students can still check their individual term results in the Student Portal.
-                </p>
+              <div className="mt-4 flex flex-col items-center justify-center gap-3 rounded-2xl border border-emerald-900/10 bg-white p-6 text-center shadow-sm sm:flex-row sm:text-left">
+                <img
+                  src="/annual-program.jpg"
+                  alt="Annual Honours"
+                  className="h-20 w-28 shrink-0 rounded-xl object-cover"
+                />
+                <div>
+                  <p className="text-sm font-extrabold text-slate-900">
+                    Merit list will appear here once published by the Madrasa examination board.
+                  </p>
+                  <p className="mt-1 text-xs text-slate-500">
+                    Enrolled students can use the Instant Result Checker above right now with their Student ID and Date of Birth.
+                  </p>
+                </div>
               </div>
             ) : (
-              <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 lg:gap-4">
+              <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 lg:gap-4">
                 {toppers.map((tp) => (
                   <article
                     key={tp.id}
@@ -178,9 +184,11 @@ export default async function ResultsPage() {
                           className="h-full w-full object-cover object-top"
                         />
                       ) : (
-                        <div className="flex h-full items-center justify-center text-4xl text-amber-300">
-                          <FiAward />
-                        </div>
+                        <img
+                          src="/students.jpg"
+                          alt={tp.student_name}
+                          className="h-full w-full object-cover opacity-85"
+                        />
                       )}
                       <span className="absolute left-2 top-2 rounded-full bg-amber-400 px-2.5 py-0.5 text-[10px] font-black text-emerald-950 shadow">
                         Rank {tp.rank}
@@ -205,7 +213,7 @@ export default async function ResultsPage() {
           </div>
 
           {/* PUBLISHED CIRCULARS WITH 1-CLICK WHATSAPP SHARE */}
-          <div className="mt-12">
+          <div className="mt-10">
             <div>
               <p className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-[0.2em] text-emerald-700">
                 <FiBell /> Official Circulars &amp; Announcements
@@ -220,20 +228,18 @@ export default async function ResultsPage() {
                 No published notices right now.
               </div>
             ) : (
-              <div className="mt-5 grid gap-4 md:grid-cols-2">
+              <div className="mt-4 grid gap-4 md:grid-cols-2">
                 {notices.map((n) => (
                   <article
                     key={n.id}
                     className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5"
                   >
                     <div className="flex gap-3.5">
-                      {n.image_url && (
-                        <img
-                          src={n.image_url}
-                          alt={n.title}
-                          className="h-20 w-20 shrink-0 rounded-xl bg-slate-100 object-cover"
-                        />
-                      )}
+                      <img
+                        src={resolveNoticeImage(n.image_url)}
+                        alt={n.title}
+                        className="h-20 w-20 shrink-0 rounded-xl bg-slate-100 object-cover"
+                      />
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-2 text-[11px]">
                           <span className="inline-flex items-center gap-1 font-semibold text-slate-500">
