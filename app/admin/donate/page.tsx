@@ -24,6 +24,7 @@ import {
 import { FaWhatsapp } from "react-icons/fa";
 import { supabase } from "../../lib/supabase/client";
 import ImageSizeHint from "@/components/admin/ImageSizeHint";
+import DynamicUpiQr, { isValidUpiId } from "@/app/components/DynamicUpiQr";
 
 type DonationSettings = {
   id: string;
@@ -125,6 +126,7 @@ export default function AdminDonatePage() {
   const [form, setForm] = useState(emptySettingsForm);
   const [qrUrl, setQrUrl] = useState("");
   const [qrFile, setQrFile] = useState<File | null>(null);
+  const [previewAmount, setPreviewAmount] = useState("1000");
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
@@ -373,7 +375,7 @@ export default function AdminDonatePage() {
           <div class="cell"><div class="lbl">Donation Date</div><div class="val">${safeHtml(formatDate(row.donation_date))}</div></div>
           <div class="cell"><div class="lbl">Donor Name</div><div class="val">${safeHtml(row.donor_name)}</div></div>
           <div class="cell"><div class="lbl">Amount Received</div><div class="val amt">${safeHtml(money(row.amount))}</div></div>
-          <div className="cell"><div class="lbl">Donation For</div><div class="val">Madrasa Majmaul Bahrain Bijol</div></div>
+          <div class="cell"><div class="lbl">Donation For</div><div class="val">Madrasa Majmaul Bahrain Bijol</div></div>
           <div class="cell"><div class="lbl">Payment Mode &amp; Ref</div><div class="val">${safeHtml(row.payment_mode)}${row.transaction_ref ? ` · ${safeHtml(row.transaction_ref)}` : ""}</div></div>
         </div>
         <div class="foot">
@@ -864,11 +866,27 @@ export default function AdminDonatePage() {
             </div>
 
             <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-              <div className="mb-6">
-                <p className="text-xs font-black uppercase tracking-[.2em] text-green-700">
-                  Digital Donation
-                </p>
-                <h3 className="mt-1 text-2xl font-black">UPI &amp; Bank Account</h3>
+              <div className="mb-6 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+                <div>
+                  <p className="text-xs font-black uppercase tracking-[.2em] text-green-700">
+                    Digital Donation
+                  </p>
+                  <h3 className="mt-1 text-2xl font-black">UPI &amp; Bank Account</h3>
+                  <p className="mt-1 text-xs text-slate-500">
+                    Jo UPI ID aur Bank details yahan save hongi, woh `/donate` page par directly visible hongi aur UPI ID se dynamic QR automatic banega.
+                  </p>
+                </div>
+                <span
+                  className={`inline-flex w-fit items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-black ${
+                    isValidUpiId(form.upi_id)
+                      ? "bg-emerald-50 text-emerald-800 ring-1 ring-emerald-200"
+                      : "bg-amber-50 text-amber-800 ring-1 ring-amber-200"
+                  }`}
+                >
+                  {isValidUpiId(form.upi_id)
+                    ? "Dynamic UPI QR Active"
+                    : "Enter valid UPI ID (e.g. name@bank)"}
+                </span>
               </div>
               <div className="grid gap-5 md:grid-cols-2">
                 {field("UPI ID", "upi_id", "example@upi")}
@@ -885,29 +903,95 @@ export default function AdminDonatePage() {
                   <p className="text-xs font-black uppercase tracking-[.2em] text-green-700">
                     QR Payment
                   </p>
-                  <h3 className="mt-1 text-2xl font-black">Donation QR Code</h3>
+                  <h3 className="mt-1 text-2xl font-black">Live Dynamic UPI QR &amp; Backup Image</h3>
                 </div>
                 <FiImage className="text-3xl text-green-700" />
               </div>
-              <div className="grid gap-7 lg:grid-cols-[260px_1fr] lg:items-center">
-                <div className="flex min-h-[260px] items-center justify-center rounded-2xl border-2 border-dashed border-green-200 bg-green-50 p-5">
-                  {qrUrl ? (
-                    <img
-                      src={qrUrl}
-                      alt="Donation QR Code"
-                      className="h-56 w-56 rounded-xl bg-white object-contain shadow"
-                    />
-                  ) : (
-                    <div className="text-center text-slate-500">
-                      <FiImage className="mx-auto text-4xl" />
-                      <p className="mt-3 font-bold">No QR code uploaded</p>
+              <div className="grid gap-6 lg:grid-cols-2">
+                {/* LIVE DYNAMIC QR PREVIEW */}
+                <div className="rounded-2xl border border-emerald-200 bg-emerald-50/50 p-5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <p className="text-xs font-black uppercase tracking-wider text-emerald-800">
+                        Live Dynamic UPI QR Preview
+                      </p>
+                      <p className="mt-0.5 text-xs text-slate-600">
+                        Test karein: donor jo ₹ amount dalega uska live QR code turant update hoga.
+                      </p>
                     </div>
-                  )}
+                  </div>
+
+                  <div className="mt-3 flex flex-wrap items-center gap-2">
+                    {["500", "1000", "2500"].map((amt) => (
+                      <button
+                        key={amt}
+                        type="button"
+                        onClick={() => setPreviewAmount(amt)}
+                        className={`rounded-lg px-2.5 py-1 text-xs font-extrabold ${
+                          previewAmount === amt
+                            ? "bg-emerald-800 text-white"
+                            : "border border-slate-200 bg-white text-slate-700"
+                        }`}
+                      >
+                        ₹{amt}
+                      </button>
+                    ))}
+                    <button
+                      type="button"
+                      onClick={() => setPreviewAmount("")}
+                      className={`rounded-lg px-2.5 py-1 text-xs font-extrabold ${
+                        !previewAmount
+                          ? "bg-emerald-800 text-white"
+                          : "border border-slate-200 bg-white text-slate-700"
+                      }`}
+                    >
+                      Any ₹
+                    </button>
+                    <input
+                      value={previewAmount}
+                      onChange={(e) =>
+                        setPreviewAmount(e.target.value.replace(/[^0-9]/g, "").slice(0, 7))
+                      }
+                      placeholder="Custom ₹"
+                      className="w-24 rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-bold outline-none focus:border-emerald-700"
+                    />
+                  </div>
+
+                  <div className="mt-4">
+                    <DynamicUpiQr
+                      upiId={form.upi_id}
+                      payeeName={form.account_holder}
+                      amount={previewAmount}
+                      compact
+                    />
+                  </div>
                 </div>
-                <div>
-                  <ImageSizeHint specKey="donate" className="mb-3" />
-                  <label className="block rounded-2xl border border-slate-200 bg-slate-50 p-5">
-                    <span className="block text-sm font-black text-slate-700">
+
+                {/* STATIC UPLOADED QR BACKUP */}
+                <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-5">
+                  <p className="text-xs font-black uppercase tracking-wider text-slate-700">
+                    Optional Uploaded QR Image (Backup)
+                  </p>
+                  <p className="mt-0.5 text-xs text-slate-500">
+                    Agar aap static QR photo bhi rakhna chahte hain toh yahan upload karein.
+                  </p>
+                  <div className="mt-3 flex min-h-[210px] items-center justify-center rounded-2xl border-2 border-dashed border-green-200 bg-white p-4">
+                    {qrUrl ? (
+                      <img
+                        src={qrUrl}
+                        alt="Donation QR Code"
+                        className="h-44 w-44 rounded-xl bg-white object-contain shadow-xs"
+                      />
+                    ) : (
+                      <div className="text-center text-slate-400">
+                        <FiImage className="mx-auto text-3xl" />
+                        <p className="mt-2 text-xs font-bold">No backup QR uploaded</p>
+                      </div>
+                    )}
+                  </div>
+                  <ImageSizeHint specKey="donate" className="mt-3 mb-2" />
+                  <label className="block rounded-xl border border-slate-200 bg-white p-3">
+                    <span className="block text-xs font-black text-slate-700">
                       Choose new QR image
                     </span>
                     <input
@@ -916,15 +1000,15 @@ export default function AdminDonatePage() {
                       onChange={(e: ChangeEvent<HTMLInputElement>) =>
                         setQrFile(e.target.files?.[0] || null)
                       }
-                      className="mt-3 block w-full text-sm"
+                      className="mt-2 block w-full text-xs"
                     />
                   </label>
-                  <div className="mt-4 flex flex-wrap gap-3">
+                  <div className="mt-3 flex flex-wrap gap-2">
                     <button
                       type="button"
                       onClick={uploadQr}
                       disabled={!qrFile || uploading}
-                      className="inline-flex items-center gap-2 rounded-xl bg-green-700 px-5 py-3 font-black text-white disabled:opacity-50"
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-green-700 px-4 py-2.5 text-xs font-black text-white disabled:opacity-50"
                     >
                       <FiUpload /> {uploading ? "Uploading..." : "Upload / Replace QR"}
                     </button>
@@ -933,7 +1017,7 @@ export default function AdminDonatePage() {
                         type="button"
                         onClick={removeQr}
                         disabled={saving}
-                        className="inline-flex items-center gap-2 rounded-xl border border-red-200 px-5 py-3 font-black text-red-700 hover:bg-red-50"
+                        className="inline-flex items-center gap-1.5 rounded-xl border border-red-200 px-4 py-2.5 text-xs font-black text-red-700 hover:bg-red-50"
                       >
                         <FiTrash2 /> Delete QR
                       </button>

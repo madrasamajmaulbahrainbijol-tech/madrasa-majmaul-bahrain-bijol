@@ -1,7 +1,15 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import { FiCalendar, FiCheck, FiCheckCircle, FiCopy, FiExternalLink, FiHeart, FiShield, FiSmartphone } from "react-icons/fi";
+import {
+  FiCalendar,
+  FiCheck,
+  FiCheckCircle,
+  FiCopy,
+  FiHeart,
+  FiLock,
+  FiShield,
+} from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
 import { publicSupabase } from "@/app/lib/supabase/public";
 import {
@@ -9,8 +17,9 @@ import {
   formatDonationWhatsAppText,
   MADRASA_OFFICE_WHATSAPP,
 } from "@/lib/share-helpers";
+import DynamicUpiQr, { isValidUpiId } from "@/app/components/DynamicUpiQr";
 
-type DonationDetails = {
+export type DonationDetails = {
   upi_id: string | null;
   account_holder: string | null;
   bank_name: string | null;
@@ -21,13 +30,21 @@ type DonationDetails = {
 
 const OVERALL_CAUSE = "Madrasa Majmaul Bahrain Bijol";
 const PAYMENT_MODES = ["UPI / QR", "Bank Transfer", "Cash", "Cheque"] as const;
-const PRESET_AMOUNTS = ["500", "1000", "2500", "5000"] as const;
+const PRESET_AMOUNTS = ["100", "500", "1000", "2500", "5000", "10000"] as const;
 
 function todayIso() {
   return new Date().toISOString().slice(0, 10);
 }
 
-export default function DonateInteractive({ settings }: { settings: DonationDetails }) {
+export default function DonateInteractive({
+  settings,
+  approvedTotal = 0,
+  approvedCount = 0,
+}: {
+  settings: DonationDetails;
+  approvedTotal?: number;
+  approvedCount?: number;
+}) {
   const [amount, setAmount] = useState("1000");
   const [donorName, setDonorName] = useState("");
   const [donorMobile, setDonorMobile] = useState("");
@@ -46,14 +63,10 @@ export default function DonateInteractive({ settings }: { settings: DonationDeta
   } | null>(null);
 
   const upiId = (settings.upi_id || "").trim();
-  const hasRealUpi = upiId.includes("@") && !upiId.toLowerCase().includes("coming");
-  const numericAmount = amount.replace(/[^0-9.]/g, "");
-
-  const upiPayHref = hasRealUpi
-    ? `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent(
-        settings.account_holder || OVERALL_CAUSE
-      )}&tn=${encodeURIComponent("Madrasa Donation")}${numericAmount ? `&am=${encodeURIComponent(numericAmount)}` : ""}&cu=INR`
-    : null;
+  const hasRealUpi = isValidUpiId(upiId);
+  const numericAmount = amount.replace(/[^0-9]/g, "");
+  const parsedAmount = Number(numericAmount);
+  const hasAmount = Number.isFinite(parsedAmount) && parsedAmount > 0;
 
   const whatsappConfirmHref = buildWhatsAppShareUrl(
     formatDonationWhatsAppText({
@@ -73,7 +86,7 @@ export default function DonateInteractive({ settings }: { settings: DonationDeta
       setCopiedField(key);
       setTimeout(() => setCopiedField((prev) => (prev === key ? null : prev)), 2000);
     } catch {
-      // Clipboard API may be blocked in insecure contexts; silently ignore.
+      // Clipboard API may be blocked in insecure contexts.
     }
   }
 
@@ -81,13 +94,12 @@ export default function DonateInteractive({ settings }: { settings: DonationDeta
     e.preventDefault();
     setSubmitError("");
     const cleanName = donorName.trim();
-    const parsedAmount = Number(numericAmount);
 
     if (!cleanName) {
-      setSubmitError("Please enter the donor's name.");
+      setSubmitError("Please enter the donor's full name.");
       return;
     }
-    if (!Number.isFinite(parsedAmount) || parsedAmount <= 0) {
+    if (!hasAmount) {
       setSubmitError("Please enter a valid donation amount greater than ₹0.");
       return;
     }
@@ -132,257 +144,354 @@ export default function DonateInteractive({ settings }: { settings: DonationDeta
   }
 
   return (
-    <article
-      id="donate"
-      className="rounded-3xl border border-emerald-900/10 bg-white p-5 shadow-xl sm:p-8"
-    >
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-[0.22em] text-emerald-700">
-            <FiShield /> Official Account
-          </span>
-          <h2 className="mt-1.5 text-2xl font-black tracking-tight text-slate-900 sm:text-3xl">
-            Contribution Details
-          </h2>
-        </div>
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3.5 py-1.5 text-xs font-extrabold text-emerald-800 ring-1 ring-emerald-200">
-          <FiHeart className="text-emerald-600" /> Verified Madrasa Account
-        </span>
-      </div>
-
-      {/* 1. QUICK AMOUNT */}
-      <div className="mt-6">
-        <p className="text-xs font-extrabold uppercase tracking-wider text-slate-500">
-          1. Contribution Amount (₹)
-        </p>
-        <div className="mt-2.5 flex flex-wrap items-center gap-2">
-          {PRESET_AMOUNTS.map((amt) => (
-            <button
-              key={amt}
-              type="button"
-              onClick={() => setAmount(amt)}
-              className={`rounded-xl px-3.5 py-2 text-xs font-extrabold transition ${
-                amount === amt
-                  ? "bg-emerald-700 text-white shadow-sm"
-                  : "border border-slate-200 bg-white text-slate-700 hover:bg-emerald-50"
-              }`}
-            >
-              ₹{Number(amt).toLocaleString("en-IN")}
-            </button>
-          ))}
-          <input
-            value={amount}
-            onChange={(e) => setAmount(e.target.value.replace(/[^0-9]/g, "").slice(0, 7))}
-            inputMode="numeric"
-            placeholder="Custom ₹"
-            aria-label="Donation amount"
-            className="w-28 rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold text-slate-900 outline-none focus:border-emerald-700 focus:ring-2 focus:ring-emerald-100"
-          />
-        </div>
-      </div>
-
-      {/* 2. UPI & BANK DETAILS WITH 1-TAP COPY */}
-      <div className="mt-6 grid gap-3 sm:grid-cols-2">
-        <div className="flex items-center justify-between gap-3 rounded-2xl border border-emerald-200 bg-emerald-50/70 p-4 sm:col-span-2">
-          <div className="min-w-0">
-            <p className="text-[11px] font-bold uppercase tracking-wider text-emerald-700">UPI ID</p>
-            <p className="mt-1 break-all text-base font-black text-emerald-950 sm:text-lg">
-              {upiId || "Not configured yet"}
-            </p>
+    <div id="donate" className="grid items-start gap-5 lg:grid-cols-12">
+      {/* 1. AMOUNT + DIRECT UPI & BANK DETAILS (FIRST ON DESKTOP & MOBILE) */}
+      <article className="order-1 rounded-3xl border border-emerald-900/10 bg-white p-5 shadow-lg sm:p-6 lg:col-span-7 lg:col-start-1 lg:row-start-1">
+          <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-slate-100 pb-4">
+            <div>
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-[0.22em] text-emerald-700">
+                <FiShield /> Direct Payment Details
+              </span>
+              <h2 className="mt-1 text-xl font-black tracking-tight text-slate-900 sm:text-2xl">
+                Official UPI &amp; Bank Account
+              </h2>
+            </div>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1.5 text-[11px] font-extrabold text-emerald-800 ring-1 ring-emerald-200">
+              <FiHeart className="text-emerald-600" /> Verified Madrasa Account
+            </span>
           </div>
-          {upiId && !upiId.toLowerCase().includes("coming") && (
-            <button
-              type="button"
-              onClick={() => copyValue("upi", upiId)}
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-white px-3.5 py-2 text-xs font-extrabold text-emerald-800 shadow-sm ring-1 ring-emerald-200 hover:bg-emerald-100"
-            >
-              {copiedField === "upi" ? <FiCheck className="text-emerald-600" /> : <FiCopy />}
-              {copiedField === "upi" ? "Copied" : "Copy"}
-            </button>
+
+          {/* 1. AMOUNT SELECTOR (DRIVES DYNAMIC QR LIVE) */}
+          <div className="mt-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="text-xs font-extrabold uppercase tracking-wider text-slate-600">
+                1. Enter Amount (QR Updates Live)
+              </p>
+              {amount && (
+                <button
+                  type="button"
+                  onClick={() => setAmount("")}
+                  className="text-[11px] font-bold text-emerald-700 hover:underline"
+                >
+                  Open Amount (Any ₹)
+                </button>
+              )}
+            </div>
+
+            <div className="mt-2.5 grid grid-cols-3 gap-2 sm:grid-cols-6">
+              {PRESET_AMOUNTS.map((amt) => (
+                <button
+                  key={amt}
+                  type="button"
+                  onClick={() => setAmount(amt)}
+                  className={`rounded-xl px-2.5 py-2 text-xs font-extrabold transition ${
+                    amount === amt
+                      ? "bg-emerald-800 text-white shadow-sm"
+                      : "border border-slate-200 bg-slate-50/70 text-slate-700 hover:border-emerald-300 hover:bg-emerald-50"
+                  }`}
+                >
+                  ₹{Number(amt).toLocaleString("en-IN")}
+                </button>
+              ))}
+            </div>
+
+            <div className="mt-2.5 flex items-center gap-2">
+              <div className="relative flex-1">
+                <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-black text-emerald-800">
+                  ₹
+                </span>
+                <input
+                  value={amount}
+                  onChange={(e) => setAmount(e.target.value.replace(/[^0-9]/g, "").slice(0, 7))}
+                  inputMode="numeric"
+                  placeholder="Enter custom ₹ amount (or leave blank for open QR)"
+                  aria-label="Donation amount"
+                  className="w-full rounded-xl border border-slate-300 bg-white py-2.5 pl-8 pr-4 text-sm font-black text-slate-900 outline-none focus:border-emerald-700 focus:ring-2 focus:ring-emerald-100"
+                />
+              </div>
+              {hasAmount && (
+                <span className="shrink-0 rounded-xl bg-amber-50 px-3 py-2.5 text-xs font-black text-amber-900 ring-1 ring-amber-200">
+                  ₹{parsedAmount.toLocaleString("en-IN")} QR Ready
+                </span>
+              )}
+            </div>
+          </div>
+
+          {/* 2. ALL ADMIN-CONFIGURED UPI & BANK ACCOUNT DETAILS */}
+          <div className="mt-5 grid gap-2.5 sm:grid-cols-2">
+            <div className="flex items-center justify-between gap-3 rounded-2xl border border-emerald-200 bg-emerald-50/75 p-3.5 sm:col-span-2">
+              <div className="min-w-0">
+                <p className="text-[10px] font-black uppercase tracking-wider text-emerald-700">
+                  Official UPI ID
+                </p>
+                <p className="mt-0.5 break-all text-base font-black text-emerald-950 sm:text-lg">
+                  {upiId || "Not configured yet"}
+                </p>
+              </div>
+              {hasRealUpi && (
+                <button
+                  type="button"
+                  onClick={() => copyValue("upi", upiId)}
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-white px-3.5 py-2 text-xs font-extrabold text-emerald-900 shadow-xs ring-1 ring-emerald-200 hover:bg-emerald-100"
+                >
+                  {copiedField === "upi" ? <FiCheck className="text-emerald-600" /> : <FiCopy />}
+                  {copiedField === "upi" ? "Copied" : "Copy UPI"}
+                </button>
+              )}
+            </div>
+
+            <div className="flex items-center justify-between gap-2 rounded-2xl border border-slate-200 bg-slate-50/80 p-3.5">
+              <div className="min-w-0">
+                <p className="text-[10px] font-black uppercase tracking-wider text-slate-500">
+                  Account Holder
+                </p>
+                <p className="mt-0.5 break-words text-sm font-extrabold text-slate-900">
+                  {settings.account_holder || OVERALL_CAUSE}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => copyValue("holder", settings.account_holder || OVERALL_CAUSE)}
+                className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-white px-2.5 py-1.5 text-[11px] font-bold text-slate-700 ring-1 ring-slate-200 hover:bg-slate-100"
+              >
+                {copiedField === "holder" ? <FiCheck className="text-emerald-600" /> : <FiCopy />}
+              </button>
+            </div>
+
+            {settings.bank_name ? (
+              <div className="rounded-2xl border border-slate-200 bg-slate-50/80 p-3.5">
+                <p className="text-[10px] font-black uppercase tracking-wider text-slate-500">
+                  Bank Name
+                </p>
+                <p className="mt-0.5 break-words text-sm font-extrabold text-slate-900">
+                  {settings.bank_name}
+                </p>
+              </div>
+            ) : null}
+
+            {settings.account_number ? (
+              <div className="flex items-center justify-between gap-2 rounded-2xl border border-slate-200 bg-slate-50/80 p-3.5">
+                <div className="min-w-0">
+                  <p className="text-[10px] font-black uppercase tracking-wider text-slate-500">
+                    Account Number
+                  </p>
+                  <p className="mt-0.5 break-all text-sm font-extrabold text-slate-900">
+                    {settings.account_number}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => copyValue("acc", settings.account_number)}
+                  className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-white px-2.5 py-1.5 text-[11px] font-bold text-slate-700 ring-1 ring-slate-200 hover:bg-slate-100"
+                >
+                  {copiedField === "acc" ? <FiCheck className="text-emerald-600" /> : <FiCopy />}
+                  {copiedField === "acc" ? "Copied" : "Copy"}
+                </button>
+              </div>
+            ) : null}
+
+            {settings.ifsc_code ? (
+              <div className="flex items-center justify-between gap-2 rounded-2xl border border-slate-200 bg-slate-50/80 p-3.5">
+                <div className="min-w-0">
+                  <p className="text-[10px] font-black uppercase tracking-wider text-slate-500">
+                    IFSC Code
+                  </p>
+                  <p className="mt-0.5 text-sm font-extrabold text-slate-900">
+                    {settings.ifsc_code}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => copyValue("ifsc", settings.ifsc_code)}
+                  className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-white px-2.5 py-1.5 text-[11px] font-bold text-slate-700 ring-1 ring-slate-200 hover:bg-slate-100"
+                >
+                  {copiedField === "ifsc" ? <FiCheck className="text-emerald-600" /> : <FiCopy />}
+                  {copiedField === "ifsc" ? "Copied" : "Copy"}
+                </button>
+              </div>
+            ) : null}
+          </div>
+        </article>
+
+        {/* 2. SUBMIT DONATION RECORD FOR VERIFICATION (3RD ON MOBILE AFTER QR, 2ND IN LEFT COL ON DESKTOP) */}
+        <form
+          onSubmit={submitDonationRecord}
+          className="order-3 rounded-3xl border border-slate-200 bg-white p-5 shadow-lg sm:p-6 lg:col-span-7 lg:col-start-1 lg:row-start-2"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <p className="text-xs font-black uppercase tracking-wider text-emerald-800">
+                2. Confirm Your Donation
+              </p>
+              <p className="mt-0.5 text-xs text-slate-600">
+                Payment karne ke baad apna naam aur details submit karein taaki Super Admin approve karke official record me add karein.
+              </p>
+            </div>
+          </div>
+
+          {submitError && (
+            <div className="mt-3 rounded-xl border border-red-200 bg-red-50 p-3 text-xs font-bold text-red-700">
+              {submitError}
+            </div>
           )}
-        </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4">
-          <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Account Holder</p>
-          <p className="mt-1 text-sm font-extrabold text-slate-900">
-            {settings.account_holder || "Madrasa Majmaul Bahrain Bijol"}
-          </p>
-        </div>
-
-        {settings.bank_name && (
-          <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4">
-            <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Bank Name</p>
-            <p className="mt-1 text-sm font-extrabold text-slate-900">{settings.bank_name}</p>
-          </div>
-        )}
-
-        {settings.account_number && (
-          <div className="flex items-center justify-between gap-2 rounded-2xl border border-slate-200 bg-slate-50/70 p-4">
-            <div className="min-w-0">
-              <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Account Number</p>
-              <p className="mt-1 break-all text-sm font-extrabold text-slate-900">{settings.account_number}</p>
+          {submittedReceipt && (
+            <div className="mt-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-3.5 text-xs text-emerald-950">
+              <p className="flex items-center gap-1.5 font-black text-emerald-800">
+                <FiCheckCircle className="text-base" /> JazakAllahu Khairan! Contribution Submitted
+              </p>
+              <p className="mt-1 text-emerald-900">
+                Ref: <b>{submittedReceipt.receiptNumber}</b> · ₹
+                {Number(submittedReceipt.amount).toLocaleString("en-IN")} · Status:{" "}
+                <b>Pending Super Admin Approval</b>
+              </p>
             </div>
-            <button
-              type="button"
-              onClick={() => copyValue("acc", settings.account_number)}
-              className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-white px-2.5 py-1.5 text-[11px] font-bold text-slate-700 ring-1 ring-slate-200 hover:bg-slate-100"
-            >
-              {copiedField === "acc" ? <FiCheck className="text-emerald-600" /> : <FiCopy />}
-              {copiedField === "acc" ? "Copied" : "Copy"}
-            </button>
-          </div>
-        )}
+          )}
 
-        {settings.ifsc_code && (
-          <div className="flex items-center justify-between gap-2 rounded-2xl border border-slate-200 bg-slate-50/70 p-4">
-            <div className="min-w-0">
-              <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">IFSC Code</p>
-              <p className="mt-1 text-sm font-extrabold text-slate-900">{settings.ifsc_code}</p>
-            </div>
-            <button
-              type="button"
-              onClick={() => copyValue("ifsc", settings.ifsc_code)}
-              className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-white px-2.5 py-1.5 text-[11px] font-bold text-slate-700 ring-1 ring-slate-200 hover:bg-slate-100"
-            >
-              {copiedField === "ifsc" ? <FiCheck className="text-emerald-600" /> : <FiCopy />}
-              {copiedField === "ifsc" ? "Copied" : "Copy"}
-            </button>
-          </div>
-        )}
-      </div>
-
-      {/* 3. QR CODE + DIRECT UPI APP PAY */}
-      <div className="mt-6 rounded-2xl border border-emerald-100 bg-gradient-to-b from-emerald-50/70 to-white p-5">
-        <div className="text-center">
-          <p className="text-xs font-black uppercase tracking-[0.2em] text-emerald-800">Scan to Donate</p>
-          <p className="mt-1 text-xs text-slate-600">
-            Scan with GPay, PhonePe, Paytm or any UPI app to support Madrasa Majmaul Bahrain Bijol.
-          </p>
-        </div>
-
-        <div className="mx-auto mt-4 flex aspect-square w-full max-w-[260px] items-center justify-center overflow-hidden rounded-2xl border border-emerald-100 bg-white p-4 shadow-md">
-          {settings.qr_code_url ? (
-            <img
-              src={settings.qr_code_url}
-              alt="Donation QR Code"
-              className="block h-full w-full object-contain object-center"
+          <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
+            <input
+              value={donorName}
+              onChange={(e) => setDonorName(e.target.value)}
+              placeholder="Donor Full Name *"
+              required
+              className="rounded-xl border border-slate-300 bg-slate-50/50 px-3.5 py-2.5 text-xs font-semibold text-slate-900 outline-none focus:border-emerald-700 focus:bg-white sm:text-sm"
             />
-          ) : (
-            <div className="text-center text-slate-500">
-              <FiSmartphone className="mx-auto text-4xl text-emerald-700" />
-              <h3 className="mt-2 text-sm font-bold text-emerald-800">QR Code</h3>
-              <p className="mt-1 text-xs">QR code will be updated by the madrasa administration.</p>
-            </div>
-          )}
-        </div>
-
-        {upiPayHref && (
-          <div className="mt-4 text-center">
-            <a
-              href={upiPayHref}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-800 px-5 py-3 text-xs font-extrabold text-white shadow-md hover:bg-emerald-700 sm:text-sm"
+            <input
+              value={donorMobile}
+              onChange={(e) => setDonorMobile(e.target.value.replace(/\D/g, "").slice(0, 10))}
+              inputMode="numeric"
+              placeholder="Mobile Number (Optional)"
+              className="rounded-xl border border-slate-300 bg-slate-50/50 px-3.5 py-2.5 text-xs font-semibold text-slate-900 outline-none focus:border-emerald-700 focus:bg-white sm:text-sm"
+            />
+            <select
+              value={paymentMode}
+              onChange={(e) => setPaymentMode(e.target.value)}
+              aria-label="Payment Mode"
+              className="rounded-xl border border-slate-300 bg-slate-50/50 px-3.5 py-2.5 text-xs font-semibold text-slate-900 outline-none focus:border-emerald-700 focus:bg-white sm:text-sm"
             >
-              <FiSmartphone /> Open UPI App{numericAmount ? ` (Pay ₹${Number(numericAmount).toLocaleString("en-IN")})` : ""}
-              <FiExternalLink />
+              {PAYMENT_MODES.map((m) => (
+                <option key={m} value={m}>
+                  Mode: {m}
+                </option>
+              ))}
+            </select>
+            <div className="relative">
+              <FiCalendar className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+              <input
+                type="date"
+                value={donationDate}
+                onChange={(e) => setDonationDate(e.target.value)}
+                aria-label="Donation Date"
+                className="w-full rounded-xl border border-slate-300 bg-slate-50/50 py-2.5 pl-9 pr-3 text-xs font-semibold text-slate-900 outline-none focus:border-emerald-700 focus:bg-white sm:text-sm"
+              />
+            </div>
+            <input
+              value={note}
+              onChange={(e) => setNote(e.target.value)}
+              placeholder="UTR / Transaction ID or Note (Optional)"
+              className="rounded-xl border border-slate-300 bg-slate-50/50 px-3.5 py-2.5 text-xs font-semibold text-slate-900 outline-none focus:border-emerald-700 focus:bg-white sm:col-span-2 sm:text-sm"
+            />
+          </div>
+
+          <div className="mt-3.5 grid gap-2.5 sm:grid-cols-2">
+            <button
+              type="submit"
+              disabled={submitting}
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#041D15] px-5 py-3 text-xs font-extrabold text-amber-300 shadow-sm transition hover:opacity-95 disabled:opacity-60 sm:text-sm"
+            >
+              <FiCheckCircle />
+              {submitting ? "Submitting..." : "Submit Donation Form"}
+            </button>
+
+            <a
+              href={whatsappConfirmHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-green-600 px-5 py-3 text-xs font-extrabold text-white shadow-sm transition hover:bg-green-700 sm:text-sm"
+            >
+              <FaWhatsapp className="text-base" /> Send Screenshot on WhatsApp
             </a>
           </div>
-        )}
-      </div>
+        </form>
 
-      {/* 4. LOG DONATION FORM FOR SUPER ADMIN VERIFICATION + WHATSAPP CONFIRMATION */}
-      <form
-        onSubmit={submitDonationRecord}
-        className="mt-6 rounded-2xl border border-slate-200 bg-slate-50 p-4 sm:p-5"
-      >
-        <p className="text-xs font-extrabold uppercase tracking-wider text-emerald-800">
-          2. Submit Donation Details
-        </p>
-        <p className="mt-1 text-xs text-slate-600">
-          Payment karne ke baad apna naam, mobile aur date bhar kar submit karein — Super Admin approve karne par total collection me add ho jayega.
-        </p>
-
-        {submitError && (
-          <div className="mt-3 rounded-xl border border-red-200 bg-red-50 p-3 text-xs font-bold text-red-700">
-            {submitError}
-          </div>
-        )}
-
-        {submittedReceipt && (
-          <div className="mt-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-xs text-emerald-950 sm:text-sm">
-            <p className="flex items-center gap-1.5 font-black text-emerald-800">
-              <FiCheckCircle className="text-base" /> JazakAllahu Khairan! Contribution Submitted
-            </p>
-            <p className="mt-1 text-xs text-emerald-900">
-              Reference ID: <b>{submittedReceipt.receiptNumber}</b> · ₹{Number(submittedReceipt.amount).toLocaleString("en-IN")} · Status: <b>Pending Super Admin Approval</b>
+      {/* RIGHT STICKY COLUMN (2ND ON MOBILE RIGHT BELOW UPI/ACCOUNT): LIVE DYNAMIC UPI QR CODE + VERIFICATION INFO */}
+      <aside className="order-2 space-y-4 lg:sticky lg:top-20 lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1">
+        <div className="overflow-hidden rounded-3xl border border-emerald-900/15 bg-white shadow-xl">
+          <div className="bg-gradient-to-r from-[#041D15] via-[#062B1F] to-[#083526] px-5 py-4 text-white">
+            <div className="flex items-center justify-between gap-2">
+              <div>
+                <p className="text-[10px] font-black uppercase tracking-[0.22em] text-amber-300">
+                  Instant Scan &amp; Pay
+                </p>
+                <h3 className="mt-0.5 text-lg font-black">
+                  {hasRealUpi ? "Dynamic UPI QR Code" : "Official Donation QR"}
+                </h3>
+              </div>
+              <span className="rounded-full border border-emerald-400/35 bg-emerald-900/60 px-3 py-1 text-xs font-black text-amber-200">
+                {hasAmount ? `₹${parsedAmount.toLocaleString("en-IN")}` : "Any ₹"}
+              </span>
+            </div>
+            <p className="mt-1 text-[11px] text-emerald-100/80">
+              {hasRealUpi
+                ? "Upar amount badalte hi yeh QR code live update hota hai — GPay, PhonePe ya Paytm se scan karein."
+                : "Scan with GPay, PhonePe, Paytm or any UPI app."}
             </p>
           </div>
-        )}
 
-        <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
-          <input
-            value={donorName}
-            onChange={(e) => setDonorName(e.target.value)}
-            placeholder="Donor Full Name *"
-            required
-            className="rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-xs font-semibold text-slate-900 outline-none focus:border-emerald-700 sm:text-sm"
-          />
-          <input
-            value={donorMobile}
-            onChange={(e) => setDonorMobile(e.target.value.replace(/\D/g, "").slice(0, 10))}
-            inputMode="numeric"
-            placeholder="Mobile Number (Optional)"
-            className="rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-xs font-semibold text-slate-900 outline-none focus:border-emerald-700 sm:text-sm"
-          />
-          <select
-            value={paymentMode}
-            onChange={(e) => setPaymentMode(e.target.value)}
-            aria-label="Payment Mode"
-            className="rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-xs font-semibold text-slate-900 outline-none focus:border-emerald-700 sm:text-sm"
-          >
-            {PAYMENT_MODES.map((m) => (
-              <option key={m} value={m}>
-                Mode: {m}
-              </option>
-            ))}
-          </select>
-          <div className="relative">
-            <FiCalendar className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-            <input
-              type="date"
-              value={donationDate}
-              onChange={(e) => setDonationDate(e.target.value)}
-              aria-label="Donation Date"
-              className="w-full rounded-xl border border-slate-300 bg-white py-2.5 pl-9 pr-3 text-xs font-semibold text-slate-900 outline-none focus:border-emerald-700 sm:text-sm"
+          <div className="bg-gradient-to-b from-emerald-50/60 to-white p-5">
+            <DynamicUpiQr
+              upiId={settings.upi_id}
+              payeeName={settings.account_holder}
+              amount={hasAmount ? parsedAmount : null}
+              staticQrUrl={settings.qr_code_url}
             />
           </div>
-          <input
-            value={note}
-            onChange={(e) => setNote(e.target.value)}
-            placeholder="UTR / Transaction ID or Note (Optional)"
-            className="rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-xs font-semibold text-slate-900 outline-none focus:border-emerald-700 sm:col-span-2 sm:text-sm"
-          />
         </div>
 
-        <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
-          <button
-            type="submit"
-            disabled={submitting}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#041D15] px-5 py-3 text-xs font-extrabold text-amber-300 shadow-sm transition hover:opacity-95 disabled:opacity-60 sm:text-sm"
-          >
-            <FiCheckCircle />
-            {submitting ? "Submitting..." : "Submit Donation Form"}
-          </button>
+        {/* TRANSPARENCY & VERIFICATION SUMMARY */}
+        <div className="rounded-3xl border border-emerald-900/10 bg-white p-5 shadow-md">
+          <div className="flex items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <span className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-emerald-800">
+              <FiLock className="text-emerald-600" /> Verified Ledger
+            </span>
+            <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-extrabold text-emerald-800">
+              {approvedCount} Approved
+            </span>
+          </div>
 
-          <a
-            href={whatsappConfirmHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-green-600 px-5 py-3 text-xs font-extrabold text-white shadow-sm transition hover:bg-green-700 sm:text-sm"
-          >
-            <FaWhatsapp className="text-base" /> Send Screenshot on WhatsApp
-          </a>
+          {approvedTotal > 0 && (
+            <div className="mt-3 rounded-2xl bg-gradient-to-r from-emerald-950 to-emerald-800 px-4 py-3 text-white">
+              <p className="text-[10px] font-bold uppercase tracking-widest text-emerald-200">
+                Total Verified Collection
+              </p>
+              <p className="mt-0.5 text-2xl font-black text-amber-300">
+                ₹{approvedTotal.toLocaleString("en-IN")}
+              </p>
+            </div>
+          )}
+
+          <ol className="mt-3 space-y-2 text-xs text-slate-600">
+            <li className="flex gap-2">
+              <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-[10px] font-black text-emerald-800">
+                1
+              </span>
+              <span>Amount chunein aur Dynamic QR scan karein ya Bank / UPI copy karke pay karein.</span>
+            </li>
+            <li className="flex gap-2">
+              <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-[10px] font-black text-emerald-800">
+                2
+              </span>
+              <span>Payment ke baad confirmation form submit karein ya WhatsApp par screenshot bhejein.</span>
+            </li>
+            <li className="flex gap-2">
+              <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-[10px] font-black text-emerald-800">
+                3
+              </span>
+              <span>Super Admin verification ke baad collection total update aur official receipt issue hoti hai.</span>
+            </li>
+          </ol>
         </div>
-      </form>
-    </article>
+      </aside>
+    </div>
   );
 }
