@@ -3,6 +3,7 @@
 import { createContext, ReactNode, useContext, useEffect, useState } from "react";
 import {
   applySiteLogoCssVar,
+  DEFAULT_RESULTS_HERO_CTA,
   DEFAULT_SITE_MEDIA,
   fetchSiteMediaMap,
   SiteMediaItem,
@@ -11,6 +12,7 @@ import {
 
 type SiteMediaContextValue = {
   media: Record<SiteMediaSlotKey, SiteMediaItem>;
+  resultsHeroCta: SiteMediaItem;
   loaded: boolean;
   logoUrl: string;
 };
@@ -21,6 +23,7 @@ const defaultContext: SiteMediaContextValue = {
     hero: { ...DEFAULT_SITE_MEDIA.hero },
     about: { ...DEFAULT_SITE_MEDIA.about },
   },
+  resultsHeroCta: { ...DEFAULT_RESULTS_HERO_CTA },
   loaded: false,
   logoUrl: DEFAULT_SITE_MEDIA.logo.image_url || "/mmbb-logo.svg",
 };
@@ -29,13 +32,15 @@ const SiteMediaContext = createContext<SiteMediaContextValue>(defaultContext);
 
 export function SiteMediaProvider({ children }: { children: ReactNode }) {
   const [media, setMedia] = useState<Record<SiteMediaSlotKey, SiteMediaItem>>(defaultContext.media);
+  const [resultsHeroCta, setResultsHeroCta] = useState<SiteMediaItem>(defaultContext.resultsHeroCta);
   const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
     let active = true;
-    fetchSiteMediaMap().then(({ media: remoteMedia }) => {
+    fetchSiteMediaMap().then(({ media: remoteMedia, resultsHeroCta: remoteCta }) => {
       if (!active) return;
       setMedia(remoteMedia);
+      setResultsHeroCta(remoteCta);
       setLoaded(true);
       const effectiveLogo =
         remoteMedia.logo.is_visible && remoteMedia.logo.image_url
@@ -54,7 +59,7 @@ export function SiteMediaProvider({ children }: { children: ReactNode }) {
       : "/mmbb-logo.svg";
 
   return (
-    <SiteMediaContext.Provider value={{ media, loaded, logoUrl }}>
+    <SiteMediaContext.Provider value={{ media, resultsHeroCta, loaded, logoUrl }}>
       {children}
     </SiteMediaContext.Provider>
   );

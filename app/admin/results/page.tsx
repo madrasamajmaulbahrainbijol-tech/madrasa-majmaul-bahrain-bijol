@@ -38,6 +38,9 @@ export default function AdminResultsPage() {
   const [notice, setNotice] = useState("");
   const [examForm, setExamForm] = useState({ exam_name: "", exam_date: new Date().toISOString().slice(0, 10), session: String(new Date().getFullYear()) });
   const [subjects, setSubjects] = useState<SubjectDraft[]>([blankSubject(), blankSubject()]);
+  const [heroResultVisible, setHeroResultVisible] = useState(false);
+  const [heroResultLabel, setHeroResultLabel] = useState("Check Results");
+  const [savingHeroCta, setSavingHeroCta] = useState(false);
 
   const loadBase = useCallback(async () => {
     setLoading(true);
@@ -54,6 +57,13 @@ export default function AdminResultsPage() {
       .select("id,exam_name,exam_date,session,active,exam_subjects(id,subject,full_marks,passing_marks,sort_order),student_exams(id)")
       .order("created_at", { ascending: false });
     if (examError) { setError(examError.message); setLoading(false); return; }
+    const { data: ctaRow } = await supabase
+      .from("site_media")
+      .select("is_visible,title")
+      .eq("slot_key", "results_hero_cta")
+      .maybeSingle();
+    setHeroResultVisible(Boolean(ctaRow?.is_visible));
+    if (ctaRow?.title) setHeroResultLabel(ctaRow.title);
     const rawStudents = (studentRows || []) as Student[];
     const studentsWithPhotos = await Promise.all(rawStudents.map(async (student) => {
       const photo = student.student_photo_url;
@@ -238,6 +248,38 @@ export default function AdminResultsPage() {
     else { setExams(prev => prev.map(e => e.id === exam.id ? { ...e, active: !exam.active } : e)); setNotice(exam.active ? "Exam archived. Saved results remain safe." : "Exam activated."); }
   };
 
+  const saveHeroResultControl = async (nextVisible: boolean) => {
+    setSavingHeroCta(true); setError(""); setNotice("");
+    try {
+      const cleanLabel = heroResultLabel.trim() || "Check Results";
+      const { error: upsertErr } = await supabase.from("site_media").upsert(
+        {
+          slot_key: "results_hero_cta",
+          label: "Home Hero Check Results Button",
+          title: cleanLabel,
+          subtitle: "Latest Madrasa examination results are available online.",
+          alt_text: "Controls whether Check Results button appears in home hero",
+          image_url: null,
+          is_visible: nextVisible,
+          updated_at: new Date().toISOString(),
+        },
+        { onConflict: "slot_key" }
+      );
+      if (upsertErr) throw upsertErr;
+      setHeroResultVisible(nextVisible);
+      setHeroResultLabel(cleanLabel);
+      setNotice(
+        nextVisible
+          ? `Home page par "${cleanLabel}" button ON ho gaya hai (Admissions & Donate ke paas dikhega).`
+          : "Home page ka Check Results button OFF kar diya gaya hai (sirf Navbar wala Results button dikhega)."
+      );
+    } catch (e: unknown) {
+      setError(e instanceof Error ? e.message : "Home Result button status update nahi ho saka.");
+    } finally {
+      setSavingHeroCta(false);
+    }
+  };
+
   return (
     <main className="mx-auto max-w-[1600px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
       <section className="overflow-hidden rounded-[28px] bg-gradient-to-br from-[#052f22] via-[#087345] to-[#14a66a] p-6 text-white shadow-2xl sm:p-8">
@@ -253,6 +295,62 @@ export default function AdminResultsPage() {
 
       {notice && <div className="mt-5 flex items-start gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm font-bold text-emerald-800"><FiCheck className="mt-0.5 shrink-0"/>{notice}</div>}
       {error && <div className="mt-5 flex items-start gap-3 rounded-2xl border border-rose-200 bg-rose-50 p-4 text-sm font-bold text-rose-700"><FiX className="mt-0.5 shrink-0"/>{error}</div>}
+
+      {/* HOME PAGE HERO RESULT BUTTON TOGGLE */}
+      <section className="admin-glass mt-5 flex flex-col justify-between gap-4 rounded-3xl p-4 sm:flex-row sm:items-center sm:p-5">
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-[11px] font-black uppercase tracking-[.18em] text-emerald-700">
+              Landing Page Result Button
+            </span>
+            <span
+              className={`rounded-full px-2.5 py-0.5 text-[10px] font-black ${
+                heroResultVisible
+                  ? "bg-emerald-100 text-emerald-800 ring-1 ring-emerald-300"
+                  : "bg-slate-200 text-slate-700"
+              }`}
+            >
+              {heroResultVisible ? "ON · VISIBLE NEXT TO ADMISSIONS & DONATE" : "OFF · HIDDEN ON HOME HERO"}
+            </span>
+          </div>
+          <p className="mt-1 text-xs text-slate-600">
+            Jab bhi naya result upload ho, isko <b>ON</b> karein taaki Home Hero me Admissions aur Donate ke saath Result button dikhe. Navbar wala Results button hamesha ON rahega.
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2.5">
+          <input
+            value={heroResultLabel}
+            onChange={(e) => setHeroResultLabel(e.target.value)}
+            placeholder="Button text (e.g. Check Results)"
+            aria-label="Home result button label"
+            className="w-44 rounded-xl border border-emerald-200 bg-white px-3 py-2 text-xs font-bold text-slate-900 outline-none focus:border-emerald-600"
+          />
+          {heroResultVisible && (
+            <button
+              type="button"
+              disabled={savingHeroCta}
+              onClick={() => void saveHeroResultControl(true)}
+              className="rounded-xl border border-emerald-200 bg-white px-3.5 py-2 text-xs font-black text-emerald-800 hover:bg-emerald-50 disabled:opacity-50"
+            >
+              Update Text
+            </button>
+          )}
+          <button
+            type="button"
+            disabled={savingHeroCta}
+            onClick={() => void saveHeroResultControl(!heroResultVisible)}
+            className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-black shadow-sm transition disabled:opacity-50 ${
+              heroResultVisible
+                ? "bg-rose-600 text-white hover:bg-rose-700"
+                : "bg-emerald-800 text-white hover:bg-emerald-700"
+            }`}
+          >
+            {heroResultVisible ? <FiToggleRight className="text-base" /> : <FiToggleLeft className="text-base" />}
+            {savingHeroCta ? "Saving..." : heroResultVisible ? "Turn OFF on Home" : "Turn ON on Home"}
+          </button>
+        </div>
+      </section>
 
       {tab === "setup" && <div className="mt-6 grid items-start gap-6 xl:grid-cols-[1.1fr_.9fr]">
         <section className="admin-glass rounded-3xl p-5 sm:p-7">

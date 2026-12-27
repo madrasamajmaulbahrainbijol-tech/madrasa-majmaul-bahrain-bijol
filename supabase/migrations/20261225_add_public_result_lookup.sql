@@ -1,5 +1,35 @@
--- Public Result Lookup RPC: allows students/parents to check official exam results
--- using Student ID (or Application Number) + Date of Birth without exposing private contact details.
+-- Public Result Lookup & Published Exam Catalog RPCs:
+-- 1) get_published_exam_catalog(): returns active exams created in Admin Results (no student PII)
+-- 2) lookup_public_student_result(p_identifier, p_dob): verifies Student ID / Application No + DOB
+--    and returns that student's uploaded exam results across all exams (Half Yearly, Annual, Tests).
+
+create or replace function public.get_published_exam_catalog()
+returns table (
+  id uuid,
+  exam_name text,
+  exam_date date,
+  session text,
+  subject_count bigint,
+  published_count bigint
+)
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select
+    e.id,
+    e.exam_name,
+    e.exam_date,
+    e.session,
+    (select count(*) from public.exam_subjects es where es.exam_id = e.id) as subject_count,
+    (select count(*) from public.student_exams se where se.master_exam_id = e.id) as published_count
+  from public.exams e
+  where e.active = true
+  order by e.exam_date desc nulls last, e.created_at desc;
+$$;
+
+grant execute on function public.get_published_exam_catalog() to anon, authenticated;
 
 create or replace function public.lookup_public_student_result(
   p_identifier text,
@@ -17,7 +47,7 @@ declare
   v_exams jsonb;
 begin
   if v_id = '' or p_dob is null then
-    return jsonb_build_object('found', false, 'reason', 'Student ID and Date of Birth are required.');
+    return jsonb_build_object('found', false, 'reason', 'Student ID / Application Number and Date of Birth are required.');
   end if;
 
   select
@@ -25,7 +55,6 @@ begin
     a.student_id,
     a.application_number,
     a.student_name,
-    coalesce(nullif(trim(a.father_name), ''), nullif(trim(a.guardian_name), '')) as father_or_guardian,
     a.father_name,
     a.guardian_name,
     a.course,
@@ -53,6 +82,7 @@ begin
     jsonb_agg(
       jsonb_build_object(
         'id', e.id,
+        'master_exam_id', e.master_exam_id,
         'exam_type', e.exam_type,
         'exam_name', e.exam_name,
         'exam_date', e.exam_date,

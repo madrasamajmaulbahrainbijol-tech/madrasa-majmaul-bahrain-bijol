@@ -106,7 +106,7 @@ function fmtDate(d: string | null) {
 }
 
 export default function HomeClient() {
-  const { media } = useSiteMedia();
+  const { media, resultsHeroCta } = useSiteMedia();
   const [notices, setNotices] = useState<Notice[]>([]);
   const [courses, setCourses] = useState<Course[]>([]);
   const [teachers, setTeachers] = useState<Teacher[]>([]);
@@ -126,6 +126,7 @@ export default function HomeClient() {
 
   const heroMedia = media.hero;
   const aboutMedia = media.about;
+  const heroResultCta = resultsHeroCta;
 
   useEffect(() => {
     let active = true;
@@ -270,17 +271,19 @@ export default function HomeClient() {
                 Admissions 2026–27 <FiArrowRight />
               </Link>
               <Link
-                href="/results"
-                className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-amber-300/45 bg-white/10 px-4 text-xs font-extrabold text-amber-200 backdrop-blur-sm transition hover:bg-amber-300 hover:text-emerald-950 sm:h-11 sm:px-5 sm:text-sm"
-              >
-                <FiSearch className="text-xs" /> Check Results
-              </Link>
-              <Link
                 href="/donate"
                 className="d2-donate-glow inline-flex h-10 items-center gap-1.5 rounded-xl border border-emerald-300/70 bg-gradient-to-r from-emerald-500 to-teal-400 px-4 text-xs font-black text-emerald-950 transition hover:scale-[1.03] hover:brightness-105 sm:h-11 sm:px-5 sm:text-sm"
               >
                 <FiStar className="fill-emerald-950 text-xs" /> Donate Now
               </Link>
+              {heroResultCta?.is_visible && (
+                <Link
+                  href="/results"
+                  className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-amber-300/55 bg-white/10 px-4 text-xs font-extrabold text-amber-200 backdrop-blur-sm transition hover:bg-amber-300 hover:text-emerald-950 sm:h-11 sm:px-5 sm:text-sm"
+                >
+                  <FiSearch className="text-xs" /> {heroResultCta.title || "Check Results"}
+                </Link>
+              )}
             </div>
           </div>
 

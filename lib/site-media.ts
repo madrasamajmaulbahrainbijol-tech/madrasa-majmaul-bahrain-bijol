@@ -29,6 +29,16 @@ export type GalleryItem = {
 
 export const SITE_MEDIA_BUCKET = "site-media";
 
+export const DEFAULT_RESULTS_HERO_CTA: SiteMediaItem = {
+  slot_key: "results_hero_cta",
+  label: "Home Hero Check Results Button",
+  title: "Check Results",
+  subtitle: "Latest Madrasa examination results are available online.",
+  alt_text: "Controls whether Check Results button appears in home hero",
+  image_url: null,
+  is_visible: false,
+};
+
 export const DEFAULT_SITE_MEDIA: Record<SiteMediaSlotKey, SiteMediaItem> = {
   logo: {
     slot_key: "logo",
@@ -229,6 +239,7 @@ export async function removeManagedImageByUrl(
 
 export async function fetchSiteMediaMap(): Promise<{
   media: Record<SiteMediaSlotKey, SiteMediaItem>;
+  resultsHeroCta: SiteMediaItem;
   tableReady: boolean;
 }> {
   const fallback: Record<SiteMediaSlotKey, SiteMediaItem> = {
@@ -236,6 +247,7 @@ export async function fetchSiteMediaMap(): Promise<{
     hero: { ...DEFAULT_SITE_MEDIA.hero },
     about: { ...DEFAULT_SITE_MEDIA.about },
   };
+  const fallbackCta: SiteMediaItem = { ...DEFAULT_RESULTS_HERO_CTA };
 
   try {
     const { data, error } = await supabase
@@ -243,18 +255,21 @@ export async function fetchSiteMediaMap(): Promise<{
       .select("id,slot_key,label,title,subtitle,alt_text,image_url,is_visible,updated_at");
 
     if (error || !data) {
-      return { media: fallback, tableReady: false };
+      return { media: fallback, resultsHeroCta: fallbackCta, tableReady: false };
     }
 
     const merged = { ...fallback };
+    let ctaItem = fallbackCta;
     for (const row of data as SiteMediaItem[]) {
       if (row.slot_key === "logo" || row.slot_key === "hero" || row.slot_key === "about") {
         merged[row.slot_key] = row;
+      } else if (row.slot_key === "results_hero_cta") {
+        ctaItem = row;
       }
     }
-    return { media: merged, tableReady: true };
+    return { media: merged, resultsHeroCta: ctaItem, tableReady: true };
   } catch {
-    return { media: fallback, tableReady: false };
+    return { media: fallback, resultsHeroCta: fallbackCta, tableReady: false };
   }
 }
 

@@ -3,7 +3,7 @@ import { FiAward, FiBell, FiCalendar, FiCheckCircle, FiSearch, FiStar } from "re
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import NoticeShareActions from "../components/NoticeShareActions";
-import PublicResultChecker from "../components/PublicResultChecker";
+import PublicResultChecker, { CatalogExam } from "../components/PublicResultChecker";
 import { publicSupabase } from "../lib/supabase/public";
 import { formatNoticeDateLabel } from "@/lib/share-helpers";
 import { resolveNoticeImage } from "@/lib/media-fallbacks";
@@ -31,7 +31,8 @@ type Notice = {
 };
 
 export default async function ResultsPage() {
-  const [toppersRes, noticesRes] = await Promise.all([
+  const [catalogRes, toppersRes, noticesRes] = await Promise.all([
+    publicSupabase.rpc("get_published_exam_catalog"),
     publicSupabase
       .from("toppers")
       .select("id,student_name,rank,description,photo_url,exam_name,exam_date,course")
@@ -46,6 +47,7 @@ export default async function ResultsPage() {
       .limit(8),
   ]);
 
+  const examCatalog = Array.isArray(catalogRes.data) ? (catalogRes.data as CatalogExam[]) : [];
   const toppers = (toppersRes.data || []) as Topper[];
   const notices = (noticesRes.data || []) as Notice[];
 
@@ -53,7 +55,7 @@ export default async function ResultsPage() {
     <>
       <Navbar />
       <main className="overflow-hidden bg-[#F6F8F6] text-slate-900">
-        {/* COMPACT EXECUTIVE HERO — INSTANT RESULT SEARCH APPEARS IMMEDIATELY BELOW */}
+        {/* COMPACT EXECUTIVE HERO — INSTANT RESULT PORTAL APPEARS IMMEDIATELY */}
         <section className="relative overflow-hidden bg-gradient-to-b from-[#041D15] via-[#062B1F] to-[#083526] px-4 py-7 text-white sm:px-6 sm:py-9">
           <div className="d2-geo-grid pointer-events-none absolute inset-0" />
           <div className="relative z-10 mx-auto flex max-w-7xl flex-col justify-between gap-4 md:flex-row md:items-center">
@@ -68,7 +70,7 @@ export default async function ResultsPage() {
                 </span>
               </h1>
               <p className="mt-1.5 max-w-2xl text-xs leading-6 text-emerald-100/85 sm:text-sm">
-                Enter your Student ID and Date of Birth below to check exam scores instantly, download your PDF marksheet, or view published Madrasa toppers.
+                Published exams dekhein, apna Student ID / Application Number aur Date of Birth enter karke exam select karein aur PDF marksheet download karein.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-2.5">
@@ -88,12 +90,12 @@ export default async function ResultsPage() {
           </div>
         </section>
 
-        {/* INSTANT RESULT CHECKER RIGHT AT TOP */}
+        {/* ABOVE THE FOLD: INTERACTIVE RESULT PORTAL + PUBLISHED EXAMS CATALOG */}
         <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
-          <PublicResultChecker />
+          <PublicResultChecker examCatalog={examCatalog} />
 
-          {/* QUICK ACCESS STRIP */}
-          <div className="mt-5 grid gap-4 md:grid-cols-2">
+          {/* QUICK ACCESS CARDS */}
+          <div className="mt-6 grid gap-4 md:grid-cols-2">
             <div className="flex items-center gap-4 rounded-2xl border border-emerald-900/10 bg-white p-4 shadow-sm sm:p-5">
               <img
                 src="/students.jpg"
@@ -140,7 +142,7 @@ export default async function ResultsPage() {
           </div>
 
           {/* PUBLISHED TOPPERS */}
-          <div className="mt-9">
+          <div className="mt-8">
             <div className="flex flex-wrap items-end justify-between gap-2">
               <div>
                 <p className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-[0.2em] text-emerald-700">
@@ -154,18 +156,21 @@ export default async function ResultsPage() {
             </div>
 
             {toppers.length === 0 ? (
-              <div className="mt-4 flex flex-col items-center justify-center gap-3 rounded-2xl border border-emerald-900/10 bg-white p-6 text-center shadow-sm sm:flex-row sm:text-left">
+              <div className="mt-4 grid gap-4 overflow-hidden rounded-3xl border border-emerald-900/10 bg-white p-5 shadow-sm sm:grid-cols-[200px_1fr] sm:items-center">
                 <img
                   src="/annual-program.jpg"
-                  alt="Annual Honours"
-                  className="h-20 w-28 shrink-0 rounded-xl object-cover"
+                  alt="Annual Honours Ceremony"
+                  className="h-36 w-full rounded-2xl object-cover"
                 />
                 <div>
-                  <p className="text-sm font-extrabold text-slate-900">
-                    Merit list will appear here once published by the Madrasa examination board.
-                  </p>
-                  <p className="mt-1 text-xs text-slate-500">
-                    Enrolled students can use the Instant Result Checker above right now with their Student ID and Date of Birth.
+                  <span className="inline-flex rounded-full bg-amber-100 px-3 py-1 text-[11px] font-black text-amber-900">
+                    Examination Honours Board
+                  </span>
+                  <h3 className="mt-2 text-lg font-extrabold text-slate-900">
+                    Merit List &amp; Toppers Showcase
+                  </h3>
+                  <p className="mt-1 text-xs leading-5 text-slate-600 sm:text-sm">
+                    Annual aur Half Yearly exams ke toppers admin dwara publish hote hi yahan dikhenge. Enrolled students upar **Student ID &amp; Date of Birth** daal kar apna individual result check aur download kar sakte hain.
                   </p>
                 </div>
               </div>
@@ -213,7 +218,7 @@ export default async function ResultsPage() {
           </div>
 
           {/* PUBLISHED CIRCULARS WITH 1-CLICK WHATSAPP SHARE */}
-          <div className="mt-10">
+          <div className="mt-9">
             <div>
               <p className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-[0.2em] text-emerald-700">
                 <FiBell /> Official Circulars &amp; Announcements
