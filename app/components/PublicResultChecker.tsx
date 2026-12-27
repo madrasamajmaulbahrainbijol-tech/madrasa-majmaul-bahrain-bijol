@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useMemo, useRef, useState } from "react";
+import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
   FiAward,
@@ -103,7 +103,45 @@ function summarizeExam(exam: PublicExam) {
     presentRows.length > 0 &&
     presentRows.every((m) => String(m.result_status || "").toLowerCase() === "pass");
   const finalStatus = incomplete ? "INCOMPLETE" : passed ? "PASS" : "FAIL";
-  return { rows, max, got, pct, incomplete, passed, finalStatus, grade: calcGrade(pct) };
+  const division = incomplete
+    ? "Incomplete"
+    : !passed
+      ? "Re-appear"
+      : pct >= 60
+        ? "1st Division"
+        : pct >= 45
+          ? "2nd Division"
+          : pct >= 33
+            ? "3rd Division"
+            : "Pass";
+  const passedCount = presentRows.filter(
+    (m) => String(m.result_status || "").toLowerCase() === "pass"
+  ).length;
+  let bestSubject: { subject: string; pct: number } | null = null;
+  for (const m of presentRows) {
+    const mm = Number(m.max_marks || 0);
+    const om = Number(m.obtained_marks || 0);
+    if (mm > 0) {
+      const sp = (om / mm) * 100;
+      if (!bestSubject || sp > bestSubject.pct) {
+        bestSubject = { subject: m.subject, pct: sp };
+      }
+    }
+  }
+  return {
+    rows,
+    max,
+    got,
+    pct,
+    incomplete,
+    passed,
+    finalStatus,
+    division,
+    passedCount,
+    totalSubjects: rows.length,
+    bestSubject,
+    grade: calcGrade(pct),
+  };
 }
 
 function fmtDate(d: string | null | undefined) {
@@ -128,6 +166,28 @@ export default function PublicResultChecker({
   const [error, setError] = useState("");
   const [result, setResult] = useState<{ student: PublicStudent; exams: PublicExam[] } | null>(null);
   const [selectedExamId, setSelectedExamId] = useState<string>("");
+  const [recentLookup, setRecentLookup] = useState<{
+    identifier: string;
+    dob: string;
+    studentName?: string;
+  } | null>(null);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      try {
+        const raw = localStorage.getItem("mmbb_last_result_lookup");
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed?.identifier && parsed?.dob) {
+            setRecentLookup(parsed);
+          }
+        }
+      } catch {
+        // Ignore storage restrictions.
+      }
+    }, 0);
+    return () => clearTimeout(timer);
+  }, []);
 
   function pickCatalogExam(exam: CatalogExam) {
     setPreferredExamName(exam.exam_name);
@@ -183,6 +243,18 @@ export default function PublicResultChecker({
 
       const examList = Array.isArray(payload.exams) ? payload.exams : [];
       setResult({ student: payload.student, exams: examList });
+
+      const savedRecent = {
+        identifier: cleanId,
+        dob,
+        studentName: payload.student.student_name,
+      };
+      setRecentLookup(savedRecent);
+      try {
+        localStorage.setItem("mmbb_last_result_lookup", JSON.stringify(savedRecent));
+      } catch {
+        // Ignore storage quota errors.
+      }
 
       if (examList.length) {
         const preferred = preferredExamName
@@ -338,6 +410,40 @@ export default function PublicResultChecker({
             </button>
           </form>
 
+          {recentLookup && !result && (
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs text-slate-700">
+              <span>
+                Last Checked:{" "}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIdentifier(recentLookup.identifier);
+                    setDob(recentLookup.dob);
+                  }}
+                  className="font-extrabold text-emerald-800 underline"
+                >
+                  {recentLookup.studentName
+                    ? `${recentLookup.studentName} (${recentLookup.identifier})`
+                    : recentLookup.identifier}
+                </button>
+              </span>
+              <button
+                type="button"
+                onClick={() => {
+                  setRecentLookup(null);
+                  try {
+                    localStorage.removeItem("mmbb_last_result_lookup");
+                  } catch {
+                    // Ignore storage errors.
+                  }
+                }}
+                className="font-bold text-slate-500 hover:text-rose-600"
+              >
+                Clear
+              </button>
+            </div>
+          )}
+
           {preferredExamName && !result && (
             <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-200 bg-emerald-50/70 px-3.5 py-2 text-xs text-emerald-900">
               <span>
@@ -484,18 +590,22 @@ export default function PublicResultChecker({
                     </div>
                     <div className="rounded-2xl border border-slate-200 bg-slate-50 p-3">
                       <p className="text-[10px] font-black uppercase tracking-wider text-slate-500">
-                        Percentage
+                        Percentage &amp; Div
                       </p>
                       <p className="mt-1 text-lg font-black text-emerald-800">
                         {activeSummary.max > 0 ? `${activeSummary.pct.toFixed(1)}%` : "—"}
                       </p>
+                      <p className="text-[10px] font-bold text-slate-500">{activeSummary.division}</p>
                     </div>
                     <div className="rounded-2xl border border-slate-200 bg-slate-50 p-3">
                       <p className="text-[10px] font-black uppercase tracking-wider text-slate-500">
-                        Grade
+                        Grade &amp; Subjects
                       </p>
                       <p className="mt-1 text-lg font-black text-slate-900">
                         {activeSummary.incomplete ? "—" : activeSummary.grade}
+                      </p>
+                      <p className="text-[10px] font-bold text-slate-500">
+                        {activeSummary.passedCount}/{activeSummary.totalSubjects} Passed
                       </p>
                     </div>
                     <div
@@ -513,6 +623,24 @@ export default function PublicResultChecker({
                       <p className="mt-1 text-lg font-black">{activeSummary.finalStatus}</p>
                     </div>
                   </div>
+
+                  {(activeSummary.bestSubject || activeExam.remarks) && (
+                    <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-emerald-100 bg-emerald-50/50 px-4 py-2.5 text-xs text-slate-700">
+                      {activeSummary.bestSubject && (
+                        <span>
+                          Top Subject:{" "}
+                          <b className="text-emerald-900">
+                            {activeSummary.bestSubject.subject} ({activeSummary.bestSubject.pct.toFixed(0)}%)
+                          </b>
+                        </span>
+                      )}
+                      {activeExam.remarks && (
+                        <span>
+                          Remarks: <b>{activeExam.remarks}</b>
+                        </span>
+                      )}
+                    </div>
+                  )}
 
                   {/* SUBJECT SCORECARD TABLE */}
                   <div className="overflow-hidden rounded-2xl border border-slate-200">

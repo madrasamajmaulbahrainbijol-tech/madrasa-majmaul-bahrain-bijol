@@ -246,18 +246,25 @@ export default function HomeClient() {
           }}
         />
 
-        <div className="relative mx-auto grid max-w-7xl items-center gap-6 px-4 py-8 sm:px-6 sm:py-12 lg:grid-cols-12 lg:gap-10 lg:px-8 lg:py-14">
-          <div className="min-w-0 text-center lg:col-span-5 lg:text-left">
-            <p className="font-arabic d2-rise text-2xl font-bold text-amber-300 sm:text-3xl" dir="rtl">
+        <div className="relative mx-auto max-w-7xl px-4 pb-8 pt-6 sm:px-6 sm:pb-12 sm:pt-9 lg:px-8 lg:pb-14 lg:pt-10">
+          {/* MAJESTIC FULL-WIDTH URDU CALLIGRAPHY MASTHEAD */}
+          <div className="d2-rise mb-5 border-b border-white/10 pb-4 text-center sm:mb-7 sm:pb-5">
+            <p
+              className="font-arabic mx-auto max-w-full bg-gradient-to-r from-amber-200 via-amber-300 to-amber-100 bg-clip-text text-[clamp(2.05rem,8.4vw,4.75rem)] font-bold leading-[1.32] tracking-normal text-transparent drop-shadow-[0_4px_24px_rgba(251,191,36,0.22)]"
+              dir="rtl"
+            >
               مدرسہ مجمع البحرین بیجول
             </p>
+          </div>
 
-            <h1 className="d2-rise-d1 mt-2 text-3xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-4xl lg:text-5xl">
-              Madrasa{" "}
-              <span className="bg-gradient-to-r from-amber-200 via-amber-300 to-emerald-200 bg-clip-text text-transparent">
-                Majmaul Bahrain
-              </span>
-            </h1>
+          <div className="grid items-center gap-6 lg:grid-cols-12 lg:gap-10">
+            <div className="min-w-0 text-center lg:col-span-5 lg:text-left">
+              <h1 className="d2-rise-d1 text-3xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-4xl lg:text-5xl">
+                Madrasa{" "}
+                <span className="bg-gradient-to-r from-amber-200 via-amber-300 to-emerald-200 bg-clip-text text-transparent">
+                  Majmaul Bahrain
+                </span>
+              </h1>
 
             <p className="d2-rise-d2 mt-2.5 inline-flex items-center gap-1.5 text-xs font-semibold tracking-wide text-emerald-100/80 sm:text-sm">
               <FiMapPin className="text-amber-300" /> Bijol · Katihar, Bihar
@@ -303,6 +310,7 @@ export default function HomeClient() {
                 )}
               </div>
             </div>
+          </div>
           </div>
         </div>
       </section>

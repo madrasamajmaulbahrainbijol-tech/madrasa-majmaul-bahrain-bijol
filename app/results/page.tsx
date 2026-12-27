@@ -1,25 +1,16 @@
 import Link from "next/link";
-import { FiAward, FiBell, FiCalendar, FiCheckCircle, FiSearch, FiStar } from "react-icons/fi";
+import { FiAward, FiBell, FiBookOpen, FiCalendar, FiCheckCircle, FiSearch, FiStar } from "react-icons/fi";
+import { FaWhatsapp } from "react-icons/fa";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import NoticeShareActions from "../components/NoticeShareActions";
 import PublicResultChecker, { CatalogExam } from "../components/PublicResultChecker";
+import ToppersShowcase, { TopperItem } from "../components/ToppersShowcase";
 import { publicSupabase } from "../lib/supabase/public";
-import { formatNoticeDateLabel } from "@/lib/share-helpers";
+import { formatNoticeDateLabel, MADRASA_OFFICE_WHATSAPP } from "@/lib/share-helpers";
 import { resolveNoticeImage } from "@/lib/media-fallbacks";
 
 export const dynamic = "force-dynamic";
-
-type Topper = {
-  id: string;
-  student_name: string;
-  rank: string;
-  description: string | null;
-  photo_url: string | null;
-  exam_name: string | null;
-  exam_date: string | null;
-  course: string | null;
-};
 
 type Notice = {
   id: string;
@@ -29,6 +20,16 @@ type Notice = {
   image_url: string | null;
   important: boolean;
 };
+
+const GRADING_SCALE = [
+  { grade: "A+", range: "90 – 100%", label: "Distinction", style: "bg-emerald-100 text-emerald-900" },
+  { grade: "A", range: "80 – 89%", label: "Excellent", style: "bg-emerald-50 text-emerald-800" },
+  { grade: "B+", range: "70 – 79%", label: "Very Good", style: "bg-teal-50 text-teal-800" },
+  { grade: "B", range: "60 – 69%", label: "1st Division", style: "bg-amber-50 text-amber-900" },
+  { grade: "C", range: "50 – 59%", label: "2nd Division", style: "bg-slate-100 text-slate-800" },
+  { grade: "D", range: "40 – 49%", label: "Pass / 3rd Div", style: "bg-slate-100 text-slate-700" },
+  { grade: "F", range: "Below 40%", label: "Needs Study", style: "bg-rose-50 text-rose-800" },
+];
 
 export default async function ResultsPage() {
   const [catalogRes, toppersRes, noticesRes] = await Promise.all([
@@ -48,44 +49,56 @@ export default async function ResultsPage() {
   ]);
 
   const examCatalog = Array.isArray(catalogRes.data) ? (catalogRes.data as CatalogExam[]) : [];
-  const toppers = (toppersRes.data || []) as Topper[];
+  const toppers = (toppersRes.data || []) as TopperItem[];
   const notices = (noticesRes.data || []) as Notice[];
 
   return (
     <>
       <Navbar />
       <main className="overflow-hidden bg-[#F6F8F6] text-slate-900">
-        {/* COMPACT EXECUTIVE HERO — INSTANT RESULT PORTAL APPEARS IMMEDIATELY */}
+        {/* COMPACT EXECUTIVE HERO — WITH URDU TITLE & QUICK STATS */}
         <section className="relative overflow-hidden bg-gradient-to-b from-[#041D15] via-[#062B1F] to-[#083526] px-4 py-7 text-white sm:px-6 sm:py-9">
           <div className="d2-geo-grid pointer-events-none absolute inset-0" />
-          <div className="relative z-10 mx-auto flex max-w-7xl flex-col justify-between gap-4 md:flex-row md:items-center">
-            <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-900/60 px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-[0.22em] text-amber-300">
-                <FiAward /> Academic Results &amp; Honours
-              </span>
-              <h1 className="mt-2.5 text-2xl font-extrabold leading-tight sm:text-4xl">
-                Student Results &amp;{" "}
-                <span className="bg-gradient-to-r from-amber-200 via-amber-300 to-emerald-200 bg-clip-text text-transparent">
-                  Official Marksheets
+          <div className="relative z-10 mx-auto max-w-7xl">
+            <p
+              className="font-arabic mb-2 text-center text-2xl font-bold text-amber-300 sm:text-left sm:text-3xl"
+              dir="rtl"
+            >
+              مدرسہ مجمع البحرین بیجول
+            </p>
+            <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
+              <div>
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-900/60 px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-[0.22em] text-amber-300">
+                  <FiAward /> Academic Results &amp; Honours
                 </span>
-              </h1>
-              <p className="mt-1.5 max-w-2xl text-xs leading-6 text-emerald-100/85 sm:text-sm">
-                Published exams dekhein, apna Student ID / Application Number aur Date of Birth enter karke exam select karein aur PDF marksheet download karein.
-              </p>
-            </div>
-            <div className="flex flex-wrap items-center gap-2.5">
-              <Link
-                href="/login"
-                className="inline-flex items-center gap-1.5 rounded-xl bg-amber-400 px-4 py-2.5 text-xs font-black text-emerald-950 shadow-sm hover:brightness-105 sm:text-sm"
-              >
-                <FiCheckCircle /> Student Portal
-              </Link>
-              <Link
-                href="/admission"
-                className="inline-flex items-center gap-1.5 rounded-xl border border-white/25 bg-white/10 px-4 py-2.5 text-xs font-bold text-white backdrop-blur-sm hover:bg-white hover:text-emerald-950 sm:text-sm"
-              >
-                Apply Admission
-              </Link>
+                <h1 className="mt-2.5 text-2xl font-extrabold leading-tight sm:text-4xl">
+                  Student Results &amp;{" "}
+                  <span className="bg-gradient-to-r from-amber-200 via-amber-300 to-emerald-200 bg-clip-text text-transparent">
+                    Official Marksheets
+                  </span>
+                </h1>
+                <p className="mt-1.5 max-w-2xl text-xs leading-6 text-emerald-100/85 sm:text-sm">
+                  Published exams dekhein, Student ID / Application Number aur Date of Birth enter karke exam select karein, toppers dekhein aur PDF marksheet download karein.
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2.5">
+                <Link
+                  href="/login"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-amber-400 px-4 py-2.5 text-xs font-black text-emerald-950 shadow-sm hover:brightness-105 sm:text-sm"
+                >
+                  <FiCheckCircle /> Student Portal
+                </Link>
+                <a
+                  href={`https://wa.me/${MADRASA_OFFICE_WHATSAPP}?text=${encodeURIComponent(
+                    "Assalamu Alaikum, I need help checking an exam result on Madrasa Majmaul Bahrain Bijol portal."
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-white/25 bg-white/10 px-4 py-2.5 text-xs font-bold text-white backdrop-blur-sm hover:bg-green-600 hover:border-green-500 sm:text-sm"
+                >
+                  <FaWhatsapp /> Exam Helpdesk
+                </a>
+              </div>
             </div>
           </div>
         </section>
@@ -93,6 +106,43 @@ export default async function ResultsPage() {
         {/* ABOVE THE FOLD: INTERACTIVE RESULT PORTAL + PUBLISHED EXAMS CATALOG */}
         <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
           <PublicResultChecker examCatalog={examCatalog} />
+
+          {/* SHINING TOPPERS SHOWCASE (PROMINENT WITH FILTER + SHARE) */}
+          <ToppersShowcase toppers={toppers} />
+
+          {/* OFFICIAL GRADING SCALE & MARKSHEET RULES */}
+          <section className="mt-8 rounded-3xl border border-emerald-900/10 bg-white p-5 shadow-sm sm:p-6">
+            <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
+              <div>
+                <p className="inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-[0.2em] text-emerald-700">
+                  <FiBookOpen /> Evaluation Guide
+                </p>
+                <h2 className="mt-0.5 text-xl font-extrabold text-slate-900">
+                  Official Grading Scale &amp; Result Rules
+                </h2>
+              </div>
+              <span className="rounded-full bg-emerald-50 px-3 py-1 text-[11px] font-extrabold text-emerald-800">
+                AB = Absent (Marked Incomplete, Not Fail)
+              </span>
+            </div>
+
+            <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-7">
+              {GRADING_SCALE.map((g) => (
+                <div
+                  key={g.grade}
+                  className="rounded-2xl border border-slate-200 bg-slate-50/70 p-3 text-center"
+                >
+                  <span
+                    className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-black ${g.style}`}
+                  >
+                    {g.grade}
+                  </span>
+                  <p className="mt-1.5 text-xs font-extrabold text-slate-900">{g.range}</p>
+                  <p className="mt-0.5 text-[10px] font-semibold text-slate-500">{g.label}</p>
+                </div>
+              ))}
+            </div>
+          </section>
 
           {/* QUICK ACCESS CARDS */}
           <div className="mt-6 grid gap-4 md:grid-cols-2">
@@ -139,82 +189,6 @@ export default async function ResultsPage() {
                 </Link>
               </div>
             </div>
-          </div>
-
-          {/* PUBLISHED TOPPERS */}
-          <div className="mt-8">
-            <div className="flex flex-wrap items-end justify-between gap-2">
-              <div>
-                <p className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-[0.2em] text-emerald-700">
-                  <FiAward /> Roll of Honour
-                </p>
-                <h2 className="mt-1 text-2xl font-extrabold text-slate-900">Our Shining Toppers</h2>
-              </div>
-              <span className="text-xs font-semibold text-slate-500">
-                {toppers.length ? `${toppers.length} published merit holders` : "Updated after annual exams"}
-              </span>
-            </div>
-
-            {toppers.length === 0 ? (
-              <div className="mt-4 grid gap-4 overflow-hidden rounded-3xl border border-emerald-900/10 bg-white p-5 shadow-sm sm:grid-cols-[200px_1fr] sm:items-center">
-                <img
-                  src="/annual-program.jpg"
-                  alt="Annual Honours Ceremony"
-                  className="h-36 w-full rounded-2xl object-cover"
-                />
-                <div>
-                  <span className="inline-flex rounded-full bg-amber-100 px-3 py-1 text-[11px] font-black text-amber-900">
-                    Examination Honours Board
-                  </span>
-                  <h3 className="mt-2 text-lg font-extrabold text-slate-900">
-                    Merit List &amp; Toppers Showcase
-                  </h3>
-                  <p className="mt-1 text-xs leading-5 text-slate-600 sm:text-sm">
-                    Annual aur Half Yearly exams ke toppers admin dwara publish hote hi yahan dikhenge. Enrolled students upar **Student ID &amp; Date of Birth** daal kar apna individual result check aur download kar sakte hain.
-                  </p>
-                </div>
-              </div>
-            ) : (
-              <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 lg:gap-4">
-                {toppers.map((tp) => (
-                  <article
-                    key={tp.id}
-                    className="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
-                  >
-                    <div className="relative h-32 w-full overflow-hidden bg-emerald-950 sm:h-40">
-                      {tp.photo_url ? (
-                        <img
-                          src={tp.photo_url}
-                          alt={tp.student_name}
-                          className="h-full w-full object-cover object-top"
-                        />
-                      ) : (
-                        <img
-                          src="/students.jpg"
-                          alt={tp.student_name}
-                          className="h-full w-full object-cover opacity-85"
-                        />
-                      )}
-                      <span className="absolute left-2 top-2 rounded-full bg-amber-400 px-2.5 py-0.5 text-[10px] font-black text-emerald-950 shadow">
-                        Rank {tp.rank}
-                      </span>
-                    </div>
-                    <div className="flex flex-1 flex-col p-3.5">
-                      <h3 className="text-sm font-extrabold text-slate-900">{tp.student_name}</h3>
-                      {tp.course && (
-                        <p className="mt-0.5 text-xs font-bold text-emerald-700">{tp.course}</p>
-                      )}
-                      {tp.exam_name && (
-                        <p className="mt-0.5 text-[11px] font-medium text-slate-500">{tp.exam_name}</p>
-                      )}
-                      {tp.description && (
-                        <p className="mt-2 line-clamp-2 text-xs text-slate-600">{tp.description}</p>
-                      )}
-                    </div>
-                  </article>
-                ))}
-              </div>
-            )}
           </div>
 
           {/* PUBLISHED CIRCULARS WITH 1-CLICK WHATSAPP SHARE */}
